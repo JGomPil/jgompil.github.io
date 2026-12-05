@@ -2242,9 +2242,9 @@
    "check": true
   },
   "2017|Spectral analyses of spontaneous electroencephalografic acti": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Resultados preliminares del análisis espectral de la actividad electroencefalográfica espontánea en una serie de veintinueve pacientes con migraña, primer paso de la línea que después comparará la migraña episódica con la crónica.",
+   "summary_en": "Preliminary results of the spectral analysis of spontaneous electroencephalographic activity in a series of twenty-nine migraine patients, the first step in the line of work that would later compare episodic with chronic migraine.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 7 firmantes. Dirigí el procesado de señal de EEG, con otros 2 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 7 authors. I led the EEG signal processing, with 2 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2327,9 +2327,9 @@
    "check": true
   },
   "2016|Direccionalidad del flujo de información de la actividad ele": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la direccionalidad del flujo de información en la actividad electroencefalográfica de pacientes con enfermedad de Alzheimer: más allá de medir si dos regiones están acopladas, se estima cuál influye sobre cuál.",
+   "summary_en": "Communication on the directionality of information flow in the electroencephalographic activity of patients with Alzheimer's disease: beyond measuring whether two regions are coupled, it estimates which one influences the other.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Colaboré en el análisis de los datos, junto a otros 6 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I contributed to the data analysis, together with 6 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -2345,9 +2345,9 @@
    "check": true
   },
   "2016|Analysis of functional connectivity during an auditory oddba": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el análisis de la conectividad funcional durante una tarea auditiva de estímulo infrecuente en la esquizofrenia, comparando el estado previo al estímulo con la respuesta para medir la modulación que la tarea provoca en la red.",
+   "summary_en": "Communication on the analysis of functional connectivity during an auditory oddball task in schizophrenia, comparing the prestimulus state with the response in order to measure the modulation the task elicits in the network.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 8 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 8 authors. I contributed to the EEG signal processing, together with 5 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2364,9 +2364,9 @@
    "check": true
   },
   "2016|Event-related phase-amplitude coupling: A comparative study": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Estudio comparativo de las distintas formas de medir el acoplamiento fase-amplitud asociado a un evento, que examina qué resultados da cada estimador sobre los mismos datos y en qué condiciones son fiables.",
+   "summary_en": "Comparative study of the different ways of measuring event-related phase-amplitude coupling, examining what each estimator yields on the same data and under which conditions they are reliable.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 8 firmantes. Colaboré en el análisis de los datos, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 8 authors. I contributed to the data analysis, together with 5 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -2407,9 +2407,9 @@
    "check": true
   },
   "2016|Analysis of Spontaneous EEG Activity in Alzheimer's Disease ": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el análisis de la actividad electroencefalográfica espontánea en la enfermedad de Alzheimer combinando la entropía muestral cruzada, que mide la semejanza entre pares de señales, con parámetros de teoría de grafos que resumen la red resultante.",
+   "summary_en": "Communication on the analysis of spontaneous electroencephalographic activity in Alzheimer's disease combining cross-sample entropy, which measures the similarity between pairs of signals, with graph-theory parameters that summarise the resulting network.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I contributed to the EEG signal processing, together with 4 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2426,9 +2426,9 @@
    "check": true
   },
   "2016|Analysis of the Non-stationarity of Neural Activity during a": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la no estacionariedad de la actividad neural durante una tarea auditiva de estímulo infrecuente en la esquizofrenia: en lugar de suponer que la señal mantiene sus propiedades, se mide cuánto cambian al pasar de la línea base a la respuesta.",
+   "summary_en": "Communication on the non-stationarity of neural activity during an auditory oddball task in schizophrenia: instead of assuming that the signal keeps its properties, it measures how much they change on going from baseline to response.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 8 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 8 authors. I contributed to the EEG signal processing, together with 5 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2445,9 +2445,9 @@
    "check": true
   },
   "2016|Novel Measure of the Weigh Distribution Balance on the Brain": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación que presenta una medida nueva del equilibrio en la distribución de los pesos de la red cerebral, la complejidad del grafo, y la aplica a la esquizofrenia: dos redes con la misma conectividad media pueden repartir sus pesos de forma muy distinta, y esa diferencia es la que la medida captura.",
+   "summary_en": "Communication presenting a new measure of the balance in the distribution of brain network weights, graph complexity, and applying it to schizophrenia: two networks with the same average connectivity can distribute their weights very differently, and that difference is what the measure captures.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG, con otros 5 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 8 authors. I led the EEG signal processing, with 5 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2491,9 +2491,9 @@
    "check": true
   },
   "2016|Navegador Web BCI asíncrono controlado mediante potenciales ": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre un navegador web asíncrono controlado por potenciales P300, que a diferencia de los sistemas síncronos no selecciona cuando el usuario deja de atender a los estímulos.",
+   "summary_en": "Communication on an asynchronous web browser controlled by P300 potentials which, unlike synchronous systems, does not make selections when the user stops attending to the stimuli.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 4 firmantes. Colaboré en el desarrollo de la interfaz cerebro-ordenador, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 4 authors. I contributed to the brain-computer interface development, together with 3 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -2533,9 +2533,9 @@
    "check": true
   },
   "2015|Caracterización de la Dinámica en la Eficiencia de la Red Ne": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la dinámica de la eficiencia de la red neuronal en la esquizofrenia durante una tarea cognitiva auditiva, midiendo cómo varía en el tiempo la capacidad de la red para transmitir información entre regiones distantes.",
+   "summary_en": "Communication on the dynamics of neural network efficiency in schizophrenia during an auditory cognitive task, measuring how the network's capacity to transmit information between distant regions varies over time.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el análisis de los datos, con otros 4 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 6 authors. I led the data analysis, with 4 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2574,9 +2574,9 @@
    "check": true
   },
   "2015|Diseño, Desarrollo y Evaluación de un Navegador Web basado e": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el diseño, el desarrollo y la evaluación de un navegador web basado en potenciales P300 mediante interfaz cerebro-ordenador, orientado a personas con discapacidad grave y probado con usuarios finales.",
+   "summary_en": "Communication on the design, development and evaluation of a web browser based on P300 potentials through a brain-computer interface, aimed at severely disabled people and tested with end users.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 5 firmantes. Colaboré en el desarrollo de la interfaz cerebro-ordenador, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 5 authors. I contributed to the brain-computer interface development, together with 4 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2654,9 +2654,9 @@
    "check": true
   },
   "2015|Neural dynamic characterization using Small-World measuremen": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la caracterización de la dinámica neural en la esquizofrenia mediante medidas de mundo pequeño, que resumen el compromiso de la red entre conexiones locales densas y atajos de largo alcance.",
+   "summary_en": "Communication on the characterisation of neural dynamics in schizophrenia through small-world measurements, which summarise the network's trade-off between dense local connections and long-range shortcuts.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 4 firmantes. Dirigí el análisis de los datos, con Roberto Hornero en el equipo. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 4 authors. I led the data analysis, with Roberto Hornero on the team. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -2674,9 +2674,9 @@
    "check": true
   },
   "2015|Análisis de los cambios espectrales del EEG producidos por e": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre los cambios espectrales que el entrenamiento neurocognitivo con una interfaz cerebro-ordenador produce en el electroencefalograma, con el fin de comprobar si la mejora cognitiva observada se acompaña de una huella electrofisiológica.",
+   "summary_en": "Communication on the spectral changes that neurocognitive training with a brain-computer interface produces in the electroencephalogram, in order to test whether the observed cognitive improvement comes with an electrophysiological trace.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG, con otros 4 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the EEG signal processing, with 4 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2697,9 +2697,9 @@
    "check": true
   },
   "2015|Evaluación del Entrenamiento Neurocognitivo Mediante una Int": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la evaluación de un entrenamiento neurocognitivo mediante una interfaz cerebro-ordenador basada en ritmos sensoriomotores, midiendo el efecto del entrenamiento con pruebas neuropsicológicas.",
+   "summary_en": "Communication on the evaluation of neurocognitive training through a brain-computer interface based on sensorimotor rhythms, measuring the effect of the training with neuropsychological tests.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el análisis de los datos, con otros 3 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 4 authors. I led the data analysis, with 3 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2738,9 +2738,9 @@
    "check": true
   },
   "2015|Neurofeedback training with a motor imagery-based BCI improv": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre un entrenamiento por neurorrealimentación con una interfaz cerebro-ordenador de imaginación motora que mejora las funciones neurocognitivas en personas mayores, comparando a quienes entrenaron con un grupo de control que no lo hizo.",
+   "summary_en": "Communication on neurofeedback training with a motor imagery-based brain-computer interface that improves neurocognitive functions in older people, comparing those who trained with a control group who did not.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador, con otros 3 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 4 authors. I led the brain-computer interface development, with 3 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2761,9 +2761,9 @@
    "check": true
   },
   "2014|Análisis del acoplamiento cruzado entre frecuencias en la es": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el acoplamiento cruzado entre frecuencias en la esquizofrenia durante una tarea cognitiva: la medida describe cómo los ritmos lentos y los rápidos se coordinan entre sí, una forma de integración que el trastorno podría alterar.",
+   "summary_en": "Communication on cross-frequency coupling in schizophrenia during a cognitive task: the measure describes how slow and fast rhythms coordinate with each other, a form of integration the disorder may disrupt.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 6 firmantes. Colaboré en el análisis de los datos, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 6 authors. I contributed to the data analysis, together with 4 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -2779,9 +2779,9 @@
    "check": true
   },
   "2014|Caracterización de Potenciales Evocados del EEG en Esquizofr": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la caracterización de los potenciales evocados del electroencefalograma en la esquizofrenia mediante teoría de redes complejas, que describe la respuesta al estímulo como una reorganización de la red y no solo como una onda en un canal.",
+   "summary_en": "Communication on the characterisation of electroencephalographic event-related potentials in schizophrenia through complex network theory, which describes the response to a stimulus as a reorganisation of the network rather than only as a waveform in one channel.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG, con otros 4 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 6 authors. I led the EEG signal processing, with 4 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2802,9 +2802,9 @@
    "check": true
   },
   "2014|Ensemble learning for classification of motor imagery tasks ": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el uso de conjuntos de clasificadores para distinguir tareas de imaginación motora en interfaces cerebro-ordenador de varias clases, combinando varios modelos para reducir la incertidumbre de la señal electroencefalográfica.",
+   "summary_en": "Communication on the use of classifier ensembles to distinguish motor imagery tasks in multiclass brain-computer interfaces, combining several models to reduce the uncertainty of the electroencephalographic signal.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 5 firmantes. Colaboré en el desarrollo de la interfaz cerebro-ordenador, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 5 authors. I contributed to the brain-computer interface development, together with 4 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2821,9 +2821,9 @@
    "check": true
   },
   "2014|Assessment of Neurofeedback Training by Means of Motor Image": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la evaluación de un entrenamiento por neurorrealimentación con una interfaz cerebro-ordenador de imaginación motora aplicado a la rehabilitación cognitiva.",
+   "summary_en": "Communication on the evaluation of neurofeedback training with a motor imagery-based brain-computer interface applied to cognitive rehabilitation.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador, con otros 4 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the brain-computer interface development, with 4 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2844,9 +2844,9 @@
    "check": true
   },
   "2014|Diseño y desarrollo de una plataforma de entrenamiento cogni": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el diseño y el desarrollo de una plataforma de entrenamiento cognitivo basada en interfaz cerebro-ordenador para prevenir los efectos del envejecimiento, con los requisitos de usabilidad que impone un usuario mayor.",
+   "summary_en": "Communication on the design and development of a brain-computer interface-based cognitive training platform to prevent the effects of ageing, with the usability requirements an older user imposes.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador, con otros 4 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the brain-computer interface development, with 4 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2867,9 +2867,9 @@
    "check": true
   },
   "2013|AdaBoost Classification to Detect Sleep Apnea from Airflow R": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el uso del clasificador AdaBoost para detectar la apnea del sueño a partir de registros de flujo aéreo, con el objetivo de simplificar el diagnóstico frente a la polisomnografía completa.",
+   "summary_en": "Communication on the use of the AdaBoost classifier to detect sleep apnoea from airflow recordings, with the aim of simplifying diagnosis compared with full polysomnography.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 5 firmantes. Colaboré en el análisis de señal del sueño, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 5 authors. I contributed to the sleep signal analysis, together with 3 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2886,9 +2886,9 @@
    "check": true
   },
   "2013|Applying variable ranking to oximetric recordings in sleep a": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la aplicación de técnicas de ordenación de variables a registros de oximetría en el diagnóstico de la apnea del sueño, para quedarse con las características que de verdad aportan información y descartar las redundantes.",
+   "summary_en": "Communication on the application of variable ranking techniques to oximetry recordings in sleep apnoea diagnosis, in order to keep the features that genuinely carry information and discard the redundant ones.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 6 firmantes. Colaboré en el análisis de señal del sueño, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 6 authors. I contributed to the sleep signal analysis, together with 3 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2905,9 +2905,9 @@
    "check": true
   },
   "2013|Classification Methods from Heart Rate Variability to Assist": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre métodos de clasificación aplicados a la variabilidad de la frecuencia cardiaca como ayuda al diagnóstico del síndrome de apnea-hipopnea del sueño, una señal que se obtiene con un registro mucho más sencillo que el del sueño completo.",
+   "summary_en": "Communication on classification methods applied to heart rate variability as an aid to the diagnosis of sleep apnoea-hypopnoea syndrome, a signal obtainable with a far simpler recording than full polysomnography.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el modelado con aprendizaje automático, con otros 3 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the machine-learning modelling, with 3 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2928,9 +2928,9 @@
    "check": true
   },
   "2013|Nonlinear analysis of heart rate variability in patients wit": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el análisis no lineal de la variabilidad de la frecuencia cardiaca en pacientes con síndrome de apnea-hipopnea del sueño, atendiendo a si las medidas empleadas distinguen además el grado de gravedad y no solo la presencia de la enfermedad.",
+   "summary_en": "Communication on the nonlinear analysis of heart rate variability in patients with sleep apnoea-hypopnoea syndrome, examining whether the measures used also distinguish severity and not merely the presence of the disease.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 6 firmantes. Colaboré en el análisis de señal del sueño, junto a otros 2 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 6 authors. I contributed to the sleep signal analysis, together with 2 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2947,9 +2947,9 @@
    "check": true
   },
   "2013|Assessment of Spectral Bands of Interest in Airflow Signal t": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la determinación de las bandas espectrales de la señal de flujo aéreo que resultan útiles para el diagnóstico del síndrome de apnea-hipopnea del sueño, en lugar de emplear las bandas convencionales por costumbre.",
+   "summary_en": "Communication on determining which spectral bands of the airflow signal are useful for the diagnosis of sleep apnoea-hypopnoea syndrome, instead of using the conventional bands out of habit.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 5 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 5 authors. I contributed to the EEG signal processing, together with 3 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2966,9 +2966,9 @@
    "check": true
   },
   "2013|Entropy Analysis of MEG Background Activity in Attention-Def": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el análisis de entropía de la actividad magnetoencefalográfica de fondo en el trastorno por déficit de atención e hiperactividad, que cuantifica la irregularidad de la señal espontánea.",
+   "summary_en": "Communication on the entropy analysis of background magnetoencephalographic activity in attention-deficit/hyperactivity disorder, which quantifies the irregularity of the spontaneous signal.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 6 firmantes, firmando en penúltimo lugar. El procesado de señal de EEG lo llevaron otros 4 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 6 authors, signing second to last. The EEG signal processing was carried out by 4 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
    "credit": [
@@ -2985,9 +2985,9 @@
    "check": true
   },
   "2013|Utilidad diagnóstica de la variabilidad de la frecuencia car": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la utilidad diagnóstica de la variabilidad de la frecuencia cardiaca en pacientes con sospecha de síndrome de apnea-hipopnea del sueño, evaluada sobre la población que de verdad llega a la consulta con esa sospecha.",
+   "summary_en": "Communication on the diagnostic usefulness of heart rate variability in patients with suspected sleep apnoea-hypopnoea syndrome, assessed in the population that actually reaches the clinic with that suspicion.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 5 firmantes. Colaboré en el análisis de los datos, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 5 authors. I contributed to the data analysis, together with 3 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -3003,9 +3003,9 @@
    "check": true
   },
   "2012|Evaluación de bandas espectrales de interés en la señal de f": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la evaluación de las bandas espectrales de interés de la señal de flujo aéreo como ayuda al diagnóstico del síndrome de apnea-hipopnea del sueño.",
+   "summary_en": "Communication on the assessment of the spectral bands of interest in the airflow signal as an aid to the diagnosis of sleep apnoea-hypopnoea syndrome.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 5 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 5 authors. I contributed to the EEG signal processing, together with 3 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -3024,9 +3024,9 @@
    "check": true
   },
   "2012|Extracción y selección de características de la señal de var": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la extracción y selección de características de la señal de variabilidad del ritmo cardiaco como ayuda al diagnóstico de la apnea del sueño: primero se calculan muchos descriptores y después se eligen los pocos que aportan información no redundante.",
+   "summary_en": "Communication on the extraction and selection of features from the heart rate variability signal as an aid to sleep apnoea diagnosis: many descriptors are computed first and then the few that carry non-redundant information are selected.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el análisis de señal del sueño, con otros 3 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the sleep signal analysis, with 3 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [

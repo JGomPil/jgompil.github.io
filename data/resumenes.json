@@ -498,6 +498,146 @@
    "src": "titulo",
    "es": "Comunicación sobre el análisis del acoplamiento fase-amplitud en la actividad electroencefalográfica espontánea de pacientes con enfermedad de Alzheimer: la medida describe cómo la fase de los ritmos lentos organiza la amplitud de los rápidos, un mecanismo de coordinación entre escalas que la enfermedad podría alterar.",
    "en": "Communication on phase-amplitude coupling analysis in the spontaneous electroencephalographic activity of patients with Alzheimer's disease: the measure describes how the phase of slow rhythms organises the amplitude of fast ones, a cross-scale coordination mechanism that the disease may disrupt."
+  },
+  "Spectral analyses of spontaneous electro": {
+   "src": "titulo",
+   "es": "Resultados preliminares del análisis espectral de la actividad electroencefalográfica espontánea en una serie de veintinueve pacientes con migraña, primer paso de la línea que después comparará la migraña episódica con la crónica.",
+   "en": "Preliminary results of the spectral analysis of spontaneous electroencephalographic activity in a series of twenty-nine migraine patients, the first step in the line of work that would later compare episodic with chronic migraine."
+  },
+  "Direccionalidad del flujo de información": {
+   "src": "titulo",
+   "es": "Comunicación sobre la direccionalidad del flujo de información en la actividad electroencefalográfica de pacientes con enfermedad de Alzheimer: más allá de medir si dos regiones están acopladas, se estima cuál influye sobre cuál.",
+   "en": "Communication on the directionality of information flow in the electroencephalographic activity of patients with Alzheimer's disease: beyond measuring whether two regions are coupled, it estimates which one influences the other."
+  },
+  "Analysis of functional connectivity duri": {
+   "src": "titulo",
+   "es": "Comunicación sobre el análisis de la conectividad funcional durante una tarea auditiva de estímulo infrecuente en la esquizofrenia, comparando el estado previo al estímulo con la respuesta para medir la modulación que la tarea provoca en la red.",
+   "en": "Communication on the analysis of functional connectivity during an auditory oddball task in schizophrenia, comparing the prestimulus state with the response in order to measure the modulation the task elicits in the network."
+  },
+  "Event-related phase-amplitude coupling: ": {
+   "src": "titulo",
+   "es": "Estudio comparativo de las distintas formas de medir el acoplamiento fase-amplitud asociado a un evento, que examina qué resultados da cada estimador sobre los mismos datos y en qué condiciones son fiables.",
+   "en": "Comparative study of the different ways of measuring event-related phase-amplitude coupling, examining what each estimator yields on the same data and under which conditions they are reliable."
+  },
+  "Analysis of Spontaneous EEG Activity in ": {
+   "src": "titulo",
+   "es": "Comunicación sobre el análisis de la actividad electroencefalográfica espontánea en la enfermedad de Alzheimer combinando la entropía muestral cruzada, que mide la semejanza entre pares de señales, con parámetros de teoría de grafos que resumen la red resultante.",
+   "en": "Communication on the analysis of spontaneous electroencephalographic activity in Alzheimer's disease combining cross-sample entropy, which measures the similarity between pairs of signals, with graph-theory parameters that summarise the resulting network."
+  },
+  "Analysis of the Non-stationarity of Neur": {
+   "src": "titulo",
+   "es": "Comunicación sobre la no estacionariedad de la actividad neural durante una tarea auditiva de estímulo infrecuente en la esquizofrenia: en lugar de suponer que la señal mantiene sus propiedades, se mide cuánto cambian al pasar de la línea base a la respuesta.",
+   "en": "Communication on the non-stationarity of neural activity during an auditory oddball task in schizophrenia: instead of assuming that the signal keeps its properties, it measures how much they change on going from baseline to response."
+  },
+  "Novel Measure of the Weigh Distribution ": {
+   "src": "titulo",
+   "es": "Comunicación que presenta una medida nueva del equilibrio en la distribución de los pesos de la red cerebral, la complejidad del grafo, y la aplica a la esquizofrenia: dos redes con la misma conectividad media pueden repartir sus pesos de forma muy distinta, y esa diferencia es la que la medida captura.",
+   "en": "Communication presenting a new measure of the balance in the distribution of brain network weights, graph complexity, and applying it to schizophrenia: two networks with the same average connectivity can distribute their weights very differently, and that difference is what the measure captures."
+  },
+  "Navegador Web BCI asíncrono controlado m": {
+   "src": "titulo",
+   "es": "Comunicación sobre un navegador web asíncrono controlado por potenciales P300, que a diferencia de los sistemas síncronos no selecciona cuando el usuario deja de atender a los estímulos.",
+   "en": "Communication on an asynchronous web browser controlled by P300 potentials which, unlike synchronous systems, does not make selections when the user stops attending to the stimuli."
+  },
+  "Caracterización de la Dinámica en la Efi": {
+   "src": "titulo",
+   "es": "Comunicación sobre la dinámica de la eficiencia de la red neuronal en la esquizofrenia durante una tarea cognitiva auditiva, midiendo cómo varía en el tiempo la capacidad de la red para transmitir información entre regiones distantes.",
+   "en": "Communication on the dynamics of neural network efficiency in schizophrenia during an auditory cognitive task, measuring how the network's capacity to transmit information between distant regions varies over time."
+  },
+  "Diseño, Desarrollo y Evaluación de un Na": {
+   "src": "titulo",
+   "es": "Comunicación sobre el diseño, el desarrollo y la evaluación de un navegador web basado en potenciales P300 mediante interfaz cerebro-ordenador, orientado a personas con discapacidad grave y probado con usuarios finales.",
+   "en": "Communication on the design, development and evaluation of a web browser based on P300 potentials through a brain-computer interface, aimed at severely disabled people and tested with end users."
+  },
+  "Neural dynamic characterization using Sm": {
+   "src": "titulo",
+   "es": "Comunicación sobre la caracterización de la dinámica neural en la esquizofrenia mediante medidas de mundo pequeño, que resumen el compromiso de la red entre conexiones locales densas y atajos de largo alcance.",
+   "en": "Communication on the characterisation of neural dynamics in schizophrenia through small-world measurements, which summarise the network's trade-off between dense local connections and long-range shortcuts."
+  },
+  "Análisis de los cambios espectrales del ": {
+   "src": "titulo",
+   "es": "Comunicación sobre los cambios espectrales que el entrenamiento neurocognitivo con una interfaz cerebro-ordenador produce en el electroencefalograma, con el fin de comprobar si la mejora cognitiva observada se acompaña de una huella electrofisiológica.",
+   "en": "Communication on the spectral changes that neurocognitive training with a brain-computer interface produces in the electroencephalogram, in order to test whether the observed cognitive improvement comes with an electrophysiological trace."
+  },
+  "Evaluación del Entrenamiento Neurocognit": {
+   "src": "titulo",
+   "es": "Comunicación sobre la evaluación de un entrenamiento neurocognitivo mediante una interfaz cerebro-ordenador basada en ritmos sensoriomotores, midiendo el efecto del entrenamiento con pruebas neuropsicológicas.",
+   "en": "Communication on the evaluation of neurocognitive training through a brain-computer interface based on sensorimotor rhythms, measuring the effect of the training with neuropsychological tests."
+  },
+  "Neurofeedback training with a motor imag": {
+   "src": "titulo",
+   "es": "Comunicación sobre un entrenamiento por neurorrealimentación con una interfaz cerebro-ordenador de imaginación motora que mejora las funciones neurocognitivas en personas mayores, comparando a quienes entrenaron con un grupo de control que no lo hizo.",
+   "en": "Communication on neurofeedback training with a motor imagery-based brain-computer interface that improves neurocognitive functions in older people, comparing those who trained with a control group who did not."
+  },
+  "Análisis del acoplamiento cruzado entre ": {
+   "src": "titulo",
+   "es": "Comunicación sobre el acoplamiento cruzado entre frecuencias en la esquizofrenia durante una tarea cognitiva: la medida describe cómo los ritmos lentos y los rápidos se coordinan entre sí, una forma de integración que el trastorno podría alterar.",
+   "en": "Communication on cross-frequency coupling in schizophrenia during a cognitive task: the measure describes how slow and fast rhythms coordinate with each other, a form of integration the disorder may disrupt."
+  },
+  "Caracterización de Potenciales Evocados ": {
+   "src": "titulo",
+   "es": "Comunicación sobre la caracterización de los potenciales evocados del electroencefalograma en la esquizofrenia mediante teoría de redes complejas, que describe la respuesta al estímulo como una reorganización de la red y no solo como una onda en un canal.",
+   "en": "Communication on the characterisation of electroencephalographic event-related potentials in schizophrenia through complex network theory, which describes the response to a stimulus as a reorganisation of the network rather than only as a waveform in one channel."
+  },
+  "Ensemble learning for classification of ": {
+   "src": "titulo",
+   "es": "Comunicación sobre el uso de conjuntos de clasificadores para distinguir tareas de imaginación motora en interfaces cerebro-ordenador de varias clases, combinando varios modelos para reducir la incertidumbre de la señal electroencefalográfica.",
+   "en": "Communication on the use of classifier ensembles to distinguish motor imagery tasks in multiclass brain-computer interfaces, combining several models to reduce the uncertainty of the electroencephalographic signal."
+  },
+  "Assessment of Neurofeedback Training by ": {
+   "src": "titulo",
+   "es": "Comunicación sobre la evaluación de un entrenamiento por neurorrealimentación con una interfaz cerebro-ordenador de imaginación motora aplicado a la rehabilitación cognitiva.",
+   "en": "Communication on the evaluation of neurofeedback training with a motor imagery-based brain-computer interface applied to cognitive rehabilitation."
+  },
+  "Diseño y desarrollo de una plataforma de": {
+   "src": "titulo",
+   "es": "Comunicación sobre el diseño y el desarrollo de una plataforma de entrenamiento cognitivo basada en interfaz cerebro-ordenador para prevenir los efectos del envejecimiento, con los requisitos de usabilidad que impone un usuario mayor.",
+   "en": "Communication on the design and development of a brain-computer interface-based cognitive training platform to prevent the effects of ageing, with the usability requirements an older user imposes."
+  },
+  "AdaBoost Classification to Detect Sleep ": {
+   "src": "titulo",
+   "es": "Comunicación sobre el uso del clasificador AdaBoost para detectar la apnea del sueño a partir de registros de flujo aéreo, con el objetivo de simplificar el diagnóstico frente a la polisomnografía completa.",
+   "en": "Communication on the use of the AdaBoost classifier to detect sleep apnoea from airflow recordings, with the aim of simplifying diagnosis compared with full polysomnography."
+  },
+  "Applying variable ranking to oximetric r": {
+   "src": "titulo",
+   "es": "Comunicación sobre la aplicación de técnicas de ordenación de variables a registros de oximetría en el diagnóstico de la apnea del sueño, para quedarse con las características que de verdad aportan información y descartar las redundantes.",
+   "en": "Communication on the application of variable ranking techniques to oximetry recordings in sleep apnoea diagnosis, in order to keep the features that genuinely carry information and discard the redundant ones."
+  },
+  "Classification Methods from Heart Rate V": {
+   "src": "titulo",
+   "es": "Comunicación sobre métodos de clasificación aplicados a la variabilidad de la frecuencia cardiaca como ayuda al diagnóstico del síndrome de apnea-hipopnea del sueño, una señal que se obtiene con un registro mucho más sencillo que el del sueño completo.",
+   "en": "Communication on classification methods applied to heart rate variability as an aid to the diagnosis of sleep apnoea-hypopnoea syndrome, a signal obtainable with a far simpler recording than full polysomnography."
+  },
+  "Nonlinear analysis of heart rate variabi": {
+   "src": "titulo",
+   "es": "Comunicación sobre el análisis no lineal de la variabilidad de la frecuencia cardiaca en pacientes con síndrome de apnea-hipopnea del sueño, atendiendo a si las medidas empleadas distinguen además el grado de gravedad y no solo la presencia de la enfermedad.",
+   "en": "Communication on the nonlinear analysis of heart rate variability in patients with sleep apnoea-hypopnoea syndrome, examining whether the measures used also distinguish severity and not merely the presence of the disease."
+  },
+  "Assessment of Spectral Bands of Interest": {
+   "src": "titulo",
+   "es": "Comunicación sobre la determinación de las bandas espectrales de la señal de flujo aéreo que resultan útiles para el diagnóstico del síndrome de apnea-hipopnea del sueño, en lugar de emplear las bandas convencionales por costumbre.",
+   "en": "Communication on determining which spectral bands of the airflow signal are useful for the diagnosis of sleep apnoea-hypopnoea syndrome, instead of using the conventional bands out of habit."
+  },
+  "Entropy Analysis of MEG Background Activ": {
+   "src": "titulo",
+   "es": "Comunicación sobre el análisis de entropía de la actividad magnetoencefalográfica de fondo en el trastorno por déficit de atención e hiperactividad, que cuantifica la irregularidad de la señal espontánea.",
+   "en": "Communication on the entropy analysis of background magnetoencephalographic activity in attention-deficit/hyperactivity disorder, which quantifies the irregularity of the spontaneous signal."
+  },
+  "Utilidad diagnóstica de la variabilidad ": {
+   "src": "titulo",
+   "es": "Comunicación sobre la utilidad diagnóstica de la variabilidad de la frecuencia cardiaca en pacientes con sospecha de síndrome de apnea-hipopnea del sueño, evaluada sobre la población que de verdad llega a la consulta con esa sospecha.",
+   "en": "Communication on the diagnostic usefulness of heart rate variability in patients with suspected sleep apnoea-hypopnoea syndrome, assessed in the population that actually reaches the clinic with that suspicion."
+  },
+  "Evaluación de bandas espectrales de inte": {
+   "src": "titulo",
+   "es": "Comunicación sobre la evaluación de las bandas espectrales de interés de la señal de flujo aéreo como ayuda al diagnóstico del síndrome de apnea-hipopnea del sueño.",
+   "en": "Communication on the assessment of the spectral bands of interest in the airflow signal as an aid to the diagnosis of sleep apnoea-hypopnoea syndrome."
+  },
+  "Extracción y selección de característica": {
+   "src": "titulo",
+   "es": "Comunicación sobre la extracción y selección de características de la señal de variabilidad del ritmo cardiaco como ayuda al diagnóstico de la apnea del sueño: primero se calculan muchos descriptores y después se eligen los pocos que aportan información no redundante.",
+   "en": "Communication on the extraction and selection of features from the heart rate variability signal as an aid to sleep apnoea diagnosis: many descriptors are computed first and then the few that carry non-redundant information are selected."
   }
  }
 }
