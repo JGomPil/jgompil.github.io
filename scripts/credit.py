@@ -272,32 +272,33 @@ def main():
         a = analiza(w, autores)
         if a["idx"] is None:
             continue
-        D = dec.get(doi)
+        tit40 = w.get("title", "")[:40]
+        D = dec.get(doi) or dec.get(tit40) or {}
         # El resumen escrito a mano gana al abstract: solo se escribe
         # cuando no hay abstract, o cuando el que hay no sirve.
         abstract = limpia((cross.get(doi) or {}).get("abstract", ""))
         # summary = lo que se enseña en castellano; summary_en, en ingles.
         # Si hay resumen escrito a mano se usa ese, y si no el abstract,
         # que esta en el idioma del articulo y vale para los dos.
-        M = mios.get(doi) or {}
-        res = M.get("es") or (D or {}).get("summary") or abstract
-        res_en = M.get("en") or (D or {}).get("summary_en") or abstract
+        M = mios.get(doi) or mios.get(tit40) or {}
+        res = M.get("es") or D.get("summary") or abstract
+        res_en = M.get("en") or D.get("summary_en") or abstract
         if res:
             conres += 1
         # Si el articulo declara quien hizo que, esa declaracion manda:
         # deducirlo de la posicion de la firma cuando el propio paper lo
         # dice por escrito es contradecir una fuente publicada.
-        r = (D.get("credit") or roles(a)) if D else roles(a)
+        r = D.get("credit") or roles(a)
         out[clave] = {
             "summary": res,
             "summary_en": res_en,
-            "summary_own": bool(M.get("es") or (D or {}).get("summary")),
+            "summary_own": bool(M.get("es") or D.get("summary")),
             "mine": aportacion(a, r, 0, bool(D)),
             "mine_en": aportacion(a, r, 1, bool(D)),
             "credit": r,
             "pos": a["pos"], "authors_n": a["n"], "only_tech": a["solo"],
             "source": "declarada" if D else "deducida",
-            "quote": (D or {}).get("quote", ""),
+            "quote": D.get("quote", ""),
             "check": not D,
         }
     d = {

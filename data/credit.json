@@ -185,9 +185,9 @@
    "check": false
   },
   "2025|Identifying Clinically Relevant OSA Phenotypes using HRV and": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Identificación de fenotipos de apnea obstructiva del sueño clínicamente relevantes a partir de la variabilidad de la frecuencia cardiaca, aplicando un análisis de redes de correlación ponderadas entre sujetos para agrupar pacientes con una fisiopatología parecida.",
+   "summary_en": "Identification of clinically relevant obstructive sleep apnoea phenotypes from heart rate variability, applying a subject-based weighted correlation network analysis to group patients with similar pathophysiology.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 9 firmantes, firmando en último lugar. El procesado de señal de EEG lo llevaron otros 6 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 9 authors, signing last. The EEG signal processing was carried out by 6 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
    "credit": [
@@ -260,9 +260,9 @@
    "check": true
   },
   "2025|Phenotypic Characterization of Sleep Apnea Using Clusters De": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Caracterización fenotípica de la apnea del sueño mediante grupos obtenidos de redes de correlación ponderadas entre sujetos construidas sobre la señal de saturación de oxígeno, como alternativa a clasificar a los pacientes solo por el índice de apnea-hipopnea.",
+   "summary_en": "Phenotypic characterisation of sleep apnoea through clusters derived from subject-based weighted correlation networks built on the oxygen saturation signal, as an alternative to classifying patients by the apnoea-hypopnoea index alone.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 9 firmantes. Dirigí el procesado de señal de EEG, con otros 6 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 9 authors. I led the EEG signal processing, with 6 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -283,9 +283,9 @@
    "check": true
   },
   "2025|El modelo de Georg Northoff. La Teoría Temporoespacial de la": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Capítulo de libro dedicado a la teoría temporoespacial de la conciencia de Georg Northoff, que explica la experiencia consciente a partir de cómo la actividad espontánea del cerebro organiza el tiempo y el espacio, y no a partir de un contenido o una región concretos. El capítulo expone el modelo y lo sitúa frente a las demás propuestas del campo.",
+   "summary_en": "Book chapter on Georg Northoff's spatiotemporal theory of consciousness, which explains conscious experience from the way the brain's spontaneous activity organises time and space rather than from any particular content or region. The chapter sets out the model and places it against the other proposals in the field.",
+   "summary_own": true,
    "mine": "Trabajo de autoría única: es mío de principio a fin, del planteamiento a la redacción.",
    "mine_en": "Single-authored work: mine from start to finish, from the initial idea to the write-up.",
    "credit": [
@@ -324,9 +324,9 @@
    "check": true
   },
   "2024|Programa de orientación, mentorización y profesionalización ": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el programa de orientación, mentorización y profesionalización del Grado en Ingeniería Biomédica de la Universidad de Valladolid, que acompaña al estudiante desde el primer curso hasta la salida profesional articulando la mentorización entre iguales, la tutoría académica y el contacto con el entorno laboral.",
+   "summary_en": "Communication on the guidance, mentoring and professional development programme of the Biomedical Engineering degree at the University of Valladolid, which accompanies students from their first year to their professional exit by combining peer mentoring, academic tutoring and contact with the working environment.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 4 firmantes. Dirigí el análisis de los datos, con otros 2 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 4 authors. I led the data analysis, with 2 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -367,9 +367,9 @@
    "check": true
   },
   "2024|An explainable XGBoost model to predict pediatric sleep apne": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Modelo XGBoost explicable que predice la resolución de la apnea del sueño infantil tras el tratamiento usando como entrada la nueva información fenotípica, con el objetivo de que la predicción pueda justificarse variable a variable ante el clínico.",
+   "summary_en": "Explainable XGBoost model predicting the resolution of paediatric sleep apnoea after treatment using the new phenotypic information as input, with the aim that the prediction can be justified variable by variable to the clinician.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 8 firmantes. Colaboré en el análisis de señal del sueño, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 8 authors. I contributed to the sleep signal analysis, together with 5 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -388,9 +388,9 @@
    "check": true
   },
   "2024|Automatic Prediction of Pediatric Postoperative Behavioral D": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Predicción automática de la alteración conductual postoperatoria en niños a partir de la actividad neuronal registrada durante la anestesia, de modo que el riesgo pueda estimarse en quirófano y no solo observando al paciente después.",
+   "summary_en": "Automatic prediction of postoperative behavioural disturbance in children from the neuronal activity recorded during anaesthesia, so that the risk can be estimated in the operating theatre rather than only by observing the patient afterwards.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 7 firmantes. Dirigí el análisis de los datos, con otros 2 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 7 authors. I led the data analysis, with 2 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -516,9 +516,9 @@
    "check": true
   },
   "2023|Predicción de complicaciones postoperatorias a partir de la ": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Predicción de complicaciones postoperatorias en pacientes pediátricos sometidos a anestesia mediante modelos de aprendizaje automático aplicados a la actividad neuronal registrada durante la intervención.",
+   "summary_en": "Prediction of postoperative complications in paediatric patients undergoing anaesthesia using machine learning models applied to the neuronal activity recorded during the procedure.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 5 firmantes. Dirigí el modelado con aprendizaje automático, con Roberto Hornero en el equipo. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 5 authors. I led the machine-learning modelling, with Roberto Hornero on the team. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -619,9 +619,9 @@
    "check": true
   },
   "2022|Characterization of the spectral content of resting-state el": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Caracterización del contenido espectral de la actividad electroencefalográfica en reposo en mujeres con migraña crónica, analizada banda por banda para describir el perfil neurofisiológico interictal de este subgrupo de pacientes.",
+   "summary_en": "Characterisation of the spectral content of resting-state electroencephalographic activity in women with chronic migraine, analysed band by band in order to describe the interictal neurophysiological profile of this subgroup of patients.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 8 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 8 authors. I contributed to the EEG signal processing, together with 4 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
