@@ -363,6 +363,66 @@
   "10.3390/e17010123": {
    "es": "Evaluación de la capacidad de la entropía espectral y la entropía multiescala para caracterizar el síndrome de apnea-hipopnea del sueño en registros de variabilidad de la frecuencia cardiaca de ciento ochenta y ocho sujetos, atendiendo además a si los resultados difieren entre hombres y mujeres. La entropía espectral calculada en las bandas de muy baja y de baja frecuencia caracteriza la apnea con independencia del sexo, mientras que la entropía multiescala parece capaz de distinguir rasgos propios de cada sexo; ambas resultan complementarias para la detección.",
    "en": "Assessment of the ability of spectral entropy and multiscale entropy to characterise sleep apnoea-hypopnoea syndrome in heart rate variability recordings from one hundred and eighty-eight subjects, also examining whether the results differ between men and women. Spectral entropy computed in the very low and low frequency bands characterises apnoea regardless of sex, whereas multiscale entropy appears able to distinguish sex-specific features; the two prove complementary for detection."
+  },
+  "Alteraciones patológicas de la estructur": {
+   "src": "titulo",
+   "es": "Comunicación sobre las alteraciones de la estructura neurofisiológica propias de cada subtipo de migraña en mujeres, analizadas sobre el electroencefalograma basal para comprobar si episódica y crónica se distinguen por algo más que la frecuencia de las crisis.",
+   "en": "Communication on the alterations of neurophysiological structure specific to each migraine subtype in women, analysed on the baseline electroencephalogram to test whether episodic and chronic migraine differ in anything beyond attack frequency."
+  },
+  "Análisis espectral de la electroencefalo": {
+   "src": "titulo",
+   "es": "Análisis espectral de la actividad electroencefalográfica basal reconstruida en el espacio de fuentes, en lugar de en los sensores, para diferenciar los subtipos de migraña: trabajar a nivel de fuente permite atribuir las diferencias a regiones corticales concretas y no solo a electrodos.",
+   "en": "Spectral analysis of baseline electroencephalographic activity reconstructed in source space rather than at the sensors, in order to differentiate migraine subtypes: working at source level makes it possible to attribute the differences to specific cortical regions and not just to electrodes."
+  },
+  "Subject-based association networks for c": {
+   "src": "titulo",
+   "es": "Comunicación que presenta las redes de asociación entre sujetos como herramienta de agrupamiento y fenotipado de la apnea del sueño infantil: en lugar de relacionar variables, la red relaciona pacientes entre sí, de modo que los grupos emergen de la semejanza global entre ellos.",
+   "en": "Communication presenting subject-based association networks as a tool for clustering and phenotyping paediatric sleep apnoea: instead of relating variables, the network relates patients to one another, so that groups emerge from their overall similarity."
+  },
+  "Exploring the robustness of the MEG func": {
+   "src": "titulo",
+   "es": "Exploración de la robustez de la red neuronal funcional obtenida por magnetoencefalografía en pacientes con demencia por enfermedad de Alzheimer, sometiendo la red a la eliminación progresiva de nodos y enlaces para medir cuánto resiste antes de perder sus propiedades.",
+   "en": "Exploration of the robustness of the functional neural network obtained by magnetoencephalography in patients with dementia due to Alzheimer's disease, subjecting the network to the progressive removal of nodes and links to measure how much it withstands before losing its properties."
+  },
+  "Overnight Slow Waves differ in children ": {
+   "src": "titulo",
+   "es": "Comunicación sobre las ondas lentas del sueño en niños con apnea obstructiva: sus características difieren de las de los niños sin apnea y podrían servir para caracterizar el deterioro cognitivo asociado, que es una de las consecuencias más preocupantes de la enfermedad a esas edades.",
+   "en": "Communication on overnight slow waves in children with obstructive sleep apnoea: their characteristics differ from those of children without apnoea and could serve to characterise the associated cognitive impairment, one of the most worrying consequences of the disease at that age."
+  },
+  "Breast cancer protection after full-term": {
+   "src": "titulo",
+   "es": "Comunicación sobre la protección frente al cáncer de mama que confieren un embarazo a término y la administración de gonadotropina coriónica humana recombinante, estudiada mediante análisis de redes de coexpresión génica, que atiende a cómo cambian las relaciones entre genes y no solo el nivel de expresión de cada uno.",
+   "en": "Communication on the protection against breast cancer conferred by full-term pregnancy and by recombinant human chorionic gonadotropin administration, studied through gene co-expression network analysis, which looks at how the relations between genes change and not only at each gene's expression level."
+  },
+  "Análisis de las alteraciones en la organ": {
+   "src": "titulo",
+   "es": "Análisis de cómo la enfermedad de Alzheimer altera la organización jerárquica de la actividad neuronal, es decir, el reparto entre las vías principales y las secundarias de la red funcional, más allá de medir si la conectividad global sube o baja.",
+   "en": "Analysis of how Alzheimer's disease alters the hierarchical organisation of neuronal activity, that is, the division between the primary and secondary pathways of the functional network, beyond measuring whether global connectivity rises or falls."
+  },
+  "Evaluación de la robustez de la red neur": {
+   "src": "titulo",
+   "es": "Evaluación de la robustez de la red neuronal funcional en la enfermedad de Alzheimer mediante un ataque iterativo a la red: se eliminan nodos y enlaces de forma progresiva y se mide la rapidez con que se degradan sus propiedades, que es una forma de cuantificar su resistencia.",
+   "en": "Assessment of the robustness of the functional neural network in Alzheimer's disease through an iterative attack on the network: nodes and links are removed progressively and the speed at which its properties degrade is measured, which is a way of quantifying its resilience."
+  },
+  "Estructura temporal y frecuencial altera": {
+   "src": "titulo",
+   "es": "Comunicación a la reunión anual de la Sociedad Española de Neurología sobre la alteración de la estructura temporal y frecuencial del registro electrofisiológico basal entre crisis, que separa la migraña crónica de la episódica y ofrece un criterio distinto del número de días de cefalea al mes.",
+   "en": "Communication to the annual meeting of the Spanish Society of Neurology on the altered temporal and frequency structure of the interictal baseline electrophysiological recording, which separates chronic from episodic migraine and offers a criterion other than the number of headache days per month."
+  },
+  "Redes de asociación: una nueva forma de ": {
+   "src": "titulo",
+   "es": "Comunicación que propone las redes de asociación como forma de explorar la huella fisiopatológica de la enfermedad de Alzheimer: la red se construye entre sujetos, de manera que los pacientes se agrupan por su parecido global y la estructura resultante describe el curso de la enfermedad.",
+   "en": "Communication proposing association networks as a way of exploring the pathophysiological fingerprint of Alzheimer's disease: the network is built between subjects, so that patients group by their overall similarity and the resulting structure describes the course of the disease."
+  },
+  "Programa de acción tutorial en el Grado ": {
+   "src": "titulo",
+   "es": "Comunicación sobre el programa de acción tutorial del Grado en Ingeniería Biomédica de la Universidad de Valladolid, que organiza el acompañamiento del estudiante por parte del profesorado a lo largo de la titulación y articula la detección temprana de dificultades.",
+   "en": "Communication on the tutorial action programme of the Biomedical Engineering degree at the University of Valladolid, which organises the support students receive from teaching staff throughout the degree and sets up the early detection of difficulties."
+  },
+  "Tutorización de Trabajos Fin de Grado y ": {
+   "src": "titulo",
+   "es": "Comunicación sobre un método de tutorización de trabajos fin de grado y fin de máster que combina el seguimiento mediante tableros de Trello con actividades formativas específicas, de modo que el estudiante tiene en todo momento visibles las tareas, los plazos y el estado de su trabajo.",
+   "en": "Communication on a method for supervising bachelor's and master's theses that combines tracking through Trello boards with specific training activities, so that students can see their tasks, deadlines and the state of their work at all times."
   }
  }
 }

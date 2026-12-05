@@ -638,9 +638,9 @@
    "check": true
   },
   "2022|Alteraciones patológicas de la estructura neurofisiológica e": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre las alteraciones de la estructura neurofisiológica propias de cada subtipo de migraña en mujeres, analizadas sobre el electroencefalograma basal para comprobar si episódica y crónica se distinguen por algo más que la frecuencia de las crisis.",
+   "summary_en": "Communication on the alterations of neurophysiological structure specific to each migraine subtype in women, analysed on the baseline electroencephalogram to test whether episodic and chronic migraine differ in anything beyond attack frequency.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 9 firmantes. Colaboré en el análisis de los datos, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 9 authors. I contributed to the data analysis, together with 4 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -658,9 +658,9 @@
    "check": true
   },
   "2022|Análisis espectral de la electroencefalográfica basal a nive": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Análisis espectral de la actividad electroencefalográfica basal reconstruida en el espacio de fuentes, en lugar de en los sensores, para diferenciar los subtipos de migraña: trabajar a nivel de fuente permite atribuir las diferencias a regiones corticales concretas y no solo a electrodos.",
+   "summary_en": "Spectral analysis of baseline electroencephalographic activity reconstructed in source space rather than at the sensors, in order to differentiate migraine subtypes: working at source level makes it possible to attribute the differences to specific cortical regions and not just to electrodes.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 8 firmantes. Dirigí el procesado de señal de EEG, con otros 3 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 8 authors. I led the EEG signal processing, with 3 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -681,9 +681,9 @@
    "check": true
   },
   "2022|Subject-based association networks for clustering analysis a": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación que presenta las redes de asociación entre sujetos como herramienta de agrupamiento y fenotipado de la apnea del sueño infantil: en lugar de relacionar variables, la red relaciona pacientes entre sí, de modo que los grupos emergen de la semejanza global entre ellos.",
+   "summary_en": "Communication presenting subject-based association networks as a tool for clustering and phenotyping paediatric sleep apnoea: instead of relating variables, the network relates patients to one another, so that groups emerge from their overall similarity.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG, con otros 4 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 6 authors. I led the EEG signal processing, with 4 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -704,9 +704,9 @@
    "check": true
   },
   "2022|Exploring the robustness of the MEG functional neural networ": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Exploración de la robustez de la red neuronal funcional obtenida por magnetoencefalografía en pacientes con demencia por enfermedad de Alzheimer, sometiendo la red a la eliminación progresiva de nodos y enlaces para medir cuánto resiste antes de perder sus propiedades.",
+   "summary_en": "Exploration of the robustness of the functional neural network obtained by magnetoencephalography in patients with dementia due to Alzheimer's disease, subjecting the network to the progressive removal of nodes and links to measure how much it withstands before losing its properties.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I contributed to the EEG signal processing, together with 4 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -790,9 +790,9 @@
    "check": true
   },
   "2022|Overnight Slow Waves differ in children suffering from sleep": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre las ondas lentas del sueño en niños con apnea obstructiva: sus características difieren de las de los niños sin apnea y podrían servir para caracterizar el deterioro cognitivo asociado, que es una de las consecuencias más preocupantes de la enfermedad a esas edades.",
+   "summary_en": "Communication on overnight slow waves in children with obstructive sleep apnoea: their characteristics differ from those of children without apnoea and could serve to characterise the associated cognitive impairment, one of the most worrying consequences of the disease at that age.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 9 firmantes. Colaboré en el análisis de señal del sueño, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 9 authors. I contributed to the sleep signal analysis, together with 5 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -958,9 +958,9 @@
    "check": true
   },
   "2021|Breast cancer protection after full-term pregnancy and r-hCG": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la protección frente al cáncer de mama que confieren un embarazo a término y la administración de gonadotropina coriónica humana recombinante, estudiada mediante análisis de redes de coexpresión génica, que atiende a cómo cambian las relaciones entre genes y no solo el nivel de expresión de cada uno.",
+   "summary_en": "Communication on the protection against breast cancer conferred by full-term pregnancy and by recombinant human chorionic gonadotropin administration, studied through gene co-expression network analysis, which looks at how the relations between genes change and not only at each gene's expression level.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG, con Roberto Hornero en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the EEG signal processing, with Roberto Hornero on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -1022,9 +1022,9 @@
    "check": true
   },
   "2021|Análisis de las alteraciones en la organización jerárquica d": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Análisis de cómo la enfermedad de Alzheimer altera la organización jerárquica de la actividad neuronal, es decir, el reparto entre las vías principales y las secundarias de la red funcional, más allá de medir si la conectividad global sube o baja.",
+   "summary_en": "Analysis of how Alzheimer's disease alters the hierarchical organisation of neuronal activity, that is, the division between the primary and secondary pathways of the functional network, beyond measuring whether global connectivity rises or falls.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 5 firmantes, firmando en penúltimo lugar. El análisis de los datos lo llevaron otros 4 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 5 authors, signing second to last. The data analysis was carried out by 4 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
    "credit": [
@@ -1041,9 +1041,9 @@
    "check": true
   },
   "2021|Evaluación de la robustez de la red neuronal funcional en la": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Evaluación de la robustez de la red neuronal funcional en la enfermedad de Alzheimer mediante un ataque iterativo a la red: se eliminan nodos y enlaces de forma progresiva y se mide la rapidez con que se degradan sus propiedades, que es una forma de cuantificar su resistencia.",
+   "summary_en": "Assessment of the robustness of the functional neural network in Alzheimer's disease through an iterative attack on the network: nodes and links are removed progressively and the speed at which its properties degrade is measured, which is a way of quantifying its resilience.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 7 firmantes. Colaboré en el análisis de los datos, junto a otros 3 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 7 authors. I contributed to the data analysis, together with 3 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -1328,9 +1328,9 @@
    "check": true
   },
   "2020|Estructura temporal y frecuencial alterada en electrofisiolo": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación a la reunión anual de la Sociedad Española de Neurología sobre la alteración de la estructura temporal y frecuencial del registro electrofisiológico basal entre crisis, que separa la migraña crónica de la episódica y ofrece un criterio distinto del número de días de cefalea al mes.",
+   "summary_en": "Communication to the annual meeting of the Spanish Society of Neurology on the altered temporal and frequency structure of the interictal baseline electrophysiological recording, which separates chronic from episodic migraine and offers a criterion other than the number of headache days per month.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el análisis de los datos, con Roberto Hornero en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the data analysis, with Roberto Hornero on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -1350,9 +1350,9 @@
    "check": true
   },
   "2020|Redes de asociación: una nueva forma de explorar la huella f": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación que propone las redes de asociación como forma de explorar la huella fisiopatológica de la enfermedad de Alzheimer: la red se construye entre sujetos, de manera que los pacientes se agrupan por su parecido global y la estructura resultante describe el curso de la enfermedad.",
+   "summary_en": "Communication proposing association networks as a way of exploring the pathophysiological fingerprint of Alzheimer's disease: the network is built between subjects, so that patients group by their overall similarity and the resulting structure describes the course of the disease.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 7 firmantes. Colaboré en el análisis de los datos, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 7 authors. I contributed to the data analysis, together with 5 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -1428,9 +1428,9 @@
    "check": true
   },
   "2020|Programa de acción tutorial en el Grado en Ingeniería Bioméd": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el programa de acción tutorial del Grado en Ingeniería Biomédica de la Universidad de Valladolid, que organiza el acompañamiento del estudiante por parte del profesorado a lo largo de la titulación y articula la detección temprana de dificultades.",
+   "summary_en": "Communication on the tutorial action programme of the Biomedical Engineering degree at the University of Valladolid, which organises the support students receive from teaching staff throughout the degree and sets up the early detection of difficulties.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 7 firmantes. Colaboré en el análisis de los datos, junto a otros 6 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 7 authors. I contributed to the data analysis, together with 6 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -1446,9 +1446,9 @@
    "check": true
   },
   "2020|Tutorización de Trabajos Fin de Grado y Trabajos Fin de Mást": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre un método de tutorización de trabajos fin de grado y fin de máster que combina el seguimiento mediante tableros de Trello con actividades formativas específicas, de modo que el estudiante tiene en todo momento visibles las tareas, los plazos y el estado de su trabajo.",
+   "summary_en": "Communication on a method for supervising bachelor's and master's theses that combines tracking through Trello boards with specific training activities, so that students can see their tasks, deadlines and the state of their work at all times.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Colaboré en el análisis de los datos, junto a otros 8 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I contributed to the data analysis, together with 8 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
