@@ -1563,9 +1563,9 @@
    "check": true
   },
   "2020|Characterization of Neural Activity Using Complex Network Th": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Capítulo de libro sobre la caracterización de la actividad neural con teoría de redes complejas: cómo se construye una red funcional a partir de un registro electrofisiológico, qué parámetros resumen sus propiedades —segregación, integración, mundo pequeño— y qué dicen esos parámetros cuando se comparan sujetos sanos y enfermos.",
+   "summary_en": "Book chapter on the characterisation of neural activity with complex network theory: how a functional network is built from an electrophysiological recording, which parameters summarise its properties -segregation, integration, small-worldness- and what those parameters say when healthy and ill subjects are compared.",
+   "summary_own": true,
    "mine": "Trabajo de autoría única: es mío de principio a fin, del planteamiento a la redacción.",
    "mine_en": "Single-authored work: mine from start to finish, from the initial idea to the write-up.",
    "credit": [
@@ -1609,9 +1609,9 @@
    "check": true
   },
   "2019|Hiperconectividad cortical basal en migraña crónica asociada": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la hiperconectividad cortical que presentan en reposo los pacientes con migraña crónica, concentrada en los ritmos beta, lo que apunta a un estado basal de excitabilidad aumentada entre crisis.",
+   "summary_en": "Communication on the resting cortical hyperconnectivity found in patients with chronic migraine, concentrated in the beta rhythms, which points to a baseline state of increased excitability between attacks.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el análisis de los datos, con otros 2 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the data analysis, with 2 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -1631,9 +1631,9 @@
    "check": true
   },
   "2019|Deep learning architecture based on the combination of convo": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Arquitectura de aprendizaje profundo que combina capas convolucionales y recurrentes para decodificar potenciales evocados en interfaces cerebro-ordenador: las capas convolucionales extraen los patrones espaciales y de forma de onda y las recurrentes aprovechan la secuencia temporal de las estimulaciones.",
+   "summary_en": "Deep learning architecture combining convolutional and recurrent layers to decode event-related potentials in brain-computer interfaces: the convolutional layers extract spatial and waveform patterns while the recurrent ones exploit the temporal sequence of stimulations.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El desarrollo de la interfaz cerebro-ordenador lo llevaron otros 3 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 4 authors, signing second to last. The brain-computer interface development was carried out by 3 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
    "credit": [
@@ -1650,9 +1650,9 @@
    "check": true
   },
   "2019|Electrophysiological underpinnings of functional connectivit": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre los fundamentos electrofisiológicos de la conectividad funcional en la migraña episódica y la crónica, analizando qué ritmos sostienen las diferencias de conectividad entre ambos subtipos durante el periodo entre crisis.",
+   "summary_en": "Communication on the electrophysiological underpinnings of functional connectivity in episodic and chronic migraine, analysing which rhythms sustain the connectivity differences between the two subtypes during the interictal period.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 5 firmantes. Dirigí el procesado de señal de EEG, con otros 2 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 5 authors. I led the EEG signal processing, with 2 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -1673,9 +1673,9 @@
    "check": true
   },
   "2019|Network analysis on overnight EEG spectrum to assess relatio": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Análisis de red aplicado al espectro del electroencefalograma de sueño completo para estudiar la relación entre la apnea del sueño infantil y el rendimiento cognitivo: la red se construye entre bandas y canales, de modo que lo que se mide es la organización del espectro y no la potencia de cada banda por separado.",
+   "summary_en": "Network analysis applied to the overnight electroencephalogram spectrum to study the relationship between paediatric sleep apnoea and cognitive performance: the network is built across bands and channels, so what is measured is the organisation of the spectrum rather than the power of each band separately.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 9 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 9 authors. I contributed to the EEG signal processing, together with 5 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -1713,9 +1713,9 @@
    "check": true
   },
   "2019|Control asíncrono de sistemas BCI basados en ERP mediante la": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el control asíncrono de interfaces cerebro-ordenador basadas en potenciales evocados: detectando los potenciales evocados visuales de estado estable que generan los estímulos periféricos, el sistema distingue si el usuario está atendiendo o no y deja de seleccionar cuando no lo está.",
+   "summary_en": "Communication on the asynchronous control of event-related potential brain-computer interfaces: by detecting the steady-state visual evoked potentials generated by the peripheral stimuli, the system tells whether the user is attending or not and stops selecting when they are not.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El desarrollo de la interfaz cerebro-ordenador lo llevaron otros 3 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 4 authors, signing second to last. The brain-computer interface development was carried out by 3 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
    "credit": [
@@ -1872,9 +1872,9 @@
    "check": true
   },
   "2019|A brain–computer interface web browser for multiple sclerosi": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Capítulo sobre un navegador web controlado por interfaz cerebro-ordenador evaluado con pacientes de esclerosis múltiple, una población en la que la pérdida progresiva de control motor hace que el acceso a internet por medios convencionales se vuelva difícil.",
+   "summary_en": "Chapter on a web browser controlled by a brain-computer interface and evaluated with multiple sclerosis patients, a population in whom the progressive loss of motor control makes access to the internet by conventional means increasingly difficult.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 4 firmantes, firmando en penúltimo lugar. El desarrollo de la interfaz cerebro-ordenador lo llevaron otros 3 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 4 authors, signing second to last. The brain-computer interface development was carried out by 3 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
    "credit": [
@@ -1914,9 +1914,9 @@
    "check": true
   },
   "2018|Modificaciones en el registro electroencefalográfico basal t": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre los cambios que se observan en el electroencefalograma basal después de una sesión de estimulación transcraneal por corriente directa, con el fin de comprobar si la estimulación deja una huella medible en la actividad espontánea.",
+   "summary_en": "Communication on the changes observed in the baseline electroencephalogram after a session of transcranial direct current stimulation, in order to test whether the stimulation leaves a measurable trace in spontaneous activity.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 8 firmantes. Colaboré en el análisis de los datos, junto a otros 2 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 8 authors. I contributed to the data analysis, together with 2 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -1951,9 +1951,9 @@
    "check": true
   },
   "2018|Changes in spectral analyses of spontaneous electroencephalo": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre los cambios en las medidas espectrales de la actividad electroencefalográfica espontánea tras estimulación transcraneal por corriente directa, analizados banda por banda para localizar en qué rangos de frecuencia se concentra el efecto.",
+   "summary_en": "Communication on the changes in spectral measures of spontaneous electroencephalographic activity after transcranial direct current stimulation, analysed band by band in order to locate the frequency ranges where the effect concentrates.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 6 firmantes. Dirigí el procesado de señal de EEG, con Roberto Hornero en el equipo. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 6 authors. I led the EEG signal processing, with Roberto Hornero on the team. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -2014,9 +2014,9 @@
    "check": true
   },
   "2018|KCNH2 Polymorphism associated to altered EEG functional netw": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la asociación entre un polimorfismo del gen KCNH2, que codifica un canal de potasio dependiente de voltaje, y la alteración de la modulación de la red funcional medida por electroencefalografía en la esquizofrenia, usando la conectividad como fenotipo intermedio entre el gen y el cuadro clínico.",
+   "summary_en": "Communication on the association between a polymorphism of the KCNH2 gene, which encodes a voltage-gated potassium channel, and the altered modulation of the functional network measured by electroencephalography in schizophrenia, using connectivity as an intermediate phenotype between gene and clinical picture.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 5 firmantes, firmando en penúltimo lugar. Soy el único firmante del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; hice el análisis y la estadística; validé los resultados; supervisé el desarrollo del trabajo; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 5 authors, signing second to last. I am the only author from the technical side. Specifically: framed the research question; designed the methodology; ran the analysis and the statistics; validated the results; supervised the work; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2101,9 +2101,9 @@
    "check": true
   },
   "2017|Análisis espectral de actividad electroencefalográfica basal": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el análisis espectral de la actividad electroencefalográfica basal en pacientes con migraña, dirigido a describir su perfil entre crisis cuando no hay dolor y el registro parece normal a simple vista.",
+   "summary_en": "Communication on the spectral analysis of baseline electroencephalographic activity in migraine patients, aimed at describing their interictal profile at a time when there is no pain and the recording looks normal to the naked eye.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 8 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 2 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 8 authors. I contributed to the EEG signal processing, together with 2 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -2122,9 +2122,9 @@
    "check": true
   },
   "2017|Caracterización de la actividad neuronal en pacientes con en": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la caracterización de la actividad neuronal en pacientes con enfermedad de Alzheimer después de una sesión de estimulación, para medir si la intervención modifica la actividad espontánea y en qué dirección.",
+   "summary_en": "Communication on the characterisation of neuronal activity in patients with Alzheimer's disease after a stimulation session, in order to measure whether the intervention alters spontaneous activity and in which direction.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Colaboré en el análisis de los datos, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I contributed to the data analysis, together with 5 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -2161,9 +2161,9 @@
    "check": true
   },
   "2017|Sistema Brain-Computer Interface de Navegación Web Orientado": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre un sistema de navegación web controlado por interfaz cerebro-ordenador y dirigido a personas con discapacidad grave, concebido desde el principio para el contexto asistencial y no como demostración de laboratorio.",
+   "summary_en": "Communication on a web navigation system controlled by a brain-computer interface and aimed at severely disabled people, designed from the outset for an assistive context rather than as a laboratory demonstration.",
+   "summary_own": true,
    "mine": "Segundo autor de un trabajo con 5 firmantes. Colaboré en el desarrollo de la interfaz cerebro-ordenador, junto a otros 4 compañeros del ámbito técnico. En concreto: diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; revisé y edité el texto antes del envío.",
    "mine_en": "Second author of a paper with 5 authors. I contributed to the brain-computer interface development, together with 4 other colleagues on the technical side. Specifically: designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; reviewed and edited the text before submission.",
    "credit": [
@@ -2200,9 +2200,9 @@
    "check": true
   },
   "2017|Neurocognitive Training by means of a Motor Imagery-Based Br": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre un entrenamiento neurocognitivo mediante una interfaz cerebro-ordenador basada en imaginación motora en personas mayores, con el objetivo de comprobar si el entrenamiento mejora las funciones cognitivas que se deterioran con la edad.",
+   "summary_en": "Communication on neurocognitive training through a motor imagery-based brain-computer interface in older people, with the aim of testing whether the training improves the cognitive functions that decline with age.",
+   "summary_own": true,
    "mine": "Primer autor de un trabajo con 3 firmantes. Dirigí el desarrollo de la interfaz cerebro-ordenador, con otros 2 compañeros del ámbito técnico en el equipo. En concreto: planteé la pregunta de investigación; diseñé la metodología; programé el procesado; hice el análisis y la estadística; validé los resultados; preparé las figuras; escribí el borrador del manuscrito; revisé y edité el texto antes del envío.",
    "mine_en": "First author of a paper with 3 authors. I led the brain-computer interface development, with 2 other colleagues on the technical side on the team. Specifically: framed the research question; designed the methodology; wrote the processing code; ran the analysis and the statistics; validated the results; prepared the figures; wrote the first draft of the manuscript; reviewed and edited the text before submission.",
    "credit": [
@@ -2223,9 +2223,9 @@
    "check": true
   },
   "2017|Phase-Amplitude Coupling Analysis of Spontaneous EEG Activit": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre el análisis del acoplamiento fase-amplitud en la actividad electroencefalográfica espontánea de pacientes con enfermedad de Alzheimer: la medida describe cómo la fase de los ritmos lentos organiza la amplitud de los rápidos, un mecanismo de coordinación entre escalas que la enfermedad podría alterar.",
+   "summary_en": "Communication on phase-amplitude coupling analysis in the spontaneous electroencephalographic activity of patients with Alzheimer's disease: the measure describes how the phase of slow rhythms organises the amplitude of fast ones, a cross-scale coordination mechanism that the disease may disrupt.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Colaboré en el procesado de señal de EEG, junto a otros 6 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; validé los resultados; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I contributed to the EEG signal processing, together with 6 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; validated the results; reviewed and edited the text before submission.",
    "credit": [
@@ -2309,9 +2309,9 @@
    "check": true
   },
   "2016|Caracterización de la actividad neuronal en pacientes con la": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la caracterización de la actividad neuronal en pacientes con enfermedad de Alzheimer después de una sesión de estimulación, para medir si la intervención modifica la actividad espontánea y en qué dirección.",
+   "summary_en": "Communication on the characterisation of neuronal activity in patients with Alzheimer's disease after a stimulation session, in order to measure whether the intervention alters spontaneous activity and in which direction.",
+   "summary_own": true,
    "mine": "Coautor de un trabajo con 9 firmantes. Colaboré en el análisis de los datos, junto a otros 5 compañeros del ámbito técnico. En concreto: diseñé la metodología; hice el análisis y la estadística; revisé y edité el texto antes del envío.",
    "mine_en": "Co-author of a paper with 9 authors. I contributed to the data analysis, together with 5 other colleagues on the technical side. Specifically: designed the methodology; ran the analysis and the statistics; reviewed and edited the text before submission.",
    "credit": [
@@ -2555,9 +2555,9 @@
    "check": true
   },
   "2015|Caracterización de la actividad neuronal en enfermos de Alzh": {
-   "summary": "",
-   "summary_en": "",
-   "summary_own": false,
+   "summary": "Comunicación sobre la caracterización de la actividad neuronal en pacientes con enfermedad de Alzheimer después de una sesión de estimulación, para medir si la intervención modifica la actividad espontánea y en qué dirección.",
+   "summary_en": "Communication on the characterisation of neuronal activity in patients with Alzheimer's disease after a stimulation session, in order to measure whether the intervention alters spontaneous activity and in which direction.",
+   "summary_own": true,
    "mine": "Autor sénior de un trabajo con 6 firmantes, firmando en penúltimo lugar. El análisis de los datos lo llevaron otros 3 compañeros del ámbito técnico. En concreto: planteé la pregunta de investigación; diseñé la metodología; supervisé el desarrollo del trabajo; revisé y edité el texto antes del envío.",
    "mine_en": "Senior author of a paper with 6 authors, signing second to last. The data analysis was carried out by 3 other colleagues on the technical side. Specifically: framed the research question; designed the methodology; supervised the work; reviewed and edited the text before submission.",
    "credit": [
