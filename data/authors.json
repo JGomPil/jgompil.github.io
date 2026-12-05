@@ -1,5 +1,5 @@
 {
- "_readme": "Quien firma como ingeniero o informatico y quien como clinico o investigador no tecnico. No es un juicio sobre nadie: decide quien pudo hacer el procesado de senal y el analisis, y por tanto que roles de la taxonomia CRediT corresponden a Javier en cada articulo. Si es el unico tecnico de la lista de firmantes, el procesado, la estadistica y las figuras son suyos; si hay mas, se declaran como compartidos. La lista se revisa a mano: un nombre mal clasificado cambia la declaracion de autoria, que es justo lo que ANECA pide que sea exacto.",
+ "_readme": "Quien firma como ingeniero o informatico y quien como clinico o investigador no tecnico. No es un juicio sobre nadie: decide quien pudo hacer el procesado de senal y el analisis, y por tanto que roles de la taxonomia CRediT corresponden a Javier en cada articulo. Si es el unico tecnico de la lista de firmantes, el procesado, la estadistica y las figuras son suyos; si hay mas, se declaran como compartidos. La lista se revisa a mano: un nombre mal clasificado cambia la declaracion de autoria, que es justo lo que ANECA pide que sea exacto. Y 'dirigidos' son las personas cuyos analisis dirigio sin ser ellas del ambito tecnico: cuando una de ellas firma delante, lo suyo no es programar el procesado ni escribir el borrador, sino haber conducido el trabajo de otro. Annemarie Wolff hizo los analisis de sus propios articulos y el los dirigio, como dice la declaracion publicada en Scientific Reports: \"A.W. performed the data analysis with direction from G.N., J.G.-P. and T.N.\".",
  "tech": [
   "Aarón Maturana-Candelas",
   "Adrián Martín-Montero",
@@ -42,5 +42,9 @@
   "Roberto Hornero",
   "Vicente Molina",
   "Ángel Luis Guerrero"
- ]
+ ],
+ "dirigidos": [
+  "Annemarie Wolff"
+ ],
+ "_nota_dudosas": "Dos casos que hubo que preguntar, porque de ellos depende en cuantos trabajos se declara ser el unico firmante del ambito tecnico. Ninguna de las dos es tecnica pura, asi que ninguna entra en 'tech', pero por motivos distintos: con Alba Lubeiro el analisis lo hizo el, y por eso en sus articulos la ficha dice que hizo el analisis y la estadistica; a Annemarie Wolff la dirigio en los analisis, que hizo ella, y por eso va en 'dirigidos' y en sus articulos la ficha habla de metodologia, supervision, validacion y revision, no de programar."
 }

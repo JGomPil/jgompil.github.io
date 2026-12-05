@@ -78,11 +78,20 @@ def analiza(w, autores):
     # lo conduce esa persona: lo suyo es colaborar, no dirigir. Si el
     # primero es clinico, el procesado lo lleva quien sabe hacerlo.
     primero_tec = bool(A) and yo != 0 and any(mismo(A[0], t) for t in autores["tech"])
+    # Alguien a quien dirigio firmando delante: el analisis es de esa
+    # persona y lo suyo fue conducirlo, no hacerlo.
+    dirigido = bool(A) and yo != 0 and any(
+        mismo(A[0], t) for t in autores.get("dirigidos", []))
     return {"pos": pos, "n": n, "solo": not tec, "tec": tec, "sen": sen,
-            "temas": temas, "idx": yo, "primero_tec": primero_tec}
+            "temas": temas, "idx": yo, "primero_tec": primero_tec,
+            "dirigido": dirigido}
 
 
 def roles(a):
+    if a.get("dirigido"):
+        # Diseñar el estudio, dirigir a quien lo ejecuta, dar el visto
+        # bueno a lo que sale y repasar el texto. Nada de programar.
+        return ["methodology", "supervision", "validation", "review"]
     """Los roles CRediT que se siguen de la posición y de la compañía."""
     r = ["review"]                      # revisa siempre: regla suya
     solo, pos = a["solo"], a["pos"]
@@ -209,6 +218,11 @@ def aportacion(a, roles, i, declarada=False):
                  "dice esto." if i == 0 else
                  "This is what the paper's own author-contribution statement "
                  "says.")
+    elif a.get("dirigido"):
+        f.append("El análisis lo hizo quien firma en primer lugar, a quien "
+                 "dirigí en esa parte del trabajo." if i == 0 else
+                 "The analysis was carried out by the first author, whom I "
+                 "directed in that part of the work.")
     elif a["solo"]:
         f.append("Soy el único firmante del ámbito técnico." if i == 0
                  else "I am the only author from the technical side.")
