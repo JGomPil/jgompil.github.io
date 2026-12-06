@@ -2571,6 +2571,18 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .ix-l a:hover .ix-t { text-decoration: underline; }
 .ix-n { min-width: 2.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .ix-p { color: var(--muted); font-weight: 400; font-size: .82rem; }
+/* Un 1.2.1 no esta al mismo nivel que un 1.2: es una parte suya. Si
+   los dos se escriben igual y arrancan en el mismo margen, el indice
+   miente sobre la estructura del baremo, que es justo lo que se
+   consulta aqui. Asi que los subapartados entran un poco y se
+   escriben mas pequenos, con el numero en gris en vez de en color. */
+.ix-sub { margin-left: 1.5rem; }
+.ix-sub > a { font-size: .9rem; }
+.ix-sub .ix-n { min-width: 3rem; color: var(--muted); font-weight: 400; }
+.ix-sub .ix-t { font-weight: 400; }
+.ix-sub .ix-p { font-size: .76rem; }
+.ix-sub em { margin-left: 3.55rem !important; font-size: .82rem; }
+
 .ix-l em { margin-left: 3.15rem; font-style: normal; color: var(--muted);
   font-size: .88rem; line-height: 1.45; }
 @media (max-width: 640px) {
@@ -2658,3 +2670,26 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
   line-height: 1.5;
 }
 .patent-inv b { color: var(--text); }
+
+/* Cabecera de un apartado que no tiene pagina propia: se lee como
+   titulo de grupo, no como un enlace que no lleva a ninguna parte. */
+.ix-l li.ix-pad { display: flex; gap: .55rem; align-items: baseline;
+                  margin-top: .55rem; font-weight: 600; }
+.ix-l li.ix-pad:first-child { margin-top: 0; }
+.ix-pad .ix-n { color: var(--accent); }
+.ix-pad .ix-p { font-weight: 400; }
+
+/* La puerta de la pagina privada. */
+.pw { display: grid; place-items: center; min-height: 100vh; padding: 2rem; }
+.pw-box { display: grid; gap: .6rem; max-width: 24rem; width: 100%;
+          padding: 2rem; border: 1px solid var(--line);
+          border-radius: var(--r, 10px); background: var(--card, #fff); }
+.pw-box h1 { margin: 0; font-size: 1.3rem; }
+.pw-box p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.pw-no { color: var(--bad, #b3261e) !important; }
+.pw-box label { margin-top: .4rem; font-size: .8rem; font-weight: 600; }
+.pw-box input { padding: .55rem .7rem; border: 1px solid var(--line);
+                border-radius: 8px; font: inherit; background: var(--bg); color: var(--fg); }
+.pw-box button { padding: .55rem 1rem; border: 0; border-radius: 8px;
+                 background: var(--accent); color: #fff; font: inherit;
+                 font-weight: 600; cursor: pointer; }

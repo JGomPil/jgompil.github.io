@@ -8,5 +8,8 @@
 # declara igualmente en Search Console.
 User-agent: *
 Allow: /
+# Menos la pagina de evidencias, que es privada: su contenido va
+# cifrado, pero no hay razon para que figure en un buscador.
+Disallow: /evidencias.html
 
 Sitemap: https://jgompil.github.io/sitemap.xml

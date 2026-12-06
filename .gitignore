@@ -36,3 +36,7 @@ scripts/retrato-tarjeta.png
 
 # Ajustes locales de Claude Code (permisos de esta maquina)
 .claude/settings.local.json
+
+# Lo que no se publica de evidencias: su version cifrada, data/privado.enc,
+# si se sube; esta no.
+data/privado.json

@@ -44,6 +44,18 @@
 
   /* Que es cada apartado, en una linea. Los numeros del baremo no
      dicen nada por si solos y hay diecinueve. */
+  /* Los apartados de segundo nivel del bloque 2 no se pintan por
+     separado -no hay meritos que colgar de "2.1" sin mas, solo de sus
+     subapartados-, pero en el indice tienen que salir: si no, los
+     2.1.1 y 2.1.2 aparecen sangrados bajo nada y el indice cuenta mal
+     la estructura del baremo. Nombres y rangos del anexo de criterios,
+     pagina 9. Ojo con el 2.3: su minimo es 0, no 5. */
+  const PADRES = {
+    "2.1": ["Experiencia docente", "25–45 puntos"],
+    "2.2": ["Calidad de la actividad docente e innovación", "5–40 puntos"],
+    "2.3": ["Tutorización docente", "0–15 puntos"],
+  };
+
   const QUE_ES = {
     "—": "Nueve meses fuera de la universidad de la tesis. No puntúa: se cumple o la solicitud se inadmite.",
     "1.1": "Qué financiación has conseguido y con qué papel en el equipo.",
@@ -84,12 +96,27 @@
       return `
         <div class="ix-g">
           <p class="ix-h"><b>${esc(rotulo)}</b> ${esc(pie)}</p>
-          <ol class="ix-l">${aps.map((a) => `
-            <li><a href="#${ancla(a.num)}">
+          <ol class="ix-l">${aps.map((a, i) => {
+            const t = String(a.num).split(".");
+            const sub = t.length > 2;
+            const padre = sub ? t.slice(0, 2).join(".") : "";
+            // La cabecera solo se escribe una vez, ante el primer hijo,
+            // y solo si el padre no tiene apartado propio en la pagina.
+            const falta = sub && PADRES[padre]
+              && !INDICE.some((x) => x.num === padre)
+              && String(aps[i - 1] ? aps[i - 1].num : "").indexOf(padre + ".") !== 0;
+            return (falta ? `
+            <li class="ix-pad">
+              <span class="ix-n">${esc(padre)}</span>
+              <span class="ix-t">${esc(PADRES[padre][0])}</span>
+              <span class="ix-p">${esc(PADRES[padre][1])}</span>
+            </li>` : "") + `
+            <li${sub ? ' class="ix-sub"' : ""}><a href="#${ancla(a.num)}">
               <span class="ix-n">${esc(a.num)}</span>
               <span class="ix-t">${esc(a.nombre)}</span>
               ${a.puntos ? `<span class="ix-p">${esc(a.puntos)}</span>` : ""}
-            </a>${QUE_ES[a.num] ? `<em>${esc(QUE_ES[a.num])}</em>` : ""}</li>`).join("")}
+            </a>${QUE_ES[a.num] ? `<em>${esc(QUE_ES[a.num])}</em>` : ""}</li>`;
+          }).join("")}
           </ol>
         </div>`;
     }).join("");
@@ -599,13 +626,6 @@
       ? curso(computan[computan.length - 1].start) : null;
     const actual = curso(hoyISO);
     const nCursos = primero === null ? 0 : actual - primero + 1;
-    // El dia en que el contrato que computa cumple los cuatro años.
-    const cuatro = (() => {
-      if (!computan.length) return "";
-      const d = new Date(computan[computan.length - 1].start);
-      d.setFullYear(d.getFullYear() + 4);
-      return d.toISOString().slice(0, 10);
-    })();
     // Con coma, que la pagina esta en castellano.
     const uno = (x) => (Math.round(x * 10) / 10)
       .toLocaleString(document.documentElement.lang === "en" ? "en" : "es-ES");
@@ -624,11 +644,6 @@
              + "postdoctorales anteriores no eran de la Ley de la Ciencia y no "
              + "llevaban docencia reglada, de modo que no cuentan para los "
              + "4 años del criterio"),
-        computan.length && anosTC < 4
-          ? fila("Cumple los 4 años de contrato", fecha(cuatro),
-                 "a partir de esa fecha el requisito se cumple a la letra, sin "
-                 + "depender de que la comisión cuente cursos")
-          : null,
         fila("Horas impartidas", `${n(figuras["tm.horas"] || 0)} h`,
              "el mínimo son 240 h o 24 ECTS para profesorado, 120 h o 12 ECTS "
              + "en figuras pre y postdoctorales, proporcional si se combinan"),
@@ -782,10 +797,32 @@
     }
   }
 
+  /* El pronostico, el papeleo y los cupos ya no viven en
+     content.json, que es publico: vienen cifrados aparte y solo se
+     leen con la contrasena. Lo demas de la pagina se pinta igual,
+     porque sale de los mismos datos que la web. */
   Promise.all([
     fetch("data/content.json").then((r) => r.json()),
     fetch("data/profile.json").then((r) => r.json()),
-  ]).then(([c, p]) => pinta(c, p)).catch((e) => {
+    (window.cargaPrivado ? window.cargaPrivado() : Promise.resolve(null)),
+  ]).then(([c, p, priv]) => {
+    if (priv) {
+      Object.keys(priv).forEach((k) => {
+        if (k === "_readme") return;
+        if (k.endsWith("_extra")) {
+          // Los campos que se sacaron de un bloque publico vuelven a
+          // su sitio, item por item y en el mismo orden.
+          const base = c[k.slice(0, -6)];
+          Object.keys(priv[k]).forEach((campo) => {
+            (base.items || []).forEach((it, i) => {
+              if (priv[k][campo][i] !== undefined) it[campo] = priv[k][campo][i];
+            });
+          });
+        } else { c[k] = priv[k]; }
+      });
+    }
+    pinta(c, p);
+  }).catch((e) => {
     // Sin esto, cualquier fallo al pintar queda mudo y solo se ve el
     // aviso: la consola tiene que decir que se rompio.
     console.error(e);
