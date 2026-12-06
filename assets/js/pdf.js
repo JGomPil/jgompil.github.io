@@ -1114,7 +1114,11 @@
         { text: t("rec.patent").toUpperCase(), style: "kicker",
           color: NARANJA },
         { text: p[ctx.lang], bold: true, fontSize: 10, margin: [0, 4, 0, 4] },
-        { text: `${p.number}   ·   ${p.pct}   ·   `
+        { text: `${p.number}`
+            + (p.state === "granted"
+               ? `   ·   ${t("rec.patent.granted")}` : "")
+            + (p.wo ? `   ·   ${t("rec.patent.wo")}: ${p.wo}` : "")
+            + `   ·   ${p.pct}   ·   `
             + `${t("rec.patent.of")}: ${p.holder}`, style: "meta" },
       ], { banda: NARANJA_CLARO, fondo: NARANJA_BG }));
     });

@@ -271,7 +271,10 @@
    "atenea.course": "curso 2026/27",
    "pub.about": "Resumen y aportación",
    "pub.mine": "Mi aportación:",
-   "pub.credit": "Taxonomía CRediT"
+   "pub.credit": "Taxonomía CRediT",
+   "rec.patent.granted": "Concedida",
+   "rec.patent.wo": "Vía internacional",
+   "rec.patent.inventors": "Inventores"
   },
   "en": {
    "skip": "Skip to content",
@@ -537,7 +540,10 @@
    "atenea.course": "2026/27 academic year",
    "pub.about": "Abstract and contribution",
    "pub.mine": "My contribution:",
-   "pub.credit": "CRediT taxonomy"
+   "pub.credit": "CRediT taxonomy",
+   "rec.patent.granted": "Granted",
+   "rec.patent.wo": "International route",
+   "rec.patent.inventors": "Inventors"
   }
  },
  "epigraph": {
@@ -1510,13 +1516,31 @@
  },
  "patents": [
   {
-   "number": "WO 2026/115183 A1",
-   "pct": "PCT/ES2025/070708",
-   "priority": "ES P202430986",
-   "date": "2026-06-04",
-   "holder": "Universidad de Valladolid",
+   "_readme": "La patente ya no es una solicitud: el folleto ES 3069057 B2, del 4 de noviembre de 2026, es el documento de concesion. En la nomenclatura de la OEPM un A1 es la solicitud publicada con informe sobre el estado de la tecnica y un B2 es la patente de invencion concedida con examen previo, o sea tras el examen sustantivo de novedad y actividad inventiva. Por eso se guardan los tres hitos por separado -solicitud, publicacion y concesion- y no una sola fecha: ante una comision, una patente concedida y una solicitada no valen lo mismo y conviene que se vea cual es cual. La via internacional sigue su curso aparte, con el PCT y su publicacion WO.",
    "es": "Sistema y método implementado por ordenador para el diagnóstico automático de la apnea del sueño infantil",
-   "en": "System and computer-implemented method for automatically diagnosing paediatric sleep apnoea"
+   "en": "System and computer-implemented method for automatically diagnosing paediatric sleep apnoea",
+   "holder": "Universidad de Valladolid",
+   "state": "granted",
+   "number": "ES 3069057 B2",
+   "granted_date": "2026-11-04",
+   "application": "P202430986",
+   "application_date": "2024-11-28",
+   "published": "ES 3069057 A1",
+   "published_date": "2026-06-03",
+   "pct": "PCT/ES2025/070708",
+   "wo": "WO 2026/115183 A1",
+   "wo_date": "2026-06-04",
+   "url": "https://portaldelaciencia.uva.es/patentes/P202430986",
+   "inventors": [
+    "Gonzalo C. Gutiérrez-Tobal",
+    "Verónica Barroso-García",
+    "Javier Gómez-Pilar",
+    "Fernando Vaquerizo-Villar",
+    "Víctor Martínez-Cagigal",
+    "Eduardo Santamaría-Vázquez",
+    "Daniel Álvarez-González",
+    "Roberto Hornero Sánchez"
+   ]
   }
  ],
  "tfgs": [
@@ -2951,7 +2975,7 @@
    "Después de una estancia de investigación de 4 meses en la prestigiosa institución «Institute of Mental Health Research» de la Universidad de Ottawa, mi red de contactos se amplió, destacando la fructífera colaboración con el Dr. Georg Northoff, además de otras colaboraciones que han dado lugar a artículos JCR con investigadores de Canadá, Estados Unidos, Reino Unido, Japón, China, Italia, Alemania, Portugal y Turquía, hasta sumar instituciones de {paises} países y {coautores} coautores distintos. Desde el 2017, soy miembro oficial del grupo de investigación «Mind, Brain Imaging and Neuroethics Research Unit» de la Universidad de Ottawa.",
    "Desde 2018, soy Doctor Ingeniero de Telecomunicación. La Tesis, que obtuvo el Premio Extraordinario de la UVa, se presentó por compendio de publicaciones y con Mención Internacional, y fue galardonada por diversos premios a nivel nacional, entre los que destacan el Premio Enrique Fuentes Quintana (FUNCAS) y el Premio del Comité Español de Automática en el ámbito de la «Bioingeniería». Posteriormente, he sido galardonado con el Premio Mutual Médica Bioingeniería de la Real Academia de Medicina y Cirugía de Valladolid, concediéndome el título de Académico Corresponsal.",
    "Además de la colaboración con grupos internacionales, durante mi etapa postdoctoral me he centrado en afianzar lazos con prestigiosos grupos de investigación nacionales. Así, como miembro adscrito del CIBER-BBN y del Instituto de Investigación Biomédica de Valladolid (IBioVall), soy un colaborador activo con diversos grupos nacionales, como el ICICOR, el grupo bioCRITIC, el grupo SUCEDE y la Unidad de Cefaleas del Hospital Clínico de Valladolid, con los que dirijo y soy responsable de varios proyectos coordinados multidisciplinares. Como fruto de estas colaboraciones he publicado {jcr} artículos en revistas internacionales indexadas en el JCR desde 2015, de las cuales el {q1pct}% están en el primer cuartil ({d1pct}% están en el primer decil). Asimismo, he publicado {libros} libros y capítulos de libro y {congresos} comunicaciones en congresos nacionales e internacionales.",
-   "Entre los {proyectos} proyectos de investigación documentados en los que he participado —{europeos} internacionales, uno de ellos como co-IP, {nacionales} nacionales y {autonomicos} regionales—, destacan los dedicados al desarrollo de dispositivos médicos de diagnóstico para el fenotipado y la ayuda a la identificación automática de la apnea del sueño mediante inteligencia artificial, los centrados en sistemas Brain-Computer Interfaces para la rehabilitación cognitiva y el control de dispositivos, y los orientados al desarrollo de herramientas médicas para la caracterización de la enfermedad de Alzhéimer. De esta actividad han surgido una patente internacional, {software} registros de propiedad intelectual y tres contratos de transferencia con empresa al amparo de los artículos 83 de la LOU y 60 de la LOSU, entre ellos un servicio técnico repetitivo de evaluación y consultoría de proyectos de ingeniería biomédica e inteligencia artificial, del que soy investigador responsable.",
+   "Entre los {proyectos} proyectos de investigación documentados en los que he participado —{europeos} internacionales, uno de ellos como co-IP, {nacionales} nacionales y {autonomicos} regionales—, destacan los dedicados al desarrollo de dispositivos médicos de diagnóstico para el fenotipado y la ayuda a la identificación automática de la apnea del sueño mediante inteligencia artificial, los centrados en sistemas Brain-Computer Interfaces para la rehabilitación cognitiva y el control de dispositivos, y los orientados al desarrollo de herramientas médicas para la caracterización de la enfermedad de Alzhéimer. De esta actividad han surgido una patente concedida con examen previo, {software} registros de propiedad intelectual y tres contratos de transferencia con empresa al amparo de los artículos 83 de la LOU y 60 de la LOSU, entre ellos un servicio técnico repetitivo de evaluación y consultoría de proyectos de ingeniería biomédica e inteligencia artificial, del que soy investigador responsable.",
    "A medio y largo plazo, mi objetivo es llevar las métricas dinámicas de red desde el laboratorio hasta la cabecera del paciente: convertirlas en marcadores reproducibles, medidos con el equipamiento del que ya disponen los hospitales, validados en cohortes multicéntricas y acompañados de la interpretabilidad necesaria para que un clínico pueda apoyarse en ellos. Esa es la condición para que una medida automática llegue a aceptarse como variable de resultado en un ensayo clínico."
   ],
   "en": [
@@ -2969,7 +2993,7 @@
    "{jcr} artículos en revistas indexadas en el Journal Citation Reports. El {q1pct}% está en el primer cuartil ({q1} de {jcr}) y el {d1pct}% en el primer decil ({d1} de {jcr}). A ellos se suman {libros} libros y capítulos de libro y {congresos} comunicaciones a congresos, {congint} internacionales y {congnac} nacionales.",
    "{woscitas} citas e índice h de {wosh} según Web of Science, a fecha de {wosfecha}. Las mismas publicaciones acumulan {oacitas} citas, índice h de {oah} e índice i10 de {oai10} en OpenAlex, que indexa más fuentes. El {oapct}% de los artículos con DOI está en acceso abierto.",
    "{tesis} tesis doctorales en dirección y {tfg} trabajos de fin de grado, de fin de máster y prácticas tuteladas. Participación en {proyectos} proyectos de investigación de convocatoria competitiva: {europeos} internacionales —uno de ellos como co-IP—, {nacionales} nacionales y {autonomicos} autonómicos.",
-   "{revisiones} revisiones para {revistas} revistas internacionales entre {revdesde} y {revhasta}, registradas en ORCID, además de ser editor de dos números especiales de revistas indexadas en el JCR y de la evaluación de proyectos de investigación y de convocatorias de ayudas predoctorales y posdoctorales para agencias de España, Suiza, Serbia y Canadá. {premios} premios y distinciones, una patente internacional, {software} registros de propiedad intelectual y {contratos} contratos de transferencia con empresa."
+   "{revisiones} revisiones para {revistas} revistas internacionales entre {revdesde} y {revhasta}, registradas en ORCID, además de ser editor de dos números especiales de revistas indexadas en el JCR y de la evaluación de proyectos de investigación y de convocatorias de ayudas predoctorales y posdoctorales para agencias de España, Suiza, Serbia y Canadá. {premios} premios y distinciones, una patente concedida con examen previo, {software} registros de propiedad intelectual y {contratos} contratos de transferencia con empresa."
   ],
   "en": [
    "Two six-year research assessment periods (sexenios) recognised by CNEAI, covering {sexeniospan}.",

@@ -1378,16 +1378,31 @@
     if (patHost) {
       // La patente pesa mas que los registros de software, asi que va
       // delante y con su propia ficha, no como un punto mas de lista.
-      patHost.innerHTML = (state.content.patents || []).map((p) => `
+      patHost.innerHTML = (state.content.patents || []).map((p) => {
+        // Una patente concedida y una solicitada no valen lo mismo, asi
+        // que la concesion se dice, con su fecha y no solo su numero.
+        const conc = p.state === "granted" && p.granted_date
+          ? `<span class="patent-ok">${esc(t("rec.patent.granted"))}`
+            + ` · ${fechaLarga(p.granted_date)}</span>` : "";
+        const tit = p.url
+          ? `<a href="${esc(p.url)}">${esc(p[state.lang])}</a>`
+          : esc(p[state.lang]);
+        return `
         <article class="patent">
-          <p class="kicker">${icon("i-patent")}${esc(t("rec.patent"))}</p>
-          <h4>${esc(p[state.lang])}</h4>
+          <p class="kicker">${icon("i-patent")}${esc(t("rec.patent"))}${conc}</p>
+          <h4>${tit}</h4>
           <p class="refs">
             <span class="num">${esc(p.number)}</span>
+            ${p.wo ? `<span>${esc(t("rec.patent.wo"))}: ${esc(p.wo)}</span>` : ""}
             <span>${esc(p.pct)}</span>
             <span>${esc(t("rec.patent.of"))}: ${esc(p.holder)}</span>
           </p>
-        </article>`).join("");
+          ${(p.inventors || []).length
+            ? `<p class="patent-inv">${esc(t("rec.patent.inventors"))}:
+                 ${p.inventors.map((x) => (/Gómez-Pilar/.test(x)
+                     ? `<b>${esc(x)}</b>` : esc(x))).join(" · ")}</p>` : ""}
+        </article>`;
+      }).join("");
     }
 
     // Los contratos salen en dos sitios: con la patente y los

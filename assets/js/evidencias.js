@@ -448,7 +448,8 @@
       apartado("1.2.2", "Transferencia e intercambio del conocimiento",
                "0–20 puntos · hasta 3 de las 8 contribuciones del 1.2", [
         fila("Patentes", n((content.patents || []).length),
-             (content.patents || []).map((p) => p.number).join(" · ")),
+             (content.patents || []).map((p) => p.number
+               + (p.state === "granted" ? " (concedida)" : "")).join(" · ")),
         fila("Registros de propiedad intelectual", n((content.ip || []).length)),
         contratos.length
           ? fila("Contratos con empresa", n(contratos.length),

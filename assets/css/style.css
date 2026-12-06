@@ -2636,3 +2636,25 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
   border-radius: 999px;
   color: var(--muted);
 }
+
+/* La patente concedida: la concesion se lee de un vistazo junto al
+   rotulo, porque es lo que la distingue de una solicitud. */
+.patent-ok {
+  margin-left: .6rem;
+  padding: .1rem .45rem;
+  border: 1px solid color-mix(in srgb, var(--ok, #1a7f4b) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ok, #1a7f4b) 10%, transparent);
+  color: var(--ok, #1a7f4b);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.patent-inv {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.patent-inv b { color: var(--text); }
