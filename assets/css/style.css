@@ -2680,7 +2680,9 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .ix-pad .ix-p { font-weight: 400; }
 
 /* La puerta de la pagina privada. */
-.pw { display: grid; place-items: center; min-height: 100vh; padding: 2rem; }
+.pw { position: fixed; inset: 0; z-index: 9999; display: grid;
+       place-items: center; padding: 2rem;
+       background: var(--bg, #e2e8f0); }
 .pw-box { display: grid; gap: .6rem; max-width: 24rem; width: 100%;
           padding: 2rem; border: 1px solid var(--line);
           border-radius: var(--r, 10px); background: var(--card, #fff); }

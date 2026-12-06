@@ -29,26 +29,49 @@
     return JSON.parse(new TextDecoder().decode(claro));
   }
 
+  /* La primera version de esto escribia el formulario en
+     document.body.innerHTML, y con ello se llevaba por delante los
+     contenedores de la pagina -#b1, #b8, #b9- que evidencias.js
+     rellena despues: la contrasena se aceptaba, los datos se
+     descifraban y no aparecia nada, porque ya no habia donde
+     pintarlos. Ahora el formulario es una capa encima que se quita
+     al abrir, y la pagina de debajo queda intacta. */
+  function capa() {
+    let c = document.getElementById("pw-capa");
+    if (c) return c;
+    c = document.createElement("div");
+    c.id = "pw-capa";
+    c.className = "pw";
+    document.body.appendChild(c);
+    return c;
+  }
+
   function pide(sobre, intento) {
     return new Promise((resolve) => {
-      document.body.innerHTML = `
-        <main class="pw">
-          <form class="pw-box" id="pw-f">
-            <h1>Evidencias</h1>
-            <p>Esta página es privada. Su contenido está cifrado:
-               sin la contraseña no hay nada que leer.</p>
-            ${intento ? `<p class="pw-no">Esa no es. Inténtalo otra vez.</p>` : ""}
-            <label for="pw-i">Contraseña</label>
-            <input id="pw-i" type="password" autocomplete="current-password"
-                   autofocus required>
-            <button type="submit">Abrir</button>
-          </form>
-        </main>`;
-      document.getElementById("pw-f").addEventListener("submit", (e) => {
+      const c = capa();
+      c.innerHTML = `
+        <form class="pw-box" id="pw-f">
+          <h1>Evidencias</h1>
+          <p>Esta página es privada. Su contenido está cifrado:
+             sin la contraseña no hay nada que leer.</p>
+          ${intento ? `<p class="pw-no">Esa no es. Inténtalo otra vez.</p>` : ""}
+          <label for="pw-i">Contraseña</label>
+          <input id="pw-i" type="password" autocomplete="current-password"
+                 required>
+          <button type="submit">Abrir</button>
+        </form>`;
+      const campo = c.querySelector("#pw-i");
+      campo.focus();
+      c.querySelector("#pw-f").addEventListener("submit", (e) => {
         e.preventDefault();
-        resolve(document.getElementById("pw-i").value);
+        resolve(campo.value);
       });
     });
+  }
+
+  function quita() {
+    const c = document.getElementById("pw-capa");
+    if (c) c.remove();
   }
 
   /* Devuelve los datos privados, o null si la pagina se abre sin
@@ -66,7 +89,9 @@
     for (let i = 0; ; i++) {
       const clave = await pide(sobre, i > 0);
       try {
-        return await descifra(sobre, clave);
+        const datos = await descifra(sobre, clave);
+        quita();
+        return datos;
       } catch (_) { /* clave mala: se vuelve a preguntar */ }
     }
   };
