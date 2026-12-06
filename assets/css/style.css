@@ -2688,8 +2688,14 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .pw-box p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .pw-no { color: var(--bad, #b3261e) !important; }
 .pw-box label { margin-top: .4rem; font-size: .8rem; font-weight: 600; }
-.pw-box input { padding: .55rem .7rem; border: 1px solid var(--line);
-                border-radius: 8px; font: inherit; background: var(--bg); color: var(--fg); }
+/* Con las variables de la pagina el recuadro salia invisible sobre
+   el fondo de la caja: aqui los colores van fijos, que es un
+   formulario de cuatro lineas y tiene que verse donde se escribe. */
+.pw-box input { padding: .6rem .7rem; border: 1px solid #94a3b8;
+                border-radius: 8px; font: inherit; background: #fff;
+                color: #0f172a; }
+.pw-box input:focus { outline: 2px solid var(--accent, #1d4ed8);
+                      outline-offset: 1px; border-color: transparent; }
 .pw-box button { padding: .55rem 1rem; border: 0; border-radius: 8px;
                  background: var(--accent); color: #fff; font: inherit;
                  font-weight: 600; cursor: pointer; }
