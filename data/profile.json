@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T20:58:34Z",
+ "generated": "2026-12-07T16:53:32Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
@@ -18,8 +18,8 @@
    "D1": 16
   },
   "openalex": {
-   "works": 122,
-   "citations": 3132,
+   "works": 124,
+   "citations": 3134,
    "h_index": 34,
    "i10_index": 59,
    "citations_by_publication_year": [
@@ -33,11 +33,11 @@
     },
     {
      "year": 2015,
-     "citations": 276
+     "citations": 277
     },
     {
      "year": 2016,
-     "citations": 217
+     "citations": 218
     },
     {
      "year": 2017,
@@ -120,11 +120,11 @@
    },
    {
     "year": 2020,
-    "citations": 231
+    "citations": 232
    },
    {
     "year": 2021,
-    "citations": 277
+    "citations": 278
    },
    {
     "year": 2022,
@@ -326,7 +326,7 @@
    "citations": 2050,
    "h_index": 28,
    "records": 89,
-   "as_of": "2026-12-05",
+   "as_of": "2026-12-07",
    "source": "Web of Science Starter API"
   }
  },
@@ -361,7 +361,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "hybrid",
-   "pct": 90.8,
+   "pct": 90.7,
    "top10": true
   },
   {
@@ -475,7 +475,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "green",
-   "pct": 78.9
+   "pct": 78.7
   },
   {
    "kind": "conf_int",
@@ -906,7 +906,7 @@
    "oa": false,
    "citations": 5,
    "oa_status": "closed",
-   "pct": 96.8,
+   "pct": 96.9,
    "top10": true
   },
   {
@@ -1051,7 +1051,7 @@
    "oa": false,
    "citations": 1,
    "oa_status": "closed",
-   "pct": 65.9
+   "pct": 66.2
   },
   {
    "kind": "conf_nat",
@@ -1452,7 +1452,7 @@
    "oa": false,
    "citations": 3,
    "oa_status": "closed",
-   "pct": 55.8
+   "pct": 55.9
   },
   {
    "kind": "conf_int",
@@ -1909,10 +1909,10 @@
    "url": "",
    "quartile": "Q2",
    "top_decile": false,
-   "oa": false,
+   "oa": true,
    "citations": 19,
-   "oa_status": "closed",
-   "pct": 76.3
+   "oa_status": "green",
+   "pct": 76.2
   },
   {
    "kind": "conf_int",
@@ -2263,9 +2263,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 96,
+   "citations": 97,
    "oa_status": "green",
-   "pct": 84.6
+   "pct": 84.5
   },
   {
    "kind": "conf_int",
@@ -2325,7 +2325,7 @@
    "oa": true,
    "citations": 8,
    "oa_status": "bronze",
-   "pct": 66.4
+   "pct": 66.3
   },
   {
    "kind": "conf_nat",
@@ -2415,7 +2415,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
-   "citations": 78,
+   "citations": 79,
    "oa_status": "closed",
    "pct": 87.9
   },
@@ -3704,11 +3704,11 @@
   {
    "code": "ES",
    "name": "Spain",
-   "works": 107,
+   "works": 109,
    "institutions": [
     {
      "name": "Universidad de Valladolid",
-     "works": 106,
+     "works": 108,
      "id": "I108103353",
      "lat": 41.6554,
      "lon": -4.7235,
