@@ -347,9 +347,22 @@
       </div>
     </div>
 
-    <!-- Las trazas son osciladores con escalas de tiempo crecientes:
-         el objeto de estudio, no un adorno. -->
-    <div class="trace" aria-hidden="true"><canvas id="trace"></canvas></div>
+    <!-- La cabeza y las trazas: el objeto de estudio, no un adorno.
+         Los sensores estan en las posiciones del sistema 10-20 y la
+         red pasa del estado de reposo a la respuesta, que es la
+         modulacion que se mide en los trabajos de esta web. Las
+         trazas son osciladores con escalas de tiempo crecientes. -->
+    <div class="wrap">
+      <div class="hband">
+        <div class="hband-brain">
+          <!-- Decorativo para el lector de pantalla: quien lo use oye el
+               pie de abajo, que dice lo mismo y ademas esta traducido. -->
+          <canvas id="brain" aria-hidden="true"></canvas>
+        </div>
+        <div class="trace" aria-hidden="true"><canvas id="trace"></canvas></div>
+      </div>
+      <p class="hband-pie" id="hband-pie" data-i18n="band.pie"></p>
+    </div>
 
     <div class="wrap">
       <dl class="metrics" id="metrics">
@@ -739,7 +752,8 @@
 </footer>
 
   <script src="assets/js/externos.js"></script>
-<script src="assets/js/charts.js"></script>
+<script src="assets/js/brain.js" defer></script>
+  <script src="assets/js/charts.js"></script>
 <script src="assets/js/pdf.js"></script>
 <script src="assets/js/site.js"></script>
 </body>

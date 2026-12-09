@@ -2114,7 +2114,7 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
     color: #16222e !important;
   }
 
-  .bar, .skip, .trace, .foot, .controls, .tablist, .chips,
+  .bar, .skip, .trace, .hband, .foot, .controls, .tablist, .chips,
   .filter-row, .more, .tab-note, .year-note { display: none !important; }
   [data-chart] { display: none !important; }
 
@@ -2701,3 +2701,34 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .pw-box button { padding: .55rem 1rem; border: 0; border-radius: 8px;
                  background: var(--accent); color: #fff; font: inherit;
                  font-weight: 600; cursor: pointer; }
+
+/* ── la banda de la cabeza ────────────────────────────────── */
+/* La cabeza manda a la izquierda y las trazas ocupan el resto, de
+   modo que se lean como una sola cosa: lo que se registra y lo que
+   sale del registro. */
+.hband {
+  display: grid;
+  grid-template-columns: clamp(140px, 17vw, 210px) 1fr;
+  align-items: center;
+  gap: clamp(.8rem, 2.5vw, 1.8rem);
+  margin-block: clamp(1.1rem, 3vw, 1.7rem) 0;
+}
+.hband-brain { aspect-ratio: 1; }
+.hband-brain canvas {
+  display: block; width: 100%; height: 100%;
+}
+.hband .trace { margin-block: 0; }
+.hband-pie {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  /* En un movil la cabeza al lado de las trazas deja las dos cosas
+     diminutas: mejor una encima de otra. */
+  .hband { grid-template-columns: 1fr; gap: .4rem; }
+  .hband-brain { width: min(58vw, 230px); margin-inline: auto; }
+}
