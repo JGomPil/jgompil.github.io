@@ -1752,7 +1752,26 @@ def main() -> int:
 
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)}", flush=True)
+    sella_sitemap()
     return 0
+
+
+def sella_sitemap() -> None:
+    """Pone la fecha de hoy en el lastmod del sitemap.
+
+    Solo se llama cuando los datos han cambiado de verdad -si no, la
+    funcion de arriba ya ha salido antes-, de modo que la fecha dice
+    cuando cambio la pagina y no cuando corrio el script."""
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.exists():
+        return
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    texto = sitemap.read_text(encoding="utf-8")
+    nuevo = re.sub(r"<lastmod>[^<]*</lastmod>",
+                   f"<lastmod>{hoy}</lastmod>", texto)
+    if nuevo != texto:
+        sitemap.write_text(nuevo, encoding="utf-8")
+        print(f"Wrote sitemap.xml (lastmod {hoy})", flush=True)
 
 
 if __name__ == "__main__":

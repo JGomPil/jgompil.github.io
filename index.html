@@ -26,14 +26,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Javier Gómez Pilar, Profesor Contratado Doctor, Universidad de Valladolid">
-<!-- La misma tarjeta en cuadrado. La miniatura del resultado de Google
-     es cuadrada, y declararla evita que recorte la apaisada por su
-     cuenta. La apaisada va primero porque es la que despliegan
-     WhatsApp, LinkedIn y Mastodon, que esperan 1,91:1. -->
-<meta property="og:image" content="https://jgompil.github.io/assets/img/og-cuadrada.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="Javier Gómez Pilar, Profesor Contratado Doctor, Universidad de Valladolid">
+<!-- Una sola og:image, y no dos. Declarar la apaisada y la cuadrada
+     seguidas es valido en Open Graph, pero deja dos bloques de
+     width/height consecutivos y hay extractores que los emparejan mal,
+     con lo que acaban descartando la imagen entera. La cuadrada sigue
+     ofreciendose a Google en los datos estructurados de mas abajo, que
+     es donde la busca para la miniatura del resultado. -->
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
