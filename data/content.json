@@ -273,8 +273,7 @@
    "pub.credit": "Taxonomía CRediT",
    "rec.patent.granted": "Concedida",
    "rec.patent.wo": "Vía internacional",
-   "rec.patent.inventors": "Inventores",
-   "band.pie": "Sensores del sistema 10-20. Las conexiones pasan de locales, entre vecinos, a frontoparietales: es la modulación de la red funcional que se mide durante una tarea cognitiva."
+   "rec.patent.inventors": "Inventores"
   },
   "en": {
    "skip": "Skip to content",
@@ -542,8 +541,7 @@
    "pub.credit": "CRediT taxonomy",
    "rec.patent.granted": "Granted",
    "rec.patent.wo": "International route",
-   "rec.patent.inventors": "Inventors",
-   "band.pie": "Sensors of the 10-20 system. The connections shift from local, between neighbours, to frontoparietal: this is the modulation of the functional network measured during a cognitive task."
+   "rec.patent.inventors": "Inventors"
   }
  },
  "epigraph": {
