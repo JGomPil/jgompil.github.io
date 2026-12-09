@@ -26,6 +26,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Javier Gómez Pilar, Profesor Contratado Doctor, Universidad de Valladolid">
+<!-- La misma tarjeta en cuadrado. La miniatura del resultado de Google
+     es cuadrada, y declararla evita que recorte la apaisada por su
+     cuenta. La apaisada va primero porque es la que despliegan
+     WhatsApp, LinkedIn y Mastodon, que esperan 1,91:1. -->
+<meta property="og:image" content="https://jgompil.github.io/assets/img/og-cuadrada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Javier Gómez Pilar, Profesor Contratado Doctor, Universidad de Valladolid">
 <meta property="og:locale" content="es_ES">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
@@ -79,7 +87,10 @@
   "honorificPrefix": "Dr.",
   "jobTitle": "Profesor Contratado Doctor",
   "url": "https://jgompil.github.io/",
-  "image": "https://jgompil.github.io/assets/img/og-tarjeta.png",
+  "image": [
+    "https://jgompil.github.io/assets/img/og-cuadrada.jpg",
+    "https://jgompil.github.io/assets/img/og-tarjeta.png"
+  ],
   "worksFor": [
     {
       "@type": "CollegeOrUniversity",

@@ -1,54 +1,106 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<!-- La tarjeta que se ve al compartir el enlace. Se regenera con:
-     chrome --headless --window-size=1200,630 --virtual-time-budget=16000 \
-       --screenshot=assets/img/og.png scripts/og-card.html
-     No lleva cifras a proposito: cambian cada semana y la imagen no. -->
+<!-- La tarjeta que se ve al compartir el enlace y en los resultados de
+     Google. Se regenera con:  python3 scripts/og.py
+     No lleva cifras a proposito: cambian cada semana y la imagen no.
+
+     Todo va centrado y apilado, no en dos columnas, porque Google
+     recorta la tarjeta a un cuadrado por el centro para la miniatura
+     del resultado: con el retrato a un lado y el texto al otro, la
+     miniatura salia partiendo el nombre por la mitad. Centrado, el
+     cuadrado del medio contiene la cara, el aro y el nombre enteros,
+     que es lo unico que hay que leer a ese tamano. -->
 <style>
   * { margin:0; padding:0; box-sizing:border-box }
-  body { width:1200px; height:630px; overflow:hidden;
-         background:#101f3a; color:#eaf0f8;
-         font-family:Inter,system-ui,sans-serif; position:relative }
-  .trama { position:absolute; inset:0; opacity:.5 }
-  .caja { position:relative; height:100%; display:flex; align-items:center;
-          gap:64px; padding:0 86px }
-  .foto { flex:0 0 auto; width:300px; height:300px; border-radius:50%;
-          overflow:hidden; background:#1b3364;
-          box-shadow:0 0 0 2px rgba(234,240,248,.22), 0 24px 60px rgba(0,0,0,.35) }
+  :root { --accent:#1b4ea8; --warm:#d2650f; --tinta:#16222e; --suave:#5b6b7f }
+  body { width:100vw; height:100vh; overflow:hidden; background:#fff;
+         color:var(--tinta); font-family:Inter,system-ui,sans-serif;
+         position:relative;
+         display:flex; align-items:center; justify-content:center }
+
+  /* Fondo: blanco, con dos respiraciones de color en las esquinas para
+     que la imagen no se funda con el blanco de la pagina de Google. */
+  .halo { position:absolute; inset:0; z-index:0;
+          background:
+            radial-gradient(42% 58% at 4% 8%,  rgba(27,78,168,.13), transparent 70%),
+            radial-gradient(44% 56% at 98% 92%, rgba(210,101,15,.13), transparent 70%); }
+  /* Las ondas van ancladas a los bordes, con alto fijo, y no
+     escaladas con el lienzo: estirando un viewBox apaisado sobre el
+     cuadrado acababan cruzando por delante de la cara. */
+  .trama { position:absolute; left:0; right:0; z-index:0; opacity:.6 }
+  .trama.abajo { bottom:0; height:120px }
+  .trama.arriba { top:0; height:60px }
+
+  .caja { position:relative; z-index:2; display:flex; flex-direction:column;
+          align-items:center; text-align:center; padding:0 40px }
+
+  /* El retrato y su aro: el mismo degradado conico de la web, mas
+     marcado aqui porque a tamano de miniatura lo sutil desaparece. */
+  .retrato { position:relative; width:290px; height:290px; flex:0 0 auto }
+  /* Dos aros: uno nitido pegado a la foto y otro muy difuminado por
+     fuera. Con uno solo, el desenfoque que hace falta para que el
+     color respire se come el propio color sobre blanco. */
+  /* El azul de la web (#1b4ea8) es de texto: en el aro, desenfocado
+     sobre blanco, se lee como una mancha sucia. Aqui van las versiones
+     luminosas de los dos colores. */
+  .aro { position:absolute; inset:-15px; border-radius:50%;
+         background:conic-gradient(from 20deg,
+           #3b7fe0 0deg, #f08a2e 100deg,
+           rgba(255,255,255,0) 200deg, rgba(255,255,255,0) 280deg,
+           #3b7fe0 360deg);
+         filter:blur(9px); opacity:.82 }
+  .aro.ancho { inset:-48px; filter:blur(30px); opacity:.42 }
+  .foto { position:absolute; inset:0; border-radius:50%; overflow:hidden;
+          background:#eef2f7;
+          box-shadow:0 0 0 3px #fff, 0 14px 34px rgba(22,34,46,.17) }
   /* El encuadre lo trae ya la imagen (scripts/recorta_og.py): hacerlo
      aqui con porcentajes dejaba la coronilla fuera del circulo. */
   .foto img { width:100%; height:100%; object-fit:cover; display:block }
-  .txt { min-width:0 }
-  .cargo { font-family:"IBM Plex Mono",monospace; font-size:21px;
-           letter-spacing:.14em; text-transform:uppercase; color:#e8863a;
-           margin-bottom:18px }
-  h1 { font-family:Manrope,sans-serif; font-weight:800; font-size:76px;
-       line-height:1.02; letter-spacing:-.02em; margin-bottom:22px }
-  .afil { font-size:25px; line-height:1.45; color:#b7c6dd }
-  .lineas { margin-top:30px; padding-top:24px; border-top:1px solid rgba(183,198,221,.3);
-            font-family:"IBM Plex Mono",monospace; font-size:16.5px;
-            letter-spacing:.1em; text-transform:uppercase; color:#8fa6c6 }
-  .pie { position:absolute; left:86px; bottom:34px;
-         font-family:"IBM Plex Mono",monospace; font-size:16px;
-         letter-spacing:.08em; color:#6f88ab }
+
+  h1 { font-family:Manrope,sans-serif; font-weight:800; font-size:62px;
+       line-height:1.04; letter-spacing:-.025em; margin-top:34px }
+  .cargo { font-family:"IBM Plex Mono",monospace; font-size:19px;
+           letter-spacing:.15em; text-transform:uppercase; color:var(--warm);
+           margin-top:16px }
+  .afil { font-size:23px; line-height:1.5; color:var(--suave); margin-top:16px }
+  .pie { font-family:"IBM Plex Mono",monospace; font-size:17px;
+         letter-spacing:.08em; color:#8696a8; margin-top:22px }
+
+  /* Formato cuadrado -la miniatura del resultado de Google-: hay alto
+     de sobra, asi que todo crece y la cara se lee a tamano pequeno. */
+  @media (max-aspect-ratio: 13/10) {
+    .retrato { width:420px; height:420px }
+    .aro { inset:-22px; filter:blur(13px) }
+    .aro.ancho { inset:-66px; filter:blur(40px) }
+    h1 { font-size:82px; margin-top:52px }
+    .cargo { font-size:25px; margin-top:22px }
+    .afil { font-size:30px; margin-top:22px }
+    .pie { font-size:22px; margin-top:30px }
+  }
 </style></head><body>
-<svg class="trama" viewBox="0 0 1200 630" preserveAspectRatio="none">
+<div class="halo"></div>
+<svg class="trama abajo" viewBox="0 520 1200 110" preserveAspectRatio="none">
   <path d="M0 556 C 150 528, 250 592, 400 562 S 650 512, 800 548 S 1050 596, 1200 552"
-        fill="none" stroke="#2f58a8" stroke-width="2.4"/>
+        fill="none" stroke="#1b4ea8" stroke-width="2.4" opacity=".55"/>
   <path d="M0 580 C 170 606, 260 540, 420 574 S 640 614, 810 578 S 1040 536, 1200 582"
-        fill="none" stroke="#b4571a" stroke-width="2.4"/>
+        fill="none" stroke="#d2650f" stroke-width="2.4" opacity=".55"/>
   <path d="M0 604 C 190 582, 300 626, 470 600 S 700 566, 880 604 S 1060 624, 1200 598"
-        fill="none" stroke="#2f58a8" stroke-width="1.6" opacity=".6"/>
+        fill="none" stroke="#1b4ea8" stroke-width="1.6" opacity=".32"/>
+</svg>
+<svg class="trama arriba" viewBox="0 40 1200 60" preserveAspectRatio="none">
+  <path d="M0 74 C 190 52, 300 96, 470 70 S 700 36, 880 74 S 1060 94, 1200 68"
+        fill="none" stroke="#d2650f" stroke-width="1.6" opacity=".30"/>
 </svg>
 <div class="caja">
-  <div class="foto"><img src="retrato-tarjeta.png" alt=""></div>
-  <div class="txt">
-    <p class="cargo">Profesor Contratado Doctor</p>
-    <h1>Javier<br>Gómez Pilar</h1>
-    <p class="afil">Universidad de Valladolid<br>Grupo de Ingeniería Biomédica · CIBER-BBN</p>
-    <p class="lineas">Neurociencia computacional · Señales biomédicas · IA</p>
+  <div class="retrato">
+    <span class="aro ancho"></span>
+    <span class="aro"></span>
+    <div class="foto"><img src="retrato-tarjeta.png" alt=""></div>
   </div>
+  <h1>Javier Gómez Pilar</h1>
+  <p class="cargo">Profesor Contratado Doctor</p>
+  <p class="afil">Universidad de Valladolid · CIBER-BBN</p>
+  <p class="pie">jgompil.github.io</p>
 </div>
-<p class="pie">jgompil.github.io</p>
 </body></html>
