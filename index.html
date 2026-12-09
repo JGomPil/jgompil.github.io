@@ -155,6 +155,13 @@
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<!-- El manifiesto da los iconos grandes. Sin el, al añadir la pagina a
+     la pantalla de inicio el movil solo encontraba el apple-touch-icon
+     de 180 px y lo agrandaba, que es por lo que el logo salia borroso
+     al abrir la aplicacion. -->
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#123778">
+<meta name="apple-mobile-web-app-title" content="JGP">
 <!-- Las fuentes viven en assets/fonts (ver la cabecera de style.css).
      Se adelantan las dos que pinta la portada nada mas abrir. -->
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>

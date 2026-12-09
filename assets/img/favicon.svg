@@ -1,20 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JGP">
-  <!-- Las iniciales de Javier Gomez Pilar. El hexagono no rodea a
-       las letras: las dibuja. Arista plana arriba y abajo y punta a
-       media altura, que es donde la G gira hacia dentro y donde la P
-       cierra el ojo. La G baja por la izquierda, da la vuelta por
-       abajo y sube por la derecha hasta esa punta: la boca le queda
-       arriba a la derecha. Sin pastilla, las letras ocupan el lienzo
-       entero y se leen a los 32 px de una pestana. -->
   <style>
-    .tinta { stroke: #123778 } .calida { stroke: #c05a10 }
+    .t { stroke: #123778 } .c { stroke: #c05a10 }
     @media (prefers-color-scheme: dark) {
-      .tinta { stroke: #dfe8f5 } .calida { stroke: #e8863a }
+      .t { stroke: #dfe8f5 } .c { stroke: #f0902f }
     }
   </style>
-  <g fill="none" stroke-width="5.4" stroke-linecap="butt" stroke-linejoin="miter">
-    <path d="M14.45,12.70 V47.52 L10.67,51.30 H7.23 L5.85,48.20" class="tinta"/>
-    <path d="M32.20,12.70 H26.49 L24.45,32.00 L26.49,51.30 H36.01 L38.05,32.00 H31.25" class="calida"/>
-    <path d="M48.05,51.30 V12.70 H54.92 L58.15,22.35 L54.92,32.00 H48.05" class="tinta"/>
-  </g>
+  <g fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+    <path class="t" d="M13,11 V41 C13,48.5 9,52 5.5,50.5"/>
+    <path class="c" d="M36.7,14.4 A9.5,21 0 1 0 41,32 H33.5"/>
+    <path class="t" d="M49.5,53 V11 h3 a6,10.5 0 0 1 0,21 H49.5"/></g>
 </svg>
