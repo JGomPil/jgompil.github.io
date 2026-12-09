@@ -5,7 +5,7 @@
 
 Salen dos, y no una, porque cada sitio las pide de una forma:
 
-  og-tarjeta.png   1200x630, la proporcion que esperan WhatsApp,
+  og-tarjeta-2.png 1200x630, la proporcion que esperan WhatsApp,
                    LinkedIn, Mastodon y Twitter al desplegar un enlace.
   og-cuadrada.jpg  1200x1200, para la miniatura del resultado de
                    Google, que es cuadrada. Antes solo habia la
@@ -18,9 +18,14 @@ apilada: lo que cambia es el alto de la ventana.
 Una en PNG y otra en JPEG a proposito. En PNG la cuadrada pesaba 482 KB
 -degradados anchos, que es justo lo que el PNG comprime mal- y bajarle
 la paleta llenaba el aro de anillos. En JPEG de calidad 92 son 135 KB
-sin bandas visibles. La apaisada se queda en PNG porque su direccion ya
-esta indexada en Google y cambiarsela deja la miniatura rota hasta que
-vuelva a pasar el rastreador.
+sin bandas visibles. La apaisada se queda en PNG.
+
+El numero del nombre no es un capricho: Google y las redes cachean las
+imagenes por direccion y no vuelven a pedirlas aunque el fichero
+cambie. Al rehacer la tarjeta manteniendo el nombre, el buscador
+siguio enseñando la vieja durante dias. Asi que cada vez que cambie el
+diseño hay que subir ese numero -y actualizar index.html y
+sitemap.xml-, que es lo unico que obliga a descargarla de nuevo.
 """
 import pathlib
 import subprocess
@@ -30,7 +35,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent
 TARJETA = RAIZ / "og-card.html"
 DESTINO = RAIZ.parent / "assets/img"
 
-MEDIDAS = [("og-tarjeta.png", 1200, 630), ("og-cuadrada.jpg", 1200, 1200)]
+MEDIDAS = [("og-tarjeta-2.png", 1200, 630), ("og-cuadrada.jpg", 1200, 1200)]
 
 
 def main():
