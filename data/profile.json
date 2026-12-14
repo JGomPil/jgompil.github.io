@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-07T16:53:32Z",
+ "generated": "2026-12-14T22:21:11Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
    "journal": 68,
    "book": 6,
-   "conf_int": 41,
+   "conf_int": 42,
    "conf_nat": 30,
-   "conf_teach": 3,
+   "conf_teach": 4,
    "journal_other": 0
   },
   "quartiles": {
@@ -19,7 +19,7 @@
   },
   "openalex": {
    "works": 124,
-   "citations": 3134,
+   "citations": 3122,
    "h_index": 34,
    "i10_index": 59,
    "citations_by_publication_year": [
@@ -29,7 +29,7 @@
     },
     {
      "year": 2014,
-     "citations": 41
+     "citations": 39
     },
     {
      "year": 2015,
@@ -37,7 +37,7 @@
     },
     {
      "year": 2016,
-     "citations": 218
+     "citations": 219
     },
     {
      "year": 2017,
@@ -45,23 +45,23 @@
     },
     {
      "year": 2018,
-     "citations": 399
+     "citations": 395
     },
     {
      "year": 2019,
-     "citations": 319
+     "citations": 316
     },
     {
      "year": 2020,
-     "citations": 420
+     "citations": 421
     },
     {
      "year": 2021,
-     "citations": 587
+     "citations": 577
     },
     {
      "year": 2022,
-     "citations": 520
+     "citations": 523
     },
     {
      "year": 2023,
@@ -73,11 +73,11 @@
     },
     {
      "year": 2025,
-     "citations": 11
+     "citations": 12
     },
     {
      "year": 2026,
-     "citations": 6
+     "citations": 7
     }
    ],
    "profiles": [
@@ -116,35 +116,35 @@
    },
    {
     "year": 2019,
-    "citations": 137
+    "citations": 135
    },
    {
     "year": 2020,
-    "citations": 232
+    "citations": 229
    },
    {
     "year": 2021,
-    "citations": 278
+    "citations": 279
    },
    {
     "year": 2022,
-    "citations": 345
+    "citations": 340
    },
    {
     "year": 2023,
-    "citations": 378
+    "citations": 373
    },
    {
     "year": 2024,
-    "citations": 590
+    "citations": 577
    },
    {
     "year": 2025,
-    "citations": 500
+    "citations": 502
    },
    {
     "year": 2026,
-    "citations": 487
+    "citations": 496
    }
   ],
   "orcid": {
@@ -323,14 +323,42 @@
    ]
   },
   "wos": {
-   "citations": 2050,
+   "citations": 2054,
    "h_index": 28,
    "records": 89,
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-14",
    "source": "Web of Science Starter API"
   }
  },
  "publications": [
+  {
+   "kind": "conf_int",
+   "year": 2026,
+   "month": 11,
+   "title": "Del acompañamiento académico al desarrollo profesional: ATENEA como modelo tutor-mentor-mentorizado en Ingeniería Biomédica",
+   "authors": "Clara García-Vicente, Gonzalo C. Gutiérrez-Tobal, Fernando Vaquerizo-Villar, Javier Gomez-Pilar",
+   "journal": "VIII Congreso Internacional de Innovación Docente en Educación Superior: Perspectivas actuales para la mejora de los procesos de enseñanza-aprendizaje",
+   "volume": "",
+   "pages": "",
+   "doi": "",
+   "url": "https://cidico.es/",
+   "quartile": "",
+   "top_decile": false
+  },
+  {
+   "kind": "conf_teach",
+   "year": 2026,
+   "month": 11,
+   "title": "Del acompañamiento académico al desarrollo profesional: ATENEA como modelo tutor-mentor-mentorizado en Ingeniería Biomédica",
+   "authors": "Clara García-Vicente, Gonzalo C. Gutiérrez-Tobal, Fernando Vaquerizo-Villar, Javier Gomez-Pilar",
+   "journal": "VIII Congreso Internacional de Innovación Docente en Educación Superior: Perspectivas actuales para la mejora de los procesos de enseñanza-aprendizaje",
+   "volume": "",
+   "pages": "",
+   "doi": "",
+   "url": "https://cidico.es/",
+   "quartile": "",
+   "top_decile": false
+  },
   {
    "kind": "conf_int",
    "year": 2026,
@@ -359,9 +387,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 5,
+   "citations": 6,
    "oa_status": "hybrid",
-   "pct": 90.7,
+   "pct": 92.5,
    "top10": true
   },
   {
@@ -394,7 +422,7 @@
    "oa": false,
    "citations": 1,
    "oa_status": "closed",
-   "pct": 80.0
+   "pct": 79.5
   },
   {
    "kind": "journal",
@@ -424,9 +452,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 4,
+   "citations": 5,
    "oa_status": "hybrid",
-   "pct": 76.9
+   "pct": 81.6
   },
   {
    "kind": "conf_nat",
@@ -475,7 +503,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "green",
-   "pct": 78.7
+   "pct": 78.0
   },
   {
    "kind": "conf_int",
@@ -627,7 +655,7 @@
    "oa": true,
    "citations": 9,
    "oa_status": "bronze",
-   "pct": 66.1
+   "pct": 65.7
   },
   {
    "kind": "journal",
@@ -679,7 +707,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "green",
-   "pct": 63.1
+   "pct": 62.7
   },
   {
    "kind": "conf_int",
@@ -726,7 +754,7 @@
    "oa": true,
    "citations": 15,
    "oa_status": "hybrid",
-   "pct": 79.0
+   "pct": 78.9
   },
   {
    "kind": "journal",
@@ -763,7 +791,7 @@
    "oa": false,
    "citations": 4,
    "oa_status": "closed",
-   "pct": 47.6
+   "pct": 47.0
   },
   {
    "kind": "journal",
@@ -781,7 +809,7 @@
    "oa": true,
    "citations": 29,
    "oa_status": "gold",
-   "pct": 85.1
+   "pct": 85.3
   },
   {
    "kind": "conf_int",
@@ -867,9 +895,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 38,
+   "citations": 36,
    "oa_status": "gold",
-   "pct": 68.1
+   "pct": 65.7
   },
   {
    "kind": "journal",
@@ -887,7 +915,7 @@
    "oa": true,
    "citations": 46,
    "oa_status": "gold",
-   "pct": 94.3,
+   "pct": 94.4,
    "top10": true
   },
   {
@@ -906,7 +934,7 @@
    "oa": false,
    "citations": 5,
    "oa_status": "closed",
-   "pct": 96.9,
+   "pct": 96.4,
    "top10": true
   },
   {
@@ -939,7 +967,7 @@
    "oa": true,
    "citations": 29,
    "oa_status": "hybrid",
-   "pct": 90.6,
+   "pct": 90.9,
    "top10": true
   },
   {
@@ -956,9 +984,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 46,
+   "citations": 45,
    "oa_status": "green",
-   "pct": 94.2,
+   "pct": 93.8,
    "top10": true
   },
   {
@@ -975,9 +1003,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
-   "citations": 273,
+   "citations": 279,
    "oa_status": "closed",
-   "pct": 98.4,
+   "pct": 98.6,
    "top10": true
   },
   {
@@ -996,7 +1024,7 @@
    "oa": true,
    "citations": 21,
    "oa_status": "green",
-   "pct": 82.9
+   "pct": 81.9
   },
   {
    "kind": "journal",
@@ -1014,7 +1042,7 @@
    "oa": true,
    "citations": 27,
    "oa_status": "green",
-   "pct": 88.6
+   "pct": 88.9
   },
   {
    "kind": "book",
@@ -1032,7 +1060,7 @@
    "oa": false,
    "citations": 5,
    "oa_status": "closed",
-   "pct": 94.9,
+   "pct": 94.8,
    "top10": true
   },
   {
@@ -1051,7 +1079,7 @@
    "oa": false,
    "citations": 1,
    "oa_status": "closed",
-   "pct": 66.2
+   "pct": 65.7
   },
   {
    "kind": "conf_nat",
@@ -1081,9 +1109,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 49,
+   "citations": 50,
    "oa_status": "green",
-   "pct": 91.3,
+   "pct": 91.6,
    "top10": true
   },
   {
@@ -1102,7 +1130,7 @@
    "oa": true,
    "citations": 11,
    "oa_status": "gold",
-   "pct": 41.9
+   "pct": 41.6
   },
   {
    "kind": "conf_nat",
@@ -1146,9 +1174,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 31,
+   "citations": 30,
    "oa_status": "gold",
-   "pct": 84.9
+   "pct": 84.2
   },
   {
    "kind": "journal",
@@ -1199,9 +1227,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 54,
+   "citations": 53,
    "oa_status": "gold",
-   "pct": 93.5,
+   "pct": 93.8,
    "top10": true
   },
   {
@@ -1218,9 +1246,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 248,
+   "citations": 242,
    "oa_status": "gold",
-   "pct": 95.7,
+   "pct": 95.4,
    "top10": true
   },
   {
@@ -1239,7 +1267,7 @@
    "oa": true,
    "citations": 69,
    "oa_status": "green",
-   "pct": 95.2,
+   "pct": 95.4,
    "top10": true
   },
   {
@@ -1274,9 +1302,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 29,
+   "citations": 30,
    "oa_status": "bronze",
-   "pct": 84.8
+   "pct": 85.3
   },
   {
    "kind": "journal",
@@ -1294,7 +1322,7 @@
    "oa": true,
    "citations": 9,
    "oa_status": "green",
-   "pct": 59.6
+   "pct": 59.7
   },
   {
    "kind": "journal",
@@ -1310,7 +1338,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 159,
+   "citations": 157,
    "oa_status": "gold",
    "pct": 99.1,
    "top10": true,
@@ -1330,9 +1358,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 122,
+   "citations": 121,
    "oa_status": "gold",
-   "pct": 97.3,
+   "pct": 97.5,
    "top10": true
   },
   {
@@ -1349,9 +1377,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 11,
+   "citations": 10,
    "oa_status": "gold",
-   "pct": 49.9
+   "pct": 46.6
   },
   {
    "kind": "journal",
@@ -1367,9 +1395,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": false,
-   "citations": 35,
+   "citations": 34,
    "oa_status": "closed",
-   "pct": 84.7
+   "pct": 85.1
   },
   {
    "kind": "conf_nat",
@@ -1415,7 +1443,7 @@
    "oa": false,
    "citations": 4,
    "oa_status": "closed",
-   "pct": 45.9
+   "pct": 45.8
   },
   {
    "kind": "conf_int",
@@ -1433,7 +1461,7 @@
    "oa": false,
    "citations": 20,
    "oa_status": "closed",
-   "pct": 98.4,
+   "pct": 98.2,
    "top10": true
   },
   {
@@ -1452,7 +1480,7 @@
    "oa": false,
    "citations": 3,
    "oa_status": "closed",
-   "pct": 55.9
+   "pct": 55.0
   },
   {
    "kind": "conf_int",
@@ -1526,7 +1554,7 @@
    "oa": false,
    "citations": 14,
    "oa_status": "closed",
-   "pct": 74.8
+   "pct": 75.0
   },
   {
    "kind": "journal",
@@ -1544,7 +1572,7 @@
    "oa": true,
    "citations": 56,
    "oa_status": "bronze",
-   "pct": 92.3,
+   "pct": 92.6,
    "top10": true
   },
   {
@@ -1563,7 +1591,8 @@
    "oa": true,
    "citations": 38,
    "oa_status": "diamond",
-   "pct": 89.9
+   "pct": 90.3,
+   "top10": true
   },
   {
    "kind": "journal",
@@ -1579,9 +1608,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 30,
+   "citations": 31,
    "oa_status": "green",
-   "pct": 89.1
+   "pct": 89.5
   },
   {
    "kind": "journal",
@@ -1597,9 +1626,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 52,
+   "citations": 53,
    "oa_status": "green",
-   "pct": 91.2,
+   "pct": 92.2,
    "top10": true
   },
   {
@@ -1630,9 +1659,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 45,
+   "citations": 43,
    "oa_status": "bronze",
-   "pct": 83.9
+   "pct": 83.1
   },
   {
    "kind": "conf_nat",
@@ -1706,7 +1735,7 @@
    "oa": true,
    "citations": 31,
    "oa_status": "green",
-   "pct": 86.0
+   "pct": 86.3
   },
   {
    "kind": "conf_nat",
@@ -1738,7 +1767,7 @@
    "oa": false,
    "citations": 7,
    "oa_status": "closed",
-   "pct": 66.7
+   "pct": 66.4
   },
   {
    "kind": "journal",
@@ -1756,7 +1785,7 @@
    "oa": true,
    "citations": 21,
    "oa_status": "green",
-   "pct": 84.0
+   "pct": 84.3
   },
   {
    "kind": "journal",
@@ -1774,7 +1803,7 @@
    "oa": false,
    "citations": 71,
    "oa_status": "closed",
-   "pct": 86.0
+   "pct": 86.3
   },
   {
    "kind": "journal",
@@ -1790,9 +1819,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 44,
+   "citations": 43,
    "oa_status": "green",
-   "pct": 90.8,
+   "pct": 90.4,
    "top10": true
   },
   {
@@ -1811,7 +1840,7 @@
    "oa": true,
    "citations": 49,
    "oa_status": "gold",
-   "pct": 80.0
+   "pct": 80.3
   },
   {
    "kind": "journal",
@@ -1829,7 +1858,7 @@
    "oa": true,
    "citations": 34,
    "oa_status": "gold",
-   "pct": 81.8
+   "pct": 81.9
   },
   {
    "kind": "journal",
@@ -1878,9 +1907,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 36,
+   "citations": 35,
    "oa_status": "green",
-   "pct": 86.4
+   "pct": 86.6
   },
   {
    "kind": "conf_nat",
@@ -1944,7 +1973,7 @@
    "oa": true,
    "citations": 38,
    "oa_status": "bronze",
-   "pct": 90.2,
+   "pct": 90.3,
    "top10": true
   },
   {
@@ -1961,9 +1990,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": false,
-   "citations": 37,
+   "citations": 38,
    "oa_status": "closed",
-   "pct": 87.1
+   "pct": 87.0
   },
   {
    "kind": "conf_int",
@@ -1993,9 +2022,9 @@
    "quartile": "Q4",
    "top_decile": false,
    "oa": true,
-   "citations": 53,
+   "citations": 51,
    "oa_status": "green",
-   "pct": 89.0
+   "pct": 88.2
   },
   {
    "kind": "journal",
@@ -2013,7 +2042,7 @@
    "oa": true,
    "citations": 46,
    "oa_status": "gold",
-   "pct": 88.9
+   "pct": 89.1
   },
   {
    "kind": "journal",
@@ -2029,9 +2058,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 53,
+   "citations": 52,
    "oa_status": "green",
-   "pct": 92.9,
+   "pct": 93.0,
    "top10": true
   },
   {
@@ -2078,7 +2107,7 @@
    "oa": true,
    "citations": 82,
    "oa_status": "green",
-   "pct": 90.7,
+   "pct": 90.1,
    "top10": true
   },
   {
@@ -2170,9 +2199,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 55,
+   "citations": 54,
    "oa_status": "green",
-   "pct": 93.0,
+   "pct": 93.1,
    "top10": true
   },
   {
@@ -2191,7 +2220,7 @@
    "oa": false,
    "citations": 6,
    "oa_status": "closed",
-   "pct": 54.0
+   "pct": 53.4
   },
   {
    "kind": "conf_nat",
@@ -2263,9 +2292,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 97,
+   "citations": 98,
    "oa_status": "green",
-   "pct": 84.5
+   "pct": 84.4
   },
   {
    "kind": "conf_int",
@@ -2325,7 +2354,7 @@
    "oa": true,
    "citations": 8,
    "oa_status": "bronze",
-   "pct": 66.3
+   "pct": 66.1
   },
   {
    "kind": "conf_nat",
@@ -2357,7 +2386,7 @@
    "oa": false,
    "citations": 10,
    "oa_status": "closed",
-   "pct": 64.9
+   "pct": 64.7
   },
   {
    "kind": "conf_nat",
@@ -2514,7 +2543,7 @@
    "oa": true,
    "citations": 49,
    "oa_status": "gold",
-   "pct": 91.5,
+   "pct": 91.4,
    "top10": true
   },
   {
@@ -2746,12 +2775,12 @@
     "works": 39
    },
    {
-    "name": "Carlos Gómez",
-    "works": 34
+    "name": "Gonzalo C. Gutiérrez-Tobal",
+    "works": 35
    },
    {
-    "name": "Gonzalo C. Gutiérrez-Tobal",
-    "works": 33
+    "name": "Carlos Gómez",
+    "works": 34
    },
    {
     "name": "Vicente Molina",
@@ -2782,15 +2811,15 @@
     "works": 15
    },
    {
+    "name": "Fernando Vaquerizo-Villar",
+    "works": 14
+   },
+   {
     "name": "David Gozal",
     "works": 13
    },
    {
     "name": "David García Azorín",
-    "works": 12
-   },
-   {
-    "name": "Fernando Vaquerizo-Villar",
     "works": 12
    },
    {
@@ -2862,6 +2891,10 @@
     "works": 5
    },
    {
+    "name": "Clara García-Vicente",
+    "works": 5
+   },
+   {
     "name": "Federico Zilio",
     "works": 5
    },
@@ -2885,6 +2918,11 @@
   "links": [
    {
     "source": 16,
+    "target": 32,
+    "weight": 3
+   },
+   {
+    "source": 16,
     "target": 2,
     "weight": 6
    },
@@ -2895,7 +2933,7 @@
    },
    {
     "source": 16,
-    "target": 12,
+    "target": 13,
     "weight": 8
    },
    {
@@ -2905,12 +2943,12 @@
    },
    {
     "source": 16,
-    "target": 14,
+    "target": 12,
     "weight": 4
    },
    {
     "source": 16,
-    "target": 4,
+    "target": 3,
     "weight": 10
    },
    {
@@ -2920,7 +2958,7 @@
    },
    {
     "source": 16,
-    "target": 33,
+    "target": 34,
     "weight": 4
    },
    {
@@ -2945,7 +2983,7 @@
    },
    {
     "source": 8,
-    "target": 3,
+    "target": 4,
     "weight": 6
    },
    {
@@ -2980,7 +3018,7 @@
    },
    {
     "source": 10,
-    "target": 3,
+    "target": 4,
     "weight": 13
    },
    {
@@ -3019,17 +3057,17 @@
     "weight": 11
    },
    {
-    "source": 36,
+    "source": 37,
     "target": 6,
     "weight": 4
    },
    {
-    "source": 36,
+    "source": 37,
     "target": 22,
     "weight": 2
    },
    {
-    "source": 36,
+    "source": 37,
     "target": 5,
     "weight": 5
    },
@@ -3040,17 +3078,17 @@
    },
    {
     "source": 30,
-    "target": 3,
+    "target": 4,
     "weight": 2
    },
    {
     "source": 30,
-    "target": 13,
+    "target": 14,
     "weight": 6
    },
    {
     "source": 30,
-    "target": 14,
+    "target": 12,
     "weight": 2
    },
    {
@@ -3070,7 +3108,7 @@
    },
    {
     "source": 11,
-    "target": 3,
+    "target": 4,
     "weight": 5
    },
    {
@@ -3080,12 +3118,12 @@
    },
    {
     "source": 11,
-    "target": 13,
+    "target": 14,
     "weight": 12
    },
    {
     "source": 11,
-    "target": 14,
+    "target": 12,
     "weight": 2
    },
    {
@@ -3105,7 +3143,7 @@
    },
    {
     "source": 19,
-    "target": 32,
+    "target": 33,
     "weight": 2
    },
    {
@@ -3115,7 +3153,7 @@
    },
    {
     "source": 19,
-    "target": 35,
+    "target": 36,
     "weight": 3
    },
    {
@@ -3134,73 +3172,93 @@
     "weight": 5
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 2,
     "weight": 4
    },
    {
-    "source": 3,
-    "target": 13,
+    "source": 4,
+    "target": 14,
     "weight": 3
    },
    {
-    "source": 3,
-    "target": 14,
+    "source": 4,
+    "target": 12,
     "weight": 2
    },
    {
-    "source": 3,
-    "target": 4,
+    "source": 4,
+    "target": 3,
     "weight": 4
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 1,
     "weight": 32
    },
    {
-    "source": 3,
-    "target": 34,
+    "source": 4,
+    "target": 35,
     "weight": 5
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 17,
     "weight": 7
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 26,
     "weight": 6
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 27,
     "weight": 6
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 6,
     "weight": 14
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 0,
     "weight": 34
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 5,
     "weight": 11
    },
    {
-    "source": 3,
+    "source": 4,
     "target": 29,
     "weight": 6
    },
    {
-    "source": 23,
+    "source": 32,
     "target": 13,
+    "weight": 2
+   },
+   {
+    "source": 32,
+    "target": 12,
+    "weight": 4
+   },
+   {
+    "source": 32,
+    "target": 3,
+    "weight": 5
+   },
+   {
+    "source": 32,
+    "target": 0,
+    "weight": 3
+   },
+   {
+    "source": 23,
+    "target": 14,
     "weight": 5
    },
    {
@@ -3215,7 +3273,7 @@
    },
    {
     "source": 2,
-    "target": 12,
+    "target": 13,
     "weight": 8
    },
    {
@@ -3225,12 +3283,12 @@
    },
    {
     "source": 2,
-    "target": 14,
+    "target": 12,
     "weight": 6
    },
    {
     "source": 2,
-    "target": 4,
+    "target": 3,
     "weight": 23
    },
    {
@@ -3240,7 +3298,7 @@
    },
    {
     "source": 2,
-    "target": 33,
+    "target": 34,
     "weight": 5
    },
    {
@@ -3280,7 +3338,7 @@
    },
    {
     "source": 20,
-    "target": 12,
+    "target": 13,
     "weight": 6
    },
    {
@@ -3290,12 +3348,12 @@
    },
    {
     "source": 20,
-    "target": 14,
+    "target": 12,
     "weight": 2
    },
    {
     "source": 20,
-    "target": 4,
+    "target": 3,
     "weight": 8
    },
    {
@@ -3309,57 +3367,57 @@
     "weight": 8
    },
    {
-    "source": 13,
-    "target": 14,
+    "source": 14,
+    "target": 12,
     "weight": 2
    },
    {
-    "source": 13,
+    "source": 14,
     "target": 1,
     "weight": 2
    },
    {
-    "source": 13,
+    "source": 14,
     "target": 0,
     "weight": 12
    },
    {
-    "source": 13,
+    "source": 14,
     "target": 29,
     "weight": 2
    },
    {
-    "source": 12,
+    "source": 13,
     "target": 9,
     "weight": 7
    },
    {
-    "source": 12,
-    "target": 14,
+    "source": 13,
+    "target": 12,
     "weight": 4
    },
    {
-    "source": 12,
-    "target": 4,
+    "source": 13,
+    "target": 3,
     "weight": 13
    },
    {
-    "source": 12,
+    "source": 13,
     "target": 1,
     "weight": 4
    },
    {
-    "source": 12,
-    "target": 33,
+    "source": 13,
+    "target": 34,
     "weight": 5
    },
    {
-    "source": 12,
+    "source": 13,
     "target": 21,
     "weight": 6
    },
    {
-    "source": 12,
+    "source": 13,
     "target": 0,
     "weight": 13
    },
@@ -3374,23 +3432,23 @@
     "weight": 6
    },
    {
-    "source": 32,
+    "source": 33,
     "target": 7,
     "weight": 5
    },
    {
-    "source": 32,
-    "target": 35,
+    "source": 33,
+    "target": 36,
     "weight": 2
    },
    {
     "source": 9,
-    "target": 14,
+    "target": 12,
     "weight": 4
    },
    {
     "source": 9,
-    "target": 4,
+    "target": 3,
     "weight": 19
    },
    {
@@ -3400,7 +3458,7 @@
    },
    {
     "source": 9,
-    "target": 33,
+    "target": 34,
     "weight": 5
    },
    {
@@ -3414,38 +3472,38 @@
     "weight": 20
    },
    {
-    "source": 14,
-    "target": 4,
-    "weight": 10
+    "source": 12,
+    "target": 3,
+    "weight": 12
    },
    {
-    "source": 14,
+    "source": 12,
     "target": 1,
     "weight": 3
    },
    {
-    "source": 14,
+    "source": 12,
     "target": 17,
     "weight": 2
    },
    {
-    "source": 14,
+    "source": 12,
     "target": 6,
     "weight": 2
    },
    {
-    "source": 14,
+    "source": 12,
     "target": 21,
     "weight": 2
    },
    {
-    "source": 14,
+    "source": 12,
     "target": 0,
     "weight": 12
    },
    {
     "source": 7,
-    "target": 4,
+    "target": 3,
     "weight": 2
    },
    {
@@ -3455,7 +3513,7 @@
    },
    {
     "source": 7,
-    "target": 35,
+    "target": 36,
     "weight": 5
    },
    {
@@ -3464,43 +3522,43 @@
     "weight": 3
    },
    {
-    "source": 4,
+    "source": 3,
     "target": 1,
     "weight": 10
    },
    {
-    "source": 4,
-    "target": 33,
+    "source": 3,
+    "target": 34,
     "weight": 5
    },
    {
-    "source": 4,
+    "source": 3,
     "target": 17,
     "weight": 4
    },
    {
-    "source": 4,
+    "source": 3,
     "target": 6,
     "weight": 2
    },
    {
-    "source": 4,
+    "source": 3,
     "target": 21,
     "weight": 8
    },
    {
-    "source": 4,
+    "source": 3,
     "target": 0,
     "weight": 33
    },
    {
     "source": 1,
-    "target": 33,
+    "target": 34,
     "weight": 4
    },
    {
     "source": 1,
-    "target": 34,
+    "target": 35,
     "weight": 5
    },
    {
@@ -3549,7 +3607,7 @@
     "weight": 5
    },
    {
-    "source": 33,
+    "source": 34,
     "target": 0,
     "weight": 5
    },
@@ -3564,17 +3622,17 @@
     "weight": 6
    },
    {
-    "source": 34,
+    "source": 35,
     "target": 26,
     "weight": 3
    },
    {
-    "source": 34,
+    "source": 35,
     "target": 27,
     "weight": 3
    },
    {
-    "source": 34,
+    "source": 35,
     "target": 0,
     "weight": 5
    },
@@ -3708,7 +3766,7 @@
    "institutions": [
     {
      "name": "Universidad de Valladolid",
-     "works": 108,
+     "works": 109,
      "id": "I108103353",
      "lat": 41.6554,
      "lon": -4.7235,
@@ -3716,7 +3774,7 @@
     },
     {
      "name": "Biomedical Research Networking Center in Bioengineering, Biomaterials and Nanomedicine",
-     "works": 45,
+     "works": 48,
      "id": "I4210105141",
      "lat": 40.4165,
      "lon": -3.7026,
@@ -3724,24 +3782,24 @@
     },
     {
      "name": "Hospital Clínico Universitario de Valladolid",
-     "works": 22,
+     "works": 27,
      "id": "I4210157802",
      "lat": 41.6552,
      "lon": -4.7237,
      "city": "Valladolid"
     },
     {
-     "name": "Universidad de Salamanca",
-     "works": 19,
-     "id": "I184999862",
+     "name": "Instituto de Neurociencias de Castilla y León",
+     "works": 20,
+     "id": "I4387156156",
      "lat": 40.9688,
      "lon": -5.6639,
      "city": "Salamanca"
     },
     {
-     "name": "Instituto de Neurociencias de Castilla y León",
+     "name": "Universidad de Salamanca",
      "works": 18,
-     "id": "I4387156156",
+     "id": "I184999862",
      "lat": 40.9688,
      "lon": -5.6639,
      "city": "Salamanca"
@@ -3755,20 +3813,28 @@
      "city": "Valladolid"
     },
     {
+     "name": "Instituto de Salud Carlos III",
+     "works": 9,
+     "id": "I2801357902",
+     "lat": 40.4165,
+     "lon": -3.7026,
+     "city": "Madrid"
+    },
+    {
      "name": "Centro de Investigación Biomédica en Red",
-     "works": 12,
+     "works": 5,
      "id": "I4210115082",
      "lat": 40.4165,
      "lon": -3.7026,
      "city": "Madrid"
     },
     {
-     "name": "Instituto de Salud Carlos III",
-     "works": 7,
-     "id": "I2801357902",
-     "lat": 40.4165,
-     "lon": -3.7026,
-     "city": "Madrid"
+     "name": "Hospital Universitario Araba",
+     "works": 5,
+     "id": "I4210108873",
+     "lat": 42.8553,
+     "lon": -2.6894,
+     "city": "Vitoria-Gasteiz"
     },
     {
      "name": "Centro de Investigación Biomédica en Red de Salud Mental",
@@ -3795,28 +3861,20 @@
      "city": "Leioa"
     },
     {
+     "name": "Complejo Hospitalario de Salamanca",
+     "works": 3,
+     "id": "I4210099034",
+     "lat": 40.9688,
+     "lon": -5.6639,
+     "city": "Salamanca"
+    },
+    {
      "name": "Hospital de Cruces",
      "works": 3,
      "id": "I4210137412",
      "lat": 43.2964,
      "lon": -2.9881,
      "city": "Barakaldo"
-    },
-    {
-     "name": "Achucarro Basque Center for Neuroscience",
-     "works": 2,
-     "id": "I4210100306",
-     "lat": 43.3272,
-     "lon": -2.9814,
-     "city": "Leioa"
-    },
-    {
-     "name": "Complejo Asistencial Universitario de Palencia",
-     "works": 2,
-     "id": "I4210164720",
-     "lat": 42.3616,
-     "lon": -3.6856,
-     "city": "Palencia"
     }
    ]
   },
@@ -3961,6 +4019,14 @@
      "city": "Shanghai"
     },
     {
+     "name": "Hangzhou Seventh Peoples Hospital",
+     "works": 2,
+     "id": "I4210132011",
+     "lat": 30.2702,
+     "lon": 120.1134,
+     "city": "Hangzhou"
+    },
+    {
      "name": "Shenzhen University",
      "works": 2,
      "id": "I180726961",
@@ -4005,11 +4071,11 @@
   {
    "code": "US",
    "name": "United States",
-   "works": 14,
+   "works": 15,
    "institutions": [
     {
      "name": "Marshall University",
-     "works": 5,
+     "works": 6,
      "id": "I88694374",
      "lat": 38.4192,
      "lon": -82.4451,
@@ -4022,14 +4088,6 @@
      "lat": 38.9517,
      "lon": -92.3341,
      "city": "Columbia"
-    },
-    {
-     "name": "Michigan Medicine",
-     "works": 3,
-     "id": "I4210114445",
-     "lat": 42.2776,
-     "lon": -83.7409,
-     "city": "Ann Arbor"
     },
     {
      "name": "University of Michigan",
@@ -4135,7 +4193,7 @@
     },
     {
      "name": "Centre for Health Technology and Services Research",
-     "works": 2,
+     "works": 3,
      "id": "I4210137384",
      "lat": 41.1485,
      "lon": -8.611,
@@ -4148,6 +4206,14 @@
      "lat": 38.7167,
      "lon": -9.1333,
      "city": "Lisbon"
+    },
+    {
+     "name": "Hospital de São João",
+     "works": 1,
+     "id": "I3018176973",
+     "lat": 41.1496,
+     "lon": -8.611,
+     "city": "Porto"
     },
     {
      "name": "INESC TEC",
@@ -4195,14 +4261,6 @@
      "lat": 48.7823,
      "lon": 9.177,
      "city": "Stuttgart"
-    },
-    {
-     "name": "Max Planck Society",
-     "works": 2,
-     "id": "I149899117",
-     "lat": 48.1374,
-     "lon": 11.5755,
-     "city": "Munich"
     },
     {
      "name": "University Hospital Cologne",
@@ -4301,6 +4359,14 @@
      "name": "Amsterdam UMC",
      "works": 1,
      "id": "I4210151833",
+     "lat": 52.374,
+     "lon": 4.8897,
+     "city": "Amsterdam"
+    },
+    {
+     "name": "Amsterdam UMC Location Vrije Universiteit Amsterdam",
+     "works": 1,
+     "id": "I911458345",
      "lat": 52.374,
      "lon": 4.8897,
      "city": "Amsterdam"
