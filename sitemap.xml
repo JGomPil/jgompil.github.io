@@ -15,7 +15,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jgompil.github.io/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://jgompil.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jgompil.github.io/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jgompil.github.io/"/>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://jgompil.github.io/?lang=en</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://jgompil.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://jgompil.github.io/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jgompil.github.io/"/>
