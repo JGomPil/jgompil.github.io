@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T22:42:27Z",
+ "generated": "2026-12-21T12:52:52Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
@@ -19,7 +19,7 @@
   },
   "openalex": {
    "works": 124,
-   "citations": 3169,
+   "citations": 3173,
    "h_index": 34,
    "i10_index": 59,
    "citations_by_publication_year": [
@@ -41,7 +41,7 @@
     },
     {
      "year": 2017,
-     "citations": 238
+     "citations": 239
     },
     {
      "year": 2018,
@@ -61,7 +61,7 @@
     },
     {
      "year": 2022,
-     "citations": 532
+     "citations": 535
     },
     {
      "year": 2023,
@@ -132,7 +132,7 @@
    },
    {
     "year": 2023,
-    "citations": 376
+    "citations": 377
    },
    {
     "year": 2024,
@@ -144,7 +144,7 @@
    },
    {
     "year": 2026,
-    "citations": 519
+    "citations": 522
    }
   ],
   "orcid": {
@@ -323,10 +323,10 @@
    ]
   },
   "wos": {
-   "citations": 2058,
+   "citations": 2061,
    "h_index": 28,
    "records": 89,
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-21",
    "source": "Web of Science Starter API"
   }
  },
@@ -454,7 +454,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "hybrid",
-   "pct": 80.9
+   "pct": 80.8
   },
   {
    "kind": "conf_nat",
@@ -791,7 +791,7 @@
    "oa": false,
    "citations": 4,
    "oa_status": "closed",
-   "pct": 46.6
+   "pct": 46.5
   },
   {
    "kind": "journal",
@@ -809,7 +809,7 @@
    "oa": true,
    "citations": 29,
    "oa_status": "gold",
-   "pct": 85.2
+   "pct": 85.1
   },
   {
    "kind": "conf_int",
@@ -895,9 +895,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": true,
-   "citations": 36,
+   "citations": 37,
    "oa_status": "gold",
-   "pct": 65.6
+   "pct": 65.3
   },
   {
    "kind": "journal",
@@ -965,9 +965,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 29,
+   "citations": 30,
    "oa_status": "hybrid",
-   "pct": 90.8,
+   "pct": 90.7,
    "top10": true
   },
   {
@@ -1003,7 +1003,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
-   "citations": 286,
+   "citations": 287,
    "oa_status": "closed",
    "pct": 98.6,
    "top10": true
@@ -1024,7 +1024,7 @@
    "oa": true,
    "citations": 21,
    "oa_status": "green",
-   "pct": 81.7
+   "pct": 81.6
   },
   {
    "kind": "journal",
@@ -1267,7 +1267,7 @@
    "oa": true,
    "citations": 69,
    "oa_status": "green",
-   "pct": 95.4,
+   "pct": 95.3,
    "top10": true
   },
   {
@@ -1322,7 +1322,7 @@
    "oa": true,
    "citations": 9,
    "oa_status": "green",
-   "pct": 59.5
+   "pct": 59.3
   },
   {
    "kind": "journal",
@@ -1628,7 +1628,7 @@
    "oa": true,
    "citations": 53,
    "oa_status": "green",
-   "pct": 92.2,
+   "pct": 92.1,
    "top10": true
   },
   {
@@ -1735,7 +1735,7 @@
    "oa": true,
    "citations": 31,
    "oa_status": "green",
-   "pct": 86.3
+   "pct": 86.2
   },
   {
    "kind": "conf_nat",
@@ -1785,7 +1785,7 @@
    "oa": true,
    "citations": 21,
    "oa_status": "green",
-   "pct": 84.3
+   "pct": 84.2
   },
   {
    "kind": "journal",
@@ -1821,7 +1821,7 @@
    "oa": true,
    "citations": 43,
    "oa_status": "green",
-   "pct": 90.3,
+   "pct": 90.2,
    "top10": true
   },
   {
@@ -1858,7 +1858,7 @@
    "oa": true,
    "citations": 34,
    "oa_status": "gold",
-   "pct": 81.7
+   "pct": 81.6
   },
   {
    "kind": "journal",
@@ -1973,7 +1973,7 @@
    "oa": true,
    "citations": 38,
    "oa_status": "bronze",
-   "pct": 90.3,
+   "pct": 90.2,
    "top10": true
   },
   {
@@ -2042,7 +2042,7 @@
    "oa": true,
    "citations": 46,
    "oa_status": "gold",
-   "pct": 89.0
+   "pct": 88.9
   },
   {
    "kind": "journal",
@@ -2107,7 +2107,7 @@
    "oa": true,
    "citations": 82,
    "oa_status": "green",
-   "pct": 90.0
+   "pct": 89.9
   },
   {
    "kind": "conf_nat",
@@ -2198,9 +2198,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 54,
+   "citations": 55,
    "oa_status": "green",
-   "pct": 93.0,
+   "pct": 92.9,
    "top10": true
   },
   {
@@ -2463,7 +2463,7 @@
    "oa": false,
    "citations": 91,
    "oa_status": "closed",
-   "pct": 94.7,
+   "pct": 94.8,
    "top10": true
   },
   {
