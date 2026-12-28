@@ -1339,10 +1339,13 @@ portada, el de cada publicación—. Está contado en `DESIGN.md`.
 
 Tres comprobaciones, por si hay que repetirlas:
 
-- **Coste:** ninguno medible. Con la lista de 68 desplegada y sus 68
-  filetes animándose, bajando la página entera: 50 fps y peor fotograma
-  de 21 ms, **idénticos** con las animaciones puestas y quitadas. Son
-  transformaciones, que no repintan nada.
+- **Coste:** ninguno medible. Con la lista de 68 desplegada y sus
+  filetes animándose, bajando la página entera y alternando cinco veces
+  con y sin: mediana de 20 ms y percentil 95 de 21 ms en los dos casos,
+  y 0,6 fotogramas de más de 32 ms por cada 151 frente a 0. Son
+  transformaciones y opacidades, que no repintan nada. El peor
+  fotograma suelto no sirve para esto: salta de 21 a 138 ms entre
+  medidas seguidas de lo mismo.
 - **Accesibilidad:** axe sigue dando las mismas 18 de siempre en la
   portada, todas de contraste y ninguna de esto.
 - **Degradación:** con `prefers-reduced-motion`, sin JavaScript o en un

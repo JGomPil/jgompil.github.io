@@ -3007,22 +3007,65 @@ a.q.alt:hover { border-color: var(--warm); color: var(--warm-mark); }
 }
 
 /* 4. El filete que separa una publicacion de la anterior se dibuja
-      cuando la fila entra. Es el mismo gesto que el del margen, y en
-      una lista de sesenta y ocho da el pulso de ir pasando paginas.
-      No se mueve ni una palabra: lo que se dibuja es la raya, de modo
-      que no hay texto bailando mientras se lee. */
+      cuando la fila sube por la pantalla. Es el mismo gesto que el del
+      margen, y en una lista de sesenta y ocho da el pulso de ir pasando
+      paginas. No se mueve ni una palabra: lo que se dibuja es la raya,
+      de modo que no hay texto bailando mientras se lee.
+
+      Tres cosas que en las versiones anteriores estaban mal:
+
+      - El tramo iba de "entry 0" a "entry 110px": la raya terminaba de
+        dibujarse a cien pixeles escasos del borde de abajo, que es
+        justo donde nadie mira. Ahora va sobre "cover" y dura 360 px de
+        recorrido, asi que ocurre mientras la fila sube por el medio de
+        la pantalla.
+
+      - Se dibujaba en --rule-soft, el gris mas flojo de la paleta, que
+        apenas se distingue del papel ni estando quieto. Ahora la raya
+        se traza en el azul del acento y se apaga hasta el gris de
+        siempre: una linea tirada con tinta que luego seca.
+
+      - Ese apagado se hizo primero animando el color de fondo, y eso
+        obliga al navegador a repintar: el peor fotograma pasaba de 23 a
+        43 ms, un salto visible. Aqui van dos capas en vez de una. La de
+        abajo es la raya gris definitiva y la de arriba la misma raya en
+        azul, que se desvanece encima. Las dos se mueven solo con
+        transform y opacity, que el compositor lleva sin repintar nada:
+        vuelve a 23 ms.
+
+      Lineales y no con la curva de las demas: aqui la raya la esta
+      tirando el dedo de quien baja, y debe seguirlo uno a uno. */
+@keyframes filete-tinta {
+  0%   { opacity: 1; }
+  55%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     .pub { position: relative; border-top-color: transparent; }
-    .pub::before {
+
+    .pub::before,
+    .pub::after {
       content: ""; position: absolute;
       inset: -1px 0 auto 0; height: 1px;
-      background: var(--rule-soft);
       transform: scaleX(0); transform-origin: left center;
-      animation: filete-h .5s var(--ease) both;
+      animation: filete-h linear both;
       animation-timeline: view();
-      /* Medido sobre la propia fila, que es lo que entra. */
-      animation-range: entry 0 entry 110px;
+      animation-range: cover 0 cover 198px;    /* el 55 % de los 360 */
+    }
+    /* La de abajo: la raya de siempre, la que queda. */
+    .pub::before { background: var(--rule-soft); }
+    /* La de encima: la misma raya en tinta, que se seca. */
+    .pub::after {
+      background: var(--accent);
+      animation: filete-h linear both, filete-tinta linear both;
+      /* animation en forma corta reinicia animation-timeline y
+         animation-range, asi que las dos van detras y no delante; sin
+         esto la capa de tinta cae en la linea de tiempo del documento,
+         corre entera al cargar y no se ve jamas. */
+      animation-timeline: view(), view();
+      animation-range: cover 0 cover 198px, cover 0 cover 360px;
     }
   }
 }

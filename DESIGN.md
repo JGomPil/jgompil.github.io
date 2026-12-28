@@ -225,14 +225,34 @@ nada tapa un dato mientras se lee.
    arriba abajo, uno tras otro, mientras las cifras suben desde cero.
    Aquí no hay scroll que seguir —la portada se ve al cargar—, así que
    van por tiempo.
-4. **El filete de cada publicación** se dibuja cuando la fila entra. En
-   una lista de sesenta y ocho da el pulso de ir pasando páginas.
+4. **El filete de cada publicación** se traza en el azul del acento
+   cuando la fila sube por el medio de la pantalla, y una vez trazado
+   se apaga hasta el gris de siempre: una línea tirada con tinta que
+   luego seca. En una lista de sesenta y ocho da el pulso de ir pasando
+   páginas, y nunca hay más de una en tinta a la vez.
+
+   Es la única de las cuatro que usa el acento sin ser un enlace, como
+   el filete del epígrafe. Se gana el permiso porque dura lo que dura
+   el gesto: cuando la fila llega al centro ya es gris.
 
 Todas se miden en píxeles y ninguna empieza en `entry 0`: con el tramo
 pegado al borde inferior, la animación termina antes de que la cabecera
 sea legible y no la ve nadie. El tramo de las bandas empieza cuando la
 banda lleva 380 px dentro, que es cuando su cabecera cruza el centro de
 la pantalla.
+
+**Dos trampas del CSS que costaron un rato, por si vuelven:**
+
+- La forma corta `animation:` **reinicia `animation-timeline` y
+  `animation-range`**. Si se declaran antes del atajo, la animación cae
+  en la línea de tiempo del documento, corre entera al cargar y no se
+  ve jamás. Van siempre detrás.
+- Animar un **color** obliga a repintar y se nota en una lista larga. La
+  línea que seca son dos capas, la gris definitiva y la de tinta encima
+  que se desvanece, porque `transform` y `opacity` los lleva el
+  compositor sin repintar nada. Medido sobre la lista de 68: mediana de
+  20 ms y percentil 95 de 21 ms **con y sin**, y 0,6 fotogramas largos
+  de cada 151 frente a 0.
 
 **Lo que se probó y se descartó:** que el icono de cada cabecera se
 dibujara solo, corriendo el guion del trazo. A 22 píxeles y con seis
