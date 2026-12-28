@@ -17,7 +17,12 @@ fichero JSON.
 | Proyectos: aportación UVa, si sigue vigente, ficha, altas nuevas | Portal de la Ciencia (`investigadores/180080/financiacion`) | Automático, lunes |
 | Citas e índice h (Web of Science) | Web of Science Starter API (ResearcherID `B-9123-2018`) | Automático, lunes |
 | Bio, líneas, proyectos, docencia, tesis, ATENEA, premios docentes | `data/content.json` | A mano, 1-2 veces al año |
-| Resumen sin JavaScript en `index.html` (líneas, primer decil, proyectos) | `scripts/prerender.py`, desde los dos JSON | Automático, lunes |
+| Resumen sin JavaScript en `index.html` (líneas, publicaciones enteras, proyectos) | `scripts/prerender.py`, desde los dos JSON | Automático, lunes |
+| Cita BibTeX de cada DOI | doi.org (negociación de contenido) → `data/bibtex.json` | Automático, lunes, solo los DOI nuevos |
+| ORCID de cada coautor del grafo | OpenAlex, en la misma lectura que los países | Automático, lunes |
+| Atención en prensa y redes de cada artículo | Altmetric → `data/altmetric.json` | Automático, lunes, **solo si hay clave** |
+| Novedades | `data/news.json`, a mano; el cron solo propone borradores | A mano |
+| Canal Atom (`feed.xml`) | `scripts/prerender.py`, desde `data/news.json` | Automático, lunes |
 
 ### Citas e índice h de Web of Science
 
@@ -1062,3 +1067,180 @@ Lo que falta no está en el repositorio:
    Pages. Un dominio propio, o renombrar el repositorio a `jgompil.github.io`
    para que sea página de usuario, da una dirección raíz, robots.txt propio y
    bastante mejor señal.
+
+---
+
+## Citar un trabajo: `data/bibtex.json`
+
+Cada publicación de la lista lleva un desplegable **Citar** con la
+referencia en BibTeX y en RIS, un botón para copiarla y otro para copiar
+el enlace a ese trabajo. Debajo de la lista hay además un botón que se
+baja en un solo `.bib` las referencias de lo que se esté viendo en ese
+momento: si están puestos los filtros «Q1» y «acceso abierto», se baja
+eso y no las sesenta y ocho.
+
+La cita **no se inventa**. Para los ochenta DOI la escribe el propio
+editor: `scripts/update_data.py` se la pide a `doi.org` por negociación
+de contenido (`Accept: application/x-bibtex`) y la guarda tal cual en
+`data/bibtex.json`. Es una caché que solo crece —una referencia
+publicada no cambia—, así que cada lunes solo se piden los DOI que
+faltan, más las que llegaron en acceso anticipado y aún no tenían
+volumen ni páginas, por si la revista ya cerró el número.
+
+Lo que no tiene DOI —casi siempre actas de congreso— lo compone la
+propia web con los datos de `data/profile.json`, y lo dice debajo de la
+cita: «Compuesta con los datos de esta página». Los nombres van tal y
+como los dan las fuentes, sin reordenarlos a *Apellido, Nombre*:
+invertir a ciegas «María Ángeles de Pedro Sánchez» estropea más citas de
+las que arregla.
+
+El RIS se compone siempre en el navegador, con los mismos campos.
+
+### Un enlace a un trabajo concreto
+
+Cada publicación tiene su ancla, construida con el DOI:
+
+```
+https://jgompil.github.io/#pub-10-1016-j-tics-2021-11-007
+```
+
+Abrir esa dirección suelta los filtros que pudieran esconder ese
+trabajo, despliega la lista, baja hasta él, lo resalta un momento y le
+abre el desplegable de citar. La misma ancla existe en la versión sin
+JavaScript del `<noscript>`, que ahora lleva **las publicaciones
+enteras** y no solo las dieciséis de primer decil: quien lea la página
+sin ejecutar nada —otros buscadores, los lectores de enlaces, los
+resúmenes automáticos— ve la obra completa, por años, con firmantes,
+cuartil, acceso abierto y DOI.
+
+Las anclas las calculan dos sitios a la vez, `slugPub()` en
+`assets/js/site.js` y `slug_pub()` en `scripts/prerender.py`, y tienen
+que dar lo mismo. Si se toca una, hay que tocar la otra; la comprobación
+es inmediata:
+
+```sh
+python3 -c "
+import json, sys; sys.path.insert(0,'scripts'); import prerender as P
+pubs = json.load(open('data/profile.json'))['publications']
+sl = [P.slug_pub(p) for p in pubs]
+print(len(sl), 'anclas,', len(sl) - len(set(sl)), 'repetidas')"
+```
+
+Las actas que el GIB lista en dos categorías a la vez —congreso
+internacional y congreso docente— pedirían la misma ancla, así que las
+que no tienen DOI llevan el tipo dentro.
+
+---
+
+## La atención fuera de la academia: Altmetric
+
+El cuartil dice dónde se publicó y las citas dicen quién lo usó dentro
+de la academia. Lo que no dice ninguno de los dos es si un trabajo salió
+en prensa, en guías clínicas o en documentos de política pública, que es
+lo que las acreditaciones llaman impacto social. Altmetric lo cuenta por
+DOI.
+
+La web **no usa la insignia de Altmetric**, que es un script suyo que
+cargaría el navegador de cada visitante y le mandaría su IP: eso es justo
+lo que esta web evita con las fuentes, con los logotipos y con todo lo
+demás. El número se lee una vez por semana desde el cron y lo pinta la
+propia página, en la columna del cuartil y en naranja.
+
+**Hace falta una clave.** Desde el 10 de noviembre de 2025 la API de
+Altmetric no contesta sin ella: devuelve 403 con el texto *«You must
+supply an API key in a parameter named 'key'»*. Es gratuita para uso no
+comercial y se pide en
+<https://www.altmetric.com/solutions/altmetric-api/>. Cuando la
+concedan:
+
+```sh
+printf '%s' 'LA_CLAVE' > ~/.altmetric-key && chmod 600 ~/.altmetric-key
+ALTMETRIC_API_KEY="$(cat ~/.altmetric-key)" python3 scripts/update_data.py
+gh secret set ALTMETRIC_API_KEY < ~/.altmetric-key
+rm ~/.altmetric-key
+```
+
+Sin clave no falla nada: el script salta ese paso, `data/altmetric.json`
+no se crea y la web no pinta ninguna puntuación. El workflow ya le pasa
+el secreto.
+
+---
+
+## Novedades y canal Atom
+
+`data/news.json` es la lista de novedades, de la más reciente a la más
+antigua. La sección de la web **nace oculta**: si no hay nada publicado,
+ni la sección ni su enlace del menú aparecen, porque una sección con su
+título y nada debajo es peor que no tenerla.
+
+Una entrada:
+
+```json
+{
+ "date": "2026-12-19",
+ "kind": "paper",
+ "draft": false,
+ "ref": "10.1016/j.ejpn.2026.11.004",
+ "url": "https://doi.org/10.1016/j.ejpn.2026.11.004",
+ "es": { "title": "Nuevo artículo en ...", "text": "..." },
+ "en": { "title": "New paper in ...",      "text": "..." }
+}
+```
+
+`kind` es `paper`, `project`, `award`, `talk` u `other`, y solo decide el
+rótulo. `ref` sirve para no proponer dos veces lo mismo. Si falta el
+inglés, se enseña el castellano.
+
+**El cron no publica nada.** Cuando aparece un artículo indexado nuevo o
+un proyecto nuevo en el Portal, `update_data.py` deja una entrada con
+`"draft": true` y los datos ya puestos, y lo dice en el mensaje del
+commit («3 novedades en borrador, sin publicar»). Un borrador no sale ni
+en la web ni en el canal. Para publicarlo: se lee, se corrige el texto
+—el que propone la máquina es correcto pero seco— y se pone `"draft":
+false`. Luego:
+
+```sh
+python3 scripts/prerender.py     # destapa la sección y escribe feed.xml
+```
+
+`feed.xml` es un canal Atom con lo publicado, anunciado en la cabecera de
+`index.html`. Se escribe siempre, aunque esté vacío, para que el
+`<link rel="alternate">` no apunte a un 404.
+
+---
+
+## Accesibilidad y rendimiento medidos
+
+`.github/workflows/calidad.yml` se lanza a mano y el día 1 de cada mes.
+Hace dos cosas:
+
+- **axe-core** sobre las cuatro páginas (`index`, `evidencias`, `cv`,
+  `404`) servidas en local, que es el HTML de ese commit;
+- **Lighthouse** sobre la web en vivo. Contra la web en vivo a
+  propósito: GitHub Pages sirve el HTML comprimido y
+  `python3 -m http.server` no, y solo por eso el rendimiento medido baja
+  trece puntos y la medida deja de decir nada de lo que recibe quien
+  entra.
+
+Falla si accesibilidad o SEO bajan de 95, o buenas prácticas de 90. El
+rendimiento se enseña pero no tumba la ejecución: en un runner
+compartido varía demasiado como para poner un umbral sin que sea una
+moneda al aire.
+
+### Lo que dicen hoy
+
+Lighthouse, sobre la página comprimida: **rendimiento 99, accesibilidad
+97, buenas prácticas 96, SEO 100**.
+
+axe encuentra una sola cosa, pero la encuentra muchas veces: **contraste
+de color**, 18 veces en `index.html`, 202 en `evidencias.html`, 164 en
+`cv.html` y 1 en `404.html`. Ninguna otra regla falla —ni roles, ni
+nombres accesibles, ni orden de encabezados, ni etiquetas de formulario—,
+y todas tienen la misma causa: el gris `--muted` del tema claro,
+`#62748a`, que sobre los tres fondos da 3,63, 3,34 y 4,07 frente al 4,5
+que pide la WCAG AA para texto normal. En el tema oscuro sí cumple.
+
+Arreglarlo es cambiar un valor en `assets/css/style.css`: `--muted:
+#505f71` —el mismo tono y la misma saturación, un punto más oscuro— da
+4,95, 4,56 y 5,55. **No está cambiado**: es una decisión de diseño y la
+toma quien diseña, no el script que mide.

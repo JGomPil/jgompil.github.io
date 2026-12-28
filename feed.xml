@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">
+  <title>Javier Gómez Pilar — novedades</title>
+  <subtitle>Neurociencia computacional y procesado de señales biomédicas · Universidad de Valladolid</subtitle>
+  <link rel="self" href="https://jgompil.github.io/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://jgompil.github.io/"/>
+  <id>https://jgompil.github.io/</id>
+  <updated>2026-12-28T00:00:00Z</updated>
+  <author><name>Javier Gómez Pilar</name></author>
+</feed>

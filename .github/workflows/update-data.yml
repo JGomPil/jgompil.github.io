@@ -36,6 +36,10 @@ jobs:
         run: python3 scripts/update_data.py
         env:
           WOS_API_KEY: ${{ secrets.WOS_API_KEY }}
+          # Desde el 10 de noviembre de 2025 la API de Altmetric exige
+          # clave. Sin el secreto puesto, la variable llega vacia, el
+          # script se salta ese paso y no pasa nada mas.
+          ALTMETRIC_API_KEY: ${{ secrets.ALTMETRIC_API_KEY }}
 
       - name: Write the static summary into index.html
         # Lo que leen los buscadores y lectores que no ejecutan JS. Si
@@ -43,16 +47,43 @@ jobs:
         run: python3 scripts/prerender.py
 
       - name: Commit if anything changed
+        # Los ficheros son mas que al principio: ademas de los datos y
+        # del index, van la cache de citas, la atencion de Altmetric,
+        # los borradores de novedades y el canal Atom. Si una novedad
+        # queda propuesta, se dice en el mensaje del commit: es la
+        # unica forma de enterarse de que hay algo que revisar.
         run: |
-          if [ -n "$(git status --porcelain data/profile.json index.html)" ]; then
+          # Solo los que existen: sin clave de Altmetric no hay
+          # data/altmetric.json, y "git add" de un fichero que no esta
+          # aborta la ejecucion entera.
+          FICHEROS=""
+          for F in data/profile.json data/bibtex.json data/altmetric.json \
+                   data/news.json index.html feed.xml sitemap.xml; do
+            # Con "if" y no con "&&": los pasos corren con "bash -e" y
+            # una lista que acaba en falso aborta la ejecucion.
+            if [ -e "$F" ]; then FICHEROS="$FICHEROS $F"; fi
+          done
+          if [ -n "$(git status --porcelain $FICHEROS)" ]; then
+            BORRADORES=$(python3 -c "
+          import json
+          try:
+              d = json.load(open('data/news.json'))
+              print(sum(1 for x in d.get('items') or [] if x.get('draft')))
+          except Exception:
+              print(0)
+          ")
+            EXTRA=""
+            if [ "$BORRADORES" -gt 0 ]; then
+              EXTRA=" ($BORRADORES novedades en borrador, sin publicar)"
+            fi
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/profile.json index.html
-            git commit -m "data: refresh bibliometrics ($(date -u +%Y-%m-%d))"
+            git add $FICHEROS
+            git commit -m "data: refresh bibliometrics ($(date -u +%Y-%m-%d))$EXTRA"
             git push
             echo "cambio=si" >> "$GITHUB_ENV"
           else
-            echo "No change in data/profile.json or index.html."
+            echo "No change in the data files or index.html."
           fi
 
       - name: Tell the search engines the page changed

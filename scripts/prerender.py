@@ -10,8 +10,9 @@ Este script mete en el HTML, en espanol, lo que mas pesa:
 
 - las líneas de investigación, con el mismo marcado que pinta site.js,
   asi que al cargar el JS las reemplaza sin que se note el cambio;
-- un <noscript> con las cuatro cifras de la portada y los artículos de
-  primer decil;
+- un <noscript> con las cuatro cifras de la portada y la lista entera de
+  publicaciones, por años y con un ancla por trabajo (la misma que usa
+  site.js, de modo que #pub-10-1016-... vale con JavaScript y sin el);
 - un <noscript> con los proyectos;
 - los textos de la interfaz (data-i18n, data-i18n-aria y data-i18n-ph)
   copiados de content.json -> ui.es, para que el HTML no se quede con
@@ -34,6 +35,8 @@ import json
 import pathlib
 import re
 import sys
+import unicodedata
+from datetime import datetime, timezone
 from urllib.parse import quote
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -76,38 +79,159 @@ def lineas(content: dict) -> str:
 ENCODE_URI = ";,/?:@&=+$!*'()#"
 
 
-def primer_decil(content: dict, profile: dict) -> str:
-    pubs = [p for p in profile["publications"]
-            if p.get("kind") == "journal" and p.get("top_decile")]
-    pubs.sort(key=lambda p: (p.get("year") or 0, p.get("month") or 0),
-              reverse=True)
-    items = []
-    for p in pubs:
-        # Igual que doiLimpio() en site.js: el GIB da unos DOI con
-        # https://doi.org/ delante y otros sin el.
-        doi = re.sub(r"^https?://(dx\.)?doi\.org/", "", p.get("doi") or "",
-                     flags=re.I)
-        enlace = f"https://doi.org/{quote(doi, safe=ENCODE_URI)}" if doi \
-            else (p.get("url") or "")
-        titulo = esc(p["title"])
-        if enlace:
-            titulo = f"<a href=\"{esc(enlace)}\">{titulo}</a>"
-        items.append(
-            f"<li>{titulo}. <i>{esc(p.get('journal'))}</i>, {esc(p.get('year'))}.</li>"
-        )
+def doi_de(p: dict) -> str:
+    """Igual que doiLimpio() en site.js: el GIB da unos DOI con
+    https://doi.org/ delante y otros sin el."""
+    return re.sub(r"^https?://(dx\.)?doi\.org/", "", p.get("doi") or "",
+                  flags=re.I).strip().rstrip(".").lower()
+
+
+def slug_pub(p: dict) -> str:
+    """El ancla de una publicacion, la misma que escribe slugPub() en
+    site.js: asi #pub-10-1016-j-tics-2021-11-007 lleva al mismo trabajo
+    en la lista que pinta el JavaScript y en esta de aqui."""
+    # Sin DOI entra el tipo, porque el GIB lista algunas actas en dos
+    # categorias a la vez —congreso internacional y congreso docente— y
+    # sin el las dos entradas pedirian la misma ancla.
+    base = doi_de(p) or (f"{p.get('kind') or 'journal'}-{p.get('year')}-"
+                         f"{(p.get('title') or '')[:60]}")
+    base = unicodedata.normalize("NFKD", base.lower())
+    base = "".join(c for c in base if not unicodedata.combining(c))
+    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-")
+    return f"pub-{base}"
+
+
+def enlace_de(p: dict) -> str:
+    doi = doi_de(p)
+    return f"https://doi.org/{quote(doi, safe=ENCODE_URI)}" if doi \
+        else (p.get("url") or "")
+
+
+# Lo mismo que YO en site.js: su nombre entero, con o sin acento y con
+# o sin inicial, para poder destacarlo en la lista de firmantes.
+YO_RE = re.compile(
+    r"((?:Javier\s+|J\.\s*)?G[oó]mez[-\s]?Pilar(?:,\s*(?:Javier|J\.))?)",
+    re.I)
+
+# Los rotulos de tipo, los mismos que pinta site.js (content.json -> k.*).
+TIPOS = {
+    "book": "k.book", "conf_int": "k.conf_int", "conf_nat": "k.conf_nat",
+    "conf_teach": "k.conf_teach", "journal_other": "k.journal_other",
+}
+
+
+def firmantes(autores: str) -> str:
+    """La lista de firmantes con su nombre en negrita, como en la web."""
+    return YO_RE.sub(lambda mt: f"<b>{esc(mt.group(1))}</b>",
+                     esc(autores or ""))
+
+
+def entrada(p: dict, ui: dict, con_ancla: bool) -> str:
+    """Una publicacion como linea de lista.
+
+    Lleva lo mismo que la ficha que pinta el JavaScript —firmantes,
+    revista, volumen, paginas, cuartil, acceso abierto y DOI—, porque
+    quien lee esta version no tiene otra."""
+    enlace = enlace_de(p)
+    titulo = esc(p["title"])
+    if enlace:
+        titulo = f'<a href="{esc(enlace)}">{titulo}</a>'
+
+    donde = []
+    rotulo = TIPOS.get(p.get("kind") or "journal")
+    if rotulo and ui.get(rotulo):
+        donde.append(esc(ui[rotulo]))
+    if p.get("journal"):
+        donde.append(f"<i>{esc(p['journal'])}</i>")
+    if p.get("volume"):
+        donde.append(f"vol. {esc(p['volume'])}")
+    if p.get("pages"):
+        donde.append(f"pp. {esc(p['pages'])}")
+    donde.append(esc(p.get("year")))
+
+    marcas = []
+    if p.get("quartile"):
+        marcas.append(esc(p["quartile"]))
+    if p.get("top_decile"):
+        marcas.append("primer decil")
+    if p.get("top1"):
+        marcas.append("1 % más citado de su campo")
+    elif p.get("top10"):
+        marcas.append("10 % más citado de su campo")
+    if p.get("oa"):
+        marcas.append("acceso abierto")
+
+    partes = [f"{titulo}. {', '.join(x for x in donde if x)}."]
+    if p.get("authors"):
+        partes.append(f"{firmantes(p['authors'])}.")
+    if marcas:
+        partes.append(f"{' · '.join(marcas)}.")
+    doi = doi_de(p)
+    if doi:
+        partes.append(f"DOI: {esc(doi)}.")
+
+    ancla = f' id="{esc(slug_pub(p))}"' if con_ancla else ""
+    return f"<li{ancla}>{' '.join(partes)}</li>"
+
+
+def publicaciones(content: dict, profile: dict) -> str:
+    """Las publicaciones enteras en el HTML, para quien no ejecuta JS.
+
+    Antes aqui solo estaban los dieciseis articulos de primer decil, que
+    es poco mas del diez por ciento de la obra: el resto solo existia
+    si el navegador ejecutaba el JavaScript, y no habia manera de
+    enlazar un trabajo concreto. Ahora va la lista entera, por años, y
+    cada entrada lleva su ancla —la misma que usa site.js—, de modo que
+    jgompil.github.io/#pub-10-1016-j-tics-2021-11-007 abre ese articulo
+    con JavaScript y sin el.
+
+    El primer decil se queda arriba, que es lo que se mira primero, y
+    sus entradas enlazan a la lista de abajo para no repetir el ancla.
+    """
+    ui = content["ui"]["es"]
+    # El mismo orden que la lista que pinta el JavaScript: año y mes de
+    # mas reciente a mas antiguo, y dentro, el titulo de la A a la Z.
+    pubs = sorted(profile["publications"],
+                  key=lambda p: (-(p.get("year") or 0),
+                                 -(p.get("month") or 0),
+                                 p.get("title") or ""))
+
+    d1 = [p for p in pubs
+          if p.get("kind") == "journal" and p.get("top_decile")]
+    items_d1 = []
+    for p in d1:
+        items_d1.append(
+            f'<li><a href="#{esc(slug_pub(p))}">{esc(p["title"])}</a>. '
+            f'<i>{esc(p.get("journal"))}</i>, {esc(p.get("year"))}.</li>')
+
     c = cifras(content, profile)
     resumen = (f"{c['jcr']} artículos en revistas JCR, {c['q1']} de ellos en "
                "el primer cuartil")
     if "citations" in c and "h" in c:
         resumen += (f"; {c['citations']} citas e índice h {c['h']} "
                     "en Web of Science")
-    return (
-        f"\n          <p>{esc(resumen)}.</p>"
-        f"\n          <h3>Artículos en revistas del primer decil ({len(pubs)})</h3>"
-        "\n          <ol>\n            "
-        + "\n            ".join(items)
-        + "\n          </ol>\n        "
-    )
+
+    fuera = [f"\n          <p>{esc(resumen)}.</p>",
+             "\n          <h3>Artículos en revistas del primer decil "
+             f"({len(d1)})</h3>",
+             "\n          <ol>\n            "
+             + "\n            ".join(items_d1)
+             + "\n          </ol>"]
+
+    fuera.append(f"\n          <h3>Todas las publicaciones ({len(pubs)})</h3>")
+    ano = None
+    for p in pubs:
+        if p.get("year") != ano:
+            if ano is not None:
+                fuera.append("\n          </ul>")
+            ano = p.get("year")
+            fuera.append(f"\n          <h4>{esc(ano)}</h4>"
+                         "\n          <ul>")
+        fuera.append("\n            " + entrada(p, ui, con_ancla=True))
+    if ano is not None:
+        fuera.append("\n          </ul>")
+
+    return "".join(fuera) + "\n        "
 
 
 # Las mismas etiquetas que pone site.js en la lista de proyectos.
@@ -141,6 +265,130 @@ def proyectos(content: dict) -> str:
         + "\n            ".join(items)
         + "\n          </ul>\n        "
     )
+
+
+# ── novedades ────────────────────────────────────────────────────────
+#
+# La seccion nace oculta en index.html. Aqui se destapa si hay algo
+# publicado, se escribe su version sin JavaScript y se genera el canal
+# Atom. Los borradores que propone el cron no salen en ninguno de los
+# tres sitios: para eso son borradores.
+
+SITIO = "https://jgompil.github.io/"
+NEWS = RAIZ / "data/news.json"
+FEED = RAIZ / "feed.xml"
+
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+         "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+
+
+def lee_novedades() -> list[dict]:
+    """Las novedades publicadas, de la mas reciente a la mas antigua."""
+    try:
+        datos = json.loads(NEWS.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    items = [x for x in (datos.get("items") or [])
+             if isinstance(x, dict) and not x.get("draft")]
+    items.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
+    return items
+
+
+def fecha_larga(iso: str) -> str:
+    """Como fechaLarga() en site.js: 1 de octubre de 2026."""
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", str(iso or ""))
+    if not m:
+        return ""
+    a, me, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    return f"{d} de {MESES[me - 1]} de {a}"
+
+
+def novedades_html(items: list[dict], ui: dict) -> str:
+    """Las novedades para quien no ejecuta JavaScript."""
+    if not items:
+        return ""
+    fuera = []
+    for n in items:
+        texto = n.get("es") or n.get("en") or {}
+        titulo = esc(texto.get("title") or "")
+        if n.get("url"):
+            titulo = f'<a href="{esc(n["url"])}">{titulo}</a>'
+        rotulo = ui.get("news.kind." + str(n.get("kind") or ""), "")
+        cabeza = f'<time datetime="{esc(n.get("date"))}">' \
+                 f'{esc(fecha_larga(n.get("date")))}</time>'
+        if rotulo:
+            cabeza += f" · {esc(rotulo)}"
+        cuerpo = f"<p>{cabeza}</p><p><b>{titulo}</b></p>"
+        if texto.get("text"):
+            cuerpo += f"<p>{esc(texto['text'])}</p>"
+        fuera.append(f"\n          <li>{cuerpo}</li>")
+    return ("\n          <h3>Novedades</h3>\n          <ul>"
+            + "".join(fuera) + "\n          </ul>\n        ")
+
+
+def destapa(texto: str, hay: bool) -> str:
+    """Quita (o repone) el hidden de la seccion y del enlace del menu.
+
+    Es lo unico que este script toca fuera de los marcadores, y se hace
+    con el patron exacto de cada etiqueta: si alguna cambia, no se toca
+    nada y la seccion se queda como estaba, que es oculta."""
+    etiquetas = (
+        r'<section class="band alt" id="news"',
+        r'<a href="#news" data-i18n="nav.news"',
+    )
+    for inicio in etiquetas:
+        patron = re.compile(re.escape(inicio) + r"( hidden)?>")
+        texto = patron.sub(inicio + ("" if hay else " hidden") + ">", texto, count=1)
+    return texto
+
+
+def escribe_feed(items: list[dict]) -> bool:
+    """El canal Atom, con lo publicado. Devuelve si el fichero cambia.
+
+    Se escribe aunque no haya nada: el <link rel="alternate"> de
+    index.html apunta aqui y un canal vacio es valido, mientras que un
+    404 no lo es."""
+    sello = (f"{items[0].get('date')}T00:00:00Z" if items
+             else datetime.now(timezone.utc).strftime("%Y-%m-%dT00:00:00Z"))
+    fuera = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">',
+        "  <title>Javier Gómez Pilar — novedades</title>",
+        "  <subtitle>Neurociencia computacional y procesado de señales "
+        "biomédicas · Universidad de Valladolid</subtitle>",
+        f'  <link rel="self" href="{SITIO}feed.xml"/>',
+        f'  <link rel="alternate" type="text/html" href="{SITIO}"/>',
+        f"  <id>{SITIO}</id>",
+        f"  <updated>{sello}</updated>",
+        "  <author><name>Javier Gómez Pilar</name></author>",
+    ]
+    for n in items:
+        texto = n.get("es") or n.get("en") or {}
+        fecha = str(n.get("date") or "")
+        # El identificador no es la direccion: una entrada sin enlace
+        # tambien necesita uno, y debe seguir siendo el mismo si algun
+        # dia cambia la direccion.
+        ref = str(n.get("ref") or texto.get("title") or fecha)
+        ident = re.sub(r"[^a-zA-Z0-9.\-]+", "-", ref).strip("-").lower()
+        fuera.append("  <entry>")
+        fuera.append(f"    <title>{esc(texto.get('title') or '')}</title>")
+        if n.get("url"):
+            fuera.append(f'    <link rel="alternate" type="text/html" '
+                         f'href="{esc(n["url"])}"/>')
+        fuera.append(f"    <id>tag:jgompil.github.io,{fecha[:4] or '2026'}:"
+                     f"news/{esc(ident)}</id>")
+        fuera.append(f"    <updated>{esc(fecha)}T00:00:00Z</updated>")
+        if texto.get("text"):
+            fuera.append(f"    <summary>{esc(texto['text'])}</summary>")
+        fuera.append("  </entry>")
+    fuera.append("</feed>")
+
+    nuevo = "\n".join(fuera) + "\n"
+    antes = FEED.read_text(encoding="utf-8") if FEED.exists() else ""
+    if nuevo == antes:
+        return False
+    FEED.write_text(nuevo, encoding="utf-8")
+    return True
 
 
 def texto_cv(content: dict, profile: dict, clave: str, clase: str) -> str:
@@ -293,8 +541,18 @@ def main() -> int:
     texto = sustituye(texto, "indicators",
                       texto_cv(content, profile, "cv_indicators", "ind-p"))
     texto = sustituye(texto, "lines", lineas(content))
-    texto = sustituye(texto, "d1", primer_decil(content, profile))
+    texto = sustituye(texto, "pubs", publicaciones(content, profile))
     texto = sustituye(texto, "projects", proyectos(content))
+
+    # Las novedades: la lista sin JavaScript, el canal Atom y el
+    # destape de la seccion, que nace oculta.
+    publicadas = lee_novedades()
+    texto = sustituye(texto, "news",
+                      novedades_html(publicadas, content["ui"]["es"]))
+    texto = destapa(texto, bool(publicadas))
+    if escribe_feed(publicadas):
+        print(f"prerender: feed.xml actualizado ({len(publicadas)} entradas).")
+
     texto = textos_ui(texto, content["ui"]["es"])
 
     if texto == antes:

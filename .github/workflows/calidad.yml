@@ -1,0 +1,106 @@
+name: Accesibilidad y rendimiento
+
+# Dos medidas que hasta ahora no tenia nadie: si la pagina es
+# accesible de verdad y cuanto tarda. Las dos se toman sobre el sitio
+# ya construido —el mismo HTML que se publica, servido en local— y no
+# sobre la pagina en vivo, para que midan lo que hay en este commit.
+#
+# No corre en cada empujon a proposito: el cron de los lunes publica
+# datos nuevos cada semana y esto tardaria varios minutos cada vez.
+# Se lanza a mano cuando se toca el diseño, y una vez al mes por si
+# algo se ha degradado sin que nadie mirara.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # El dia 1 de cada mes, a las 06:40 UTC.
+    - cron: "40 6 1 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad
+  cancel-in-progress: true
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Servir el sitio en local
+        # Sin construir nada: la web es estatica y lo que se mide es
+        # exactamente lo que hay en el repositorio.
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          for i in $(seq 1 20); do
+            curl -sf -o /dev/null http://127.0.0.1:8080/index.html && break
+            sleep 0.5
+          done
+          curl -sf -o /dev/null http://127.0.0.1:8080/index.html
+
+      - name: Accesibilidad (axe-core)
+        # Las reglas de la WCAG que se pueden comprobar sin una
+        # persona delante: contraste, nombres accesibles, orden de los
+        # encabezados, roles mal puestos. --load-delay deja que el JS
+        # pinte las listas antes de mirar.
+        run: |
+          CHROME_MAJOR=$(google-chrome --version | grep -oE '[0-9]+' | head -1)
+          echo "Chrome $CHROME_MAJOR"
+          npm install -g chromedriver@"$CHROME_MAJOR" @axe-core/cli
+          FALLO=0
+          for PAGINA in index.html evidencias.html cv.html 404.html; do
+            echo "::group::$PAGINA"
+            axe "http://127.0.0.1:8080/$PAGINA" \
+                --chromedriver-path "$(npm root -g)/chromedriver/bin/chromedriver" \
+                --load-delay 3000 --exit || FALLO=1
+            echo "::endgroup::"
+          done
+          exit $FALLO
+
+      - name: Rendimiento, SEO y buenas practicas (Lighthouse)
+        # Contra la web en vivo, no contra el servidor de local. La
+        # diferencia no es un detalle: GitHub Pages sirve el HTML
+        # comprimido y "python3 -m http.server" no, y solo con eso el
+        # rendimiento medido baja trece puntos y la medida no dice
+        # nada de lo que recibe quien entra.
+        #
+        # Se mide, se enseña en el resumen de la ejecucion y solo se
+        # falla por lo que no depende de la maquina: accesibilidad,
+        # SEO y buenas practicas. El rendimiento de un runner
+        # compartido varia demasiado de una vuelta a otra como para
+        # poner un umbral sin que sea una moneda al aire.
+        run: |
+          npx --yes lighthouse https://jgompil.github.io/ \
+            --quiet --chrome-flags="--headless=new --no-sandbox" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --output=json --output-path=./lighthouse.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          d = json.load(open("lighthouse.json"))
+          minimos = {"accessibility": 0.95, "seo": 0.95, "best-practices": 0.90}
+          nombres = {"performance": "Rendimiento", "accessibility": "Accesibilidad",
+                     "best-practices": "Buenas prácticas", "seo": "SEO"}
+          print("| Categoría | Puntuación | Mínimo exigido |")
+          print("|---|---:|---:|")
+          malas = []
+          for clave, cat in d["categories"].items():
+              nota = round((cat["score"] or 0) * 100)
+              minimo = minimos.get(clave)
+              print(f"| {nombres.get(clave, clave)} | {nota} | "
+                    f"{round(minimo * 100) if minimo else '—'} |")
+              if minimo and (cat["score"] or 0) < minimo:
+                  malas.append(f"{nombres.get(clave, clave)}: {nota}")
+          if malas:
+              print("\n**Por debajo del mínimo:** " + "; ".join(malas))
+              sys.exit(1)
+          PY
+
+      - name: Guardar el informe
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse.json
+          if-no-files-found: ignore

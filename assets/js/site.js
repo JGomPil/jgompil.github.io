@@ -24,7 +24,7 @@
     year: null,                    // lo fija una barra del gráfico
     query: "",
     expanded: { pubs: false, projects: false, awards: false,
-               tfgs: false, tfms: false, pracs: false },
+               tfgs: false, tfms: false, pracs: false, news: false },
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -553,6 +553,295 @@
       + `<div class="pub-card__body">${cuerpo}</div></details>`;
   }
 
+  /* ── citar y enlazar un trabajo ───────────────────────────── */
+
+  /* Un identificador estable por publicacion, el mismo que escribe
+     scripts/prerender.py en el resumen sin JavaScript: asi el ancla
+     #pub-10-1016-j-tics-2021-11-007 vale en las dos versiones de la
+     pagina. Del DOI cuando lo hay, que es lo unico que no cambia; del
+     ano y el titulo cuando no, que es el caso de las actas. */
+  function slugPub(pub) {
+    const doi = doiLimpio(pub.doi);
+    // Sin DOI entra el tipo: el GIB lista algunas actas en dos
+    // categorias a la vez y sin el pedirian la misma ancla.
+    const base = doi
+      || `${pub.kind || "journal"}-${pub.year}-${(pub.title || "").slice(0, 60)}`;
+    return "pub-" + base
+      .toLowerCase()
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  const TIPO_BIB = {
+    journal: "article", journal_other: "article", book: "inbook",
+    conf_int: "inproceedings", conf_nat: "inproceedings",
+    conf_teach: "inproceedings",
+  };
+  const TIPO_RIS = {
+    journal: "JOUR", journal_other: "JOUR", book: "CHAP",
+    conf_int: "CPAPER", conf_nat: "CPAPER", conf_teach: "CPAPER",
+  };
+
+  const autoresDe = (pub) =>
+    String(pub.authors || "").split(",").map((a) => a.trim()).filter(Boolean);
+
+  /* La entrada que guarda data/bibtex.json viene en una sola linea, que
+     es como la sirve Crossref. Se parte por los campos para poder
+     leerla, sin tocar su contenido: BibTeX no distingue los espacios,
+     asi que lo que se copia sigue siendo la cita del editor. */
+  function formateaBib(entrada) {
+    const texto = String(entrada || "").trim();
+    const m = /^@(\w+)\s*\{\s*([^,]*),([\s\S]*)\}\s*$/.exec(texto);
+    if (!m) return texto;
+
+    const campos = [];
+    let actual = "", prof = 0, comillas = false;
+    for (const ch of m[3]) {
+      if (ch === "{") prof++;
+      else if (ch === "}") prof--;
+      else if (ch === '"' && prof === 0) comillas = !comillas;
+      if (ch === "," && prof === 0 && !comillas) {
+        campos.push(actual);
+        actual = "";
+        continue;
+      }
+      actual += ch;
+    }
+    campos.push(actual);
+
+    const limpios = campos.map((c) => c.trim()).filter(Boolean);
+    if (!limpios.length) return texto;
+    return `@${m[1]}{${m[2].trim()},\n`
+      + limpios.map((c) => `  ${c}`).join(",\n") + "\n}";
+  }
+
+  /* Para lo que no tiene DOI no hay cita del editor que pedir, asi que
+     se compone con lo que la propia pagina sabe. Los nombres van tal y
+     como los dan las fuentes, sin reordenarlos: invertir "Maria Angeles
+     de Pedro Sanchez" a ciegas estropea mas citas de las que arregla. */
+  function bibtexCompuesto(pub) {
+    const tipo = TIPO_BIB[pub.kind || "journal"] || "misc";
+    const autores = autoresDe(pub);
+    const apellido = (autores[0] || "").split(/\s+/).pop() || "ref";
+    const palabra = String(pub.title || "").split(/\s+/)
+      .find((w) => w.replace(/[^\p{L}]/gu, "").length > 3) || "";
+    const limpia = (s) => String(s || "")
+      .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^A-Za-z0-9]/g, "");
+    const clave = `${limpia(apellido)}${pub.year || ""}${limpia(palabra).toLowerCase()}`
+      || `ref${pub.year || ""}`;
+
+    const doi = doiLimpio(pub.doi);
+    const campos = [
+      ["title", pub.title],
+      ["author", autores.join(" and ")],
+      [tipo === "article" ? "journal" : "booktitle", pub.journal],
+      ["volume", pub.volume],
+      ["pages", pub.pages],
+      ["year", pub.year],
+      ["isbn", pub.isbn],
+      ["doi", doi],
+      ["url", doi ? `https://doi.org/${doi}` : pub.url],
+    ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "");
+
+    return `@${tipo}{${clave},\n`
+      + campos.map(([k, v]) => `  ${k} = {${String(v).trim()}}`).join(",\n")
+      + "\n}";
+  }
+
+  function bibtexDe(pub) {
+    const doi = doiLimpio(pub.doi);
+    const guardada = doi ? (state.bibtex?.items || {})[doi] : null;
+    return guardada ? formateaBib(guardada) : bibtexCompuesto(pub);
+  }
+
+  /* RIS se compone siempre aqui, con los mismos campos: el formato es
+     plano y no hay nada que negociar con el editor. */
+  function risDe(pub) {
+    const tipo = TIPO_RIS[pub.kind || "journal"] || "GEN";
+    const doi = doiLimpio(pub.doi);
+    const lineas = [["TY", tipo]];
+    autoresDe(pub).forEach((a) => lineas.push(["AU", a]));
+    lineas.push(["TI", pub.title]);
+    if (pub.journal) lineas.push([tipo === "JOUR" ? "JO" : "T2", pub.journal]);
+    if (pub.volume) lineas.push(["VL", pub.volume]);
+
+    const paginas = String(pub.pages || "").match(/^\s*([\w.]+)\s*[-–—]+\s*([\w.]+)\s*$/);
+    if (paginas) {
+      lineas.push(["SP", paginas[1]], ["EP", paginas[2]]);
+    } else if (pub.pages) {
+      lineas.push(["SP", String(pub.pages).trim()]);
+    }
+
+    if (pub.year) lineas.push(["PY", pub.year]);
+    if (pub.isbn) lineas.push(["SN", pub.isbn]);
+    if (doi) lineas.push(["DO", doi]);
+    const url = doi ? `https://doi.org/${doi}` : pub.url;
+    if (url) lineas.push(["UR", url]);
+    lineas.push(["ER", ""]);
+
+    // El formato pide fin de linea de Windows y ER al final.
+    return lineas.map(([k, v]) => `${k}  - ${String(v ?? "")}`).join("\r\n") + "\r\n";
+  }
+
+  const citaDe = (pub, formato) => (formato === "ris" ? risDe(pub) : bibtexDe(pub));
+
+  /* El desplegable de citar, hermano del de "Resumen y aportación".
+     Se pinta cerrado y con la cita ya dentro: son doce entradas a la
+     vista, no cuesta nada, y asi funciona el copiar sin esperar. */
+  function fichaCita(pub) {
+    const slug = slugPub(pub);
+    const doi = doiLimpio(pub.doi);
+    const propia = !(doi && (state.bibtex?.items || {})[doi]);
+    return `<details class="pub-card pub-cite" data-slug="${esc(slug)}">`
+      + `<summary>${esc(t("cite.h"))}</summary>`
+      + `<div class="pub-card__body">`
+      + `<div class="cite-fmt" role="group" aria-label="${esc(t("cite.h"))}">`
+      + `<button type="button" data-fmt="bib" aria-pressed="true">${esc(t("cite.bib"))}</button>`
+      + `<button type="button" data-fmt="ris" aria-pressed="false">${esc(t("cite.ris"))}</button>`
+      + `</div>`
+      + `<pre class="cite-text" tabindex="0">${esc(citaDe(pub, "bib"))}</pre>`
+      + `<p class="cite-foot">`
+      + `<span class="cite-src">${esc(t(propia ? "cite.source.own" : "cite.source.doi"))}</span>`
+      + `<button type="button" class="cite-act" data-act="copy">${esc(t("cite.copy"))}</button>`
+      + `<button type="button" class="cite-act" data-act="link"`
+      + ` title="${esc(t("cite.link.title"))}">${esc(t("cite.link"))}</button>`
+      + `</p></div></details>`;
+  }
+
+  /* Copiar sin depender del portapapeles moderno: en http:// y en
+     algunos navegadores antiguos no existe, y entonces se selecciona
+     el texto para que al menos se pueda copiar a mano. */
+  async function copia(texto, boton, claveHecho) {
+    const aviso = () => {
+      const antes = boton.textContent;
+      boton.textContent = t(claveHecho);
+      boton.classList.add("hecho");
+      setTimeout(() => {
+        boton.textContent = antes;
+        boton.classList.remove("hecho");
+      }, 1600);
+    };
+    try {
+      await navigator.clipboard.writeText(texto);
+      aviso();
+    } catch {
+      const pre = boton.closest(".pub-card__body")?.querySelector(".cite-text");
+      if (pre) {
+        const rango = document.createRange();
+        rango.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(rango);
+      }
+    }
+  }
+
+  function descarga(nombre, texto, tipo) {
+    const blob = new Blob([texto], { type: `${tipo};charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* Un solo oyente para toda la lista: se repinta entera cada vez que
+     se toca un filtro, asi que poner los oyentes en cada boton seria
+     ponerlos otra vez cada vez. */
+  function initCitas() {
+    const host = $("#pub-list");
+    if (!host) return;
+
+    host.addEventListener("click", (ev) => {
+      const ficha = ev.target.closest(".pub-cite");
+      if (!ficha) return;
+      const pub = state.porSlug?.[ficha.dataset.slug];
+      if (!pub) return;
+      const pre = ficha.querySelector(".cite-text");
+
+      const fmt = ev.target.closest("[data-fmt]");
+      if (fmt) {
+        ficha.querySelectorAll("[data-fmt]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === fmt)));
+        if (pre) pre.textContent = citaDe(pub, fmt.dataset.fmt);
+        return;
+      }
+
+      const act = ev.target.closest("[data-act]");
+      if (!act) return;
+      if (act.dataset.act === "copy") {
+        copia(pre ? pre.textContent : "", act, "cite.copied");
+      } else {
+        const u = new URL(location.href);
+        u.hash = ficha.dataset.slug;
+        copia(u.toString(), act, "cite.link.copied");
+      }
+    });
+  }
+
+  /* El boton de bajarse las referencias de lo que se esta viendo. No
+     esta en el HTML porque sin JavaScript no hay nada que descargar:
+     quien llegue sin el tiene la lista entera dentro del <noscript>. */
+  function renderDescargaBib(shown) {
+    const host = $("#list-acts");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!shown.length) return;
+
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "cite-act bib-all";
+    boton.textContent = t("cite.download").replace("{n}", nf().format(shown.length));
+    boton.addEventListener("click", () => {
+      const texto = shown.map((p) => bibtexDe(p)).join("\n\n") + "\n";
+      descarga("gomez-pilar.bib", texto, "application/x-bibtex");
+    });
+    host.appendChild(boton);
+  }
+
+  /* Abrir la pagina en un trabajo concreto: index.html#pub-10-1016-...
+     Se sueltan los filtros que pudieran esconderlo —el tipo, el año, el
+     cuartil— porque quien llega por un enlace espera ver eso y no una
+     lista vacia. */
+  function abrePorHash(hash) {
+    const slug = String(hash || "").replace(/^#/, "");
+    if (!slug.startsWith("pub-")) return false;
+
+    const pub = (state.profile?.publications || [])
+      .find((p) => slugPub(p) === slug);
+    if (!pub) return false;
+
+    state.kinds = new Set([pub.kind || "journal"]);
+    state.filter = "all";
+    state.year = null;
+    state.query = "";
+    state.expanded.pubs = true;
+    const buscador = $("#pub-search");
+    if (buscador) buscador.value = "";
+    $$("#qual-chips button").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
+
+    $("#t-list")?.click();
+    renderKindChips();
+    renderPublications();
+
+    const nodo = document.getElementById(slug);
+    if (!nodo) return false;
+    // Quien llega por un enlace no ha hecho scroll, asi que la
+    // animacion de entrada no se ha disparado: se da por vista.
+    nodo.closest(".reveal")?.classList.add("seen");
+    nodo.classList.add("pub-senalada");
+    nodo.scrollIntoView({ behavior: "smooth", block: "center" });
+    nodo.querySelector(".pub-cite")?.setAttribute("open", "");
+    setTimeout(() => nodo.classList.remove("pub-senalada"), 2600);
+    return true;
+  }
+
   function renderPublications() {
     renderYearPicker();
     const host = $("#pub-list");
@@ -588,11 +877,15 @@
 
     if (!shown.length) {
       host.innerHTML = `<p class="count">${esc(t("pub.none"))}</p>`;
+      renderDescargaBib([]);
       return;
     }
 
     let html = "";
     let year = null;
+    // Lo que esta a la vista, por su ancla: lo usan el desplegable de
+    // citar y el enlace a un trabajo concreto.
+    state.porSlug = {};
     for (const pub of visible) {
       if (pub.year !== year) {
         year = pub.year;
@@ -617,6 +910,21 @@
         badges.push(`<span class="q oa" title="${esc(t("pub.oa"))}`
           + (pub.oa_status ? ` (${esc(pub.oa_status)})` : "") + `">OA</span>`);
       }
+      // La atencion que recibio fuera de la academia: prensa, redes y
+      // documentos de politica publica. La cifra la trae el cron de
+      // Altmetric una vez por semana; aqui solo se pinta, de modo que
+      // el navegador de quien lee no habla con nadie mas.
+      const alt = (state.altmetric?.items || {})[doiLimpio(pub.doi)];
+      if (alt && alt.score >= 1) {
+        const cuanto = Math.round(alt.score);
+        const rotulo = esc(t("pub.altmetric")
+          .replace("{n}", nf().format(cuanto))
+          .replace("{d}", alt.as_of || ""));
+        badges.push(alt.url
+          ? `<a class="q alt" href="${esc(alt.url)}" rel="noopener"`
+            + ` title="${rotulo}">${cuanto}</a>`
+          : `<span class="q alt" title="${rotulo}">${cuanto}</span>`);
+      }
 
       const kind = pub.kind || "journal";
 
@@ -636,8 +944,11 @@
         ? `<a href="${esc(href)}" rel="noopener">${esc(pub.title)}</a>`
         : esc(pub.title);
 
+      const slug = slugPub(pub);
+      state.porSlug[slug] = pub;
+
       html += `
-        <article class="pub" data-kind="${kind}">
+        <article class="pub" id="${esc(slug)}" data-kind="${kind}">
           <div class="pub-badges">${badges.join("")}</div>
           <div class="pub-body">
             <h3 class="pub-title">${title}</h3>
@@ -645,10 +956,12 @@
             <p class="pub-authors">${highlightName(pub.authors)}</p>
             ${doi ? `<p class="pub-doi"><a href="https://doi.org/${encodeURI(doi)}" rel="noopener">${esc(doi)}</a></p>` : ""}
             ${fichaCredit(pub)}
+            ${fichaCita(pub)}
           </div>
         </article>`;
     }
     host.innerHTML = html;
+    renderDescargaBib(shown);
 
     if (!state.query) {
       appendToggle(host, {
@@ -754,6 +1067,59 @@
   const equipo = (gente) => gente
     .map((quien) => `<span class="nm">${highlightName(quien)}</span>`)
     .join(" \u00b7 ");
+
+  /* ── novedades ───────────────────────────────────────────── */
+
+  /* La seccion entera nace oculta en el HTML. Si no hay nada
+     publicado —solo borradores, o nada— se queda asi: una seccion con
+     su titulo y nada debajo es peor que no tenerla. Los borradores
+     que propone el cron de los lunes no se enseñan nunca: estan ahi
+     para que alguien los lea, los corrija y les quite el borrador. */
+  function renderNews() {
+    const host = $("#news-list");
+    const seccion = $("#news");
+    const enlace = $('.bar-nav a[href="#news"]');
+    if (!host || !seccion) return;
+
+    const todas = (state.news?.items || []).filter((x) => x && !x.draft);
+    todas.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+    if (!todas.length) {
+      seccion.hidden = true;
+      if (enlace) enlace.hidden = true;
+      host.innerHTML = "";
+      return;
+    }
+    seccion.hidden = false;
+    if (enlace) enlace.hidden = false;
+
+    const limit = state.content.collapse?.news ?? 5;
+    const cap = !state.expanded.news && todas.length > limit;
+    const visibles = cap ? todas.slice(0, limit) : todas;
+
+    host.innerHTML = visibles.map((n) => {
+      const texto = n[state.lang] || n.es || n.en || {};
+      const titulo = esc(texto.title || "");
+      const rotulo = n.kind ? t("news.kind." + n.kind) : "";
+      return `<article class="new">`
+        + `<p class="new-meta"><time datetime="${esc(n.date || "")}">`
+        + `${esc(fechaLarga(n.date))}</time>`
+        + (rotulo && rotulo !== "news.kind." + n.kind
+            ? ` · <span class="new-kind">${esc(rotulo)}</span>` : "")
+        + `</p>`
+        + `<h3 class="new-title">`
+        + (n.url ? `<a href="${esc(n.url)}" rel="noopener">${titulo}</a>` : titulo)
+        + `</h3>`
+        + (texto.text ? `<p class="new-text">${esc(texto.text)}</p>` : "")
+        + `</article>`;
+    }).join("");
+
+    appendToggle(host, {
+      total: todas.length, limit,
+      flag: "news", moreKey: "more.generic", lessKey: "less.generic",
+      rerender: renderNews,
+    });
+  }
 
   function renderProjects() {
     const host = $("#projects-list");
@@ -1561,13 +1927,21 @@
     }
 
     targets.forEach((el) => el.classList.add("reveal"));
+    /* Dos umbrales a proposito. Con el 8 % solo, un bloque mas alto que
+       doce pantallas —la lista de publicaciones entera, desplegada— no
+       llega nunca a enseñar el 8 % de si mismo, el observador no avisa
+       y el bloque se queda invisible para siempre. Asi que vale
+       tambien con que ocupe media pantalla, que para los altos ocurre
+       enseguida y para los normales no cambia nada. */
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        const media = entry.intersectionRect.height >= window.innerHeight * 0.5;
+        if (entry.intersectionRatio < 0.08 && !media) return;
         entry.target.classList.add("seen");
         io.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: [0, 0.08] });
 
     targets.forEach((el) => io.observe(el));
   }
@@ -2037,6 +2411,7 @@
     syncQualityRow();
     renderPublications();
     paintCharts();
+    renderNews();
     renderProjects();
     renderAtenea();
     renderTeachingFigures();
@@ -2063,14 +2438,24 @@
     try {
       // credit.json es el unico que puede faltar sin que la pagina deje
       // de servir: si no esta, las publicaciones salen sin su desplegable.
-      const [content, profile, credit] = await Promise.all([
+      const [content, profile, credit, bibtex, altmetric, news] = await Promise.all([
         fetch("data/content.json").then((r) => r.json()),
         fetch("data/profile.json").then((r) => r.json()),
         fetch("data/credit.json").then((r) => r.json()).catch(() => null),
+        // Las citas del editor tampoco son imprescindibles: sin ellas,
+        // cada ficha compone la suya con los datos de la pagina.
+        fetch("data/bibtex.json").then((r) => r.json()).catch(() => null),
+        // Y la atencion de Altmetric solo existe si hay clave puesta.
+        fetch("data/altmetric.json").then((r) => r.json()).catch(() => null),
+        // Las novedades, que pueden no existir todavia.
+        fetch("data/news.json").then((r) => r.json()).catch(() => null),
       ]);
       state.content = content;
       state.profile = profile;
       state.credit = credit;
+      state.bibtex = bibtex;
+      state.altmetric = altmetric;
+      state.news = news;
     } catch (err) {
       console.error("Data load failed:", err);
       const counter = $("#pub-count");
@@ -2085,7 +2470,14 @@
     initTabs();
     initReveal();
     initCounters();
+    initCitas();
     renderAll();
+
+    // Un enlace a un trabajo concreto (#pub-10-1016-...) abre la lista
+    // por el. Se hace al final, cuando ya hay lista que abrir, y
+    // tambien si el ancla cambia estando la pagina abierta.
+    abrePorHash(location.hash);
+    window.addEventListener("hashchange", () => abrePorHash(location.hash));
   }
 
   if (document.readyState === "loading") {

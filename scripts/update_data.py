@@ -198,7 +198,8 @@ def is_self(name: str) -> bool:
 
 
 def collaboration(publications: list[dict], min_works: int = 5,
-                  min_shared: int = 2) -> dict:
+                  min_shared: int = 2,
+                  orcids: dict[str, str] | None = None) -> dict:
     """Red de coautoria calculada sobre las publicaciones propias.
 
     El autor del perfil queda fuera a proposito: aparece en todas las
@@ -207,6 +208,11 @@ def collaboration(publications: list[dict], min_works: int = 5,
 
     Un nodo por coautor con al menos `min_works` trabajos compartidos; una
     arista por cada par que coincide en al menos `min_shared`.
+
+    `orcids` lleva el ORCID de quien lo tenga, sacado de OpenAlex en la
+    misma vuelta. Con el, cada nombre del grafo deja de ser una
+    etiqueta y pasa a llevar a la ficha de esa persona, que es lo que
+    espera quien reconoce un nombre y quiere saber mas.
     """
     works: Counter[str] = Counter()
     pairs: Counter[tuple[str, str]] = Counter()
@@ -237,7 +243,11 @@ def collaboration(publications: list[dict], min_works: int = 5,
     return {
         "threshold": min_works,
         "total_coauthors": len(works),
-        "nodes": [{"name": display[k], "works": works[k]} for k in nodes],
+        "nodes": [
+            {"name": display[k], "works": works[k],
+             **({"orcid": (orcids or {})[k]} if (orcids or {}).get(k) else {})}
+            for k in nodes
+        ],
         "links": [
             {"source": index[a], "target": index[b], "weight": n}
             for (a, b), n in sorted(pairs.items())
@@ -839,6 +849,379 @@ def project_works(publications: list[dict]) -> dict[str, list[dict]]:
 CONTENT = Path(__file__).resolve().parent.parent / "data" / "content.json"
 
 
+# --- Novedades: lo que ha cambiado esta semana ------------------------------
+#
+# La web contaba lo que hay, pero no lo que acaba de pasar: nada tenia
+# fecha reciente salvo el sello de actualizacion. Esta lista lo arregla.
+#
+# El cron no publica nada por su cuenta. Cuando aparece un articulo
+# indexado nuevo o un proyecto nuevo en el Portal, deja aqui una entrada
+# en borrador ("draft": true) con los datos ya puestos; la web no la
+# enseña hasta que alguien la lee, la corrige si hace falta y le quita
+# el borrador. Que una maquina redacte y publique en nombre de una
+# persona es justo lo que no se quiere.
+
+NEWS_OUT = ROOT / "data" / "news.json"
+NEWS_POR_VUELTA = 8          # borradores como mucho por ejecucion
+
+NEWS_README = (
+    "Novedades de la web, de la mas reciente a la mas antigua. Las "
+    "escribe una persona; scripts/update_data.py solo propone "
+    "borradores cuando detecta un alta (articulo indexado nuevo, "
+    "proyecto nuevo en el Portal). Una entrada con \"draft\": true no "
+    "sale ni en la web ni en el canal feed.xml: para publicarla, se "
+    "revisa el texto y se pone \"draft\": false. 'date' es el dia que "
+    "se enseña, en ISO. 'kind' es paper, project, award, talk u other, "
+    "y solo decide el rotulo. 'url' es opcional. Los textos van en los "
+    "dos idiomas; si falta el ingles, se enseña el castellano."
+)
+
+# Las plantillas de los borradores, en un solo sitio para que digan lo
+# mismo cuando las use el cron y cuando se siembren a mano.
+NEWS_PAPER = {
+    "es": ("Nuevo artículo en {journal}", "{title}"),
+    "en": ("New paper in {journal}", "{title}"),
+}
+NEWS_PROJECT = {
+    "es": ("Nuevo proyecto financiado: {title}", "{funder}"),
+    "en": ("New funded project: {title}", "{funder}"),
+}
+
+
+def news_clave(item: dict) -> str:
+    """Lo que identifica una entrada, para no proponerla dos veces."""
+    return (item.get("ref") or item.get("url") or "").strip().lower()
+
+
+def news_paper(pub: dict, fecha: str) -> dict:
+    doi = doi_limpio(pub.get("doi"))
+    item = {
+        "date": fecha,
+        "kind": "paper",
+        "draft": True,
+        "ref": doi or f"{pub.get('kind')}|{pub.get('year')}|{(pub.get('title') or '')[:60]}",
+    }
+    if doi:
+        item["url"] = f"https://doi.org/{doi}"
+    elif pub.get("url"):
+        item["url"] = pub["url"]
+    for lang, (titulo, texto) in NEWS_PAPER.items():
+        item[lang] = {
+            "title": titulo.format(journal=pub.get("journal") or "—"),
+            "text": texto.format(title=pub.get("title") or ""),
+        }
+    return item
+
+
+def news_project(proy: dict, fecha: str) -> dict:
+    nombre = proy.get("acronym") or proy.get("title") or ""
+    item = {
+        "date": fecha,
+        "kind": "project",
+        "draft": True,
+        "ref": f"proyecto|{proy.get('portal_id') or nombre}",
+    }
+    for lang, (titulo, texto) in NEWS_PROJECT.items():
+        item[lang] = {
+            "title": titulo.format(title=nombre),
+            "text": texto.format(funder=proy.get("funder") or ""),
+        }
+    return item
+
+
+def novedades(anterior: dict | None, publications: list[dict],
+              proyectos: dict) -> None:
+    """Deja en data/news.json un borrador por cada alta de esta vuelta."""
+    if anterior is None:
+        # Primera vuelta: todo seria nuevo y saldrian ciento cincuenta
+        # borradores de golpe. No se propone nada.
+        return
+
+    try:
+        datos = json.loads(NEWS_OUT.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        datos = {"_readme": NEWS_README, "items": []}
+    items = list(datos.get("items") or [])
+    conocidas = {news_clave(x) for x in items if news_clave(x)}
+
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    nuevas: list[dict] = []
+
+    # Articulos: solo los de revista indexada. Un congreso mas no es una
+    # novedad que se anuncie, y serian muchos.
+    antes = {doi_limpio(p.get("doi")) for p in (anterior.get("publications") or [])}
+    antes |= {f"{p.get('kind')}|{p.get('year')}|{(p.get('title') or '')[:60]}"
+              for p in (anterior.get("publications") or [])}
+    for pub in publications:
+        if (pub.get("kind") or "journal") != "journal":
+            continue
+        doi = doi_limpio(pub.get("doi"))
+        clave = f"{pub.get('kind')}|{pub.get('year')}|{(pub.get('title') or '')[:60]}"
+        if (doi and doi in antes) or clave in antes:
+            continue
+        item = news_paper(pub, hoy)
+        if news_clave(item) not in conocidas:
+            nuevas.append(item)
+
+    # Proyectos: los que el Portal no listaba la vuelta pasada.
+    viejos = (anterior.get("projects") or {})
+    ids_viejos = set((viejos.get("overlay") or {}).keys())
+    ids_viejos |= {str(p.get("portal_id") or p.get("acronym") or "")
+                   for p in (viejos.get("new") or [])}
+    for proy in (proyectos.get("new") or []):
+        ident = str(proy.get("portal_id") or proy.get("acronym") or "")
+        if ident and ident in ids_viejos:
+            continue
+        item = news_project(proy, hoy)
+        if news_clave(item) not in conocidas:
+            nuevas.append(item)
+
+    if not nuevas:
+        return
+    if len(nuevas) > NEWS_POR_VUELTA:
+        print(f"  {len(nuevas)} altas de golpe: se proponen las "
+              f"{NEWS_POR_VUELTA} primeras y se deja el resto.", flush=True)
+        nuevas = nuevas[:NEWS_POR_VUELTA]
+
+    datos["_readme"] = datos.get("_readme") or NEWS_README
+    datos["items"] = nuevas + items
+    NEWS_OUT.parent.mkdir(parents=True, exist_ok=True)
+    NEWS_OUT.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n",
+                        encoding="utf-8")
+    print(f"  {len(nuevas)} novedades propuestas en borrador; hay que "
+          f"revisarlas antes de que salgan en la web.", flush=True)
+
+
+# --- Altmetric: la atencion que recibe cada articulo ------------------------
+#
+# El cuartil dice donde se publico y las citas dicen quien lo uso dentro
+# de la academia. Lo que no dice ninguno de los dos es si un trabajo
+# salio en prensa, en guias clinicas o en politicas publicas, que es
+# justo lo que las acreditaciones llaman impacto social. Altmetric lo
+# cuenta y lo publica por DOI sin pedir clave.
+#
+# El numero se lee aqui, una vez por semana, y lo pinta la propia web.
+# La insignia que ofrece Altmetric es un script suyo que cargaria el
+# navegador de cada visitante —y le mandaria su IP—, que es
+# exactamente lo que esta web evita con las fuentes y con todo lo
+# demas.
+#
+# HACE FALTA UNA CLAVE. Desde el 10 de noviembre de 2025 la API de
+# Altmetric no contesta sin ella: devuelve 403 con el texto «You must
+# supply an API key in a parameter named 'key'». Es gratuita para uso
+# no comercial y se pide en
+# <https://www.altmetric.com/solutions/altmetric-api/>. Una vez
+# concedida, se guarda como secreto del repositorio:
+#
+#     gh secret set ALTMETRIC_API_KEY < ~/.altmetric-key
+#
+# y se pasa al script desde el workflow, igual que WOS_API_KEY. Sin
+# clave esto no falla: se salta el paso, data/altmetric.json se queda
+# como este y la web no pinta ninguna puntuacion.
+
+ALTMETRIC_OUT = ROOT / "data" / "altmetric.json"
+ALTMETRIC_API = "https://api.altmetric.com/v1/doi/"
+
+ALTMETRIC_README = (
+    "Puntuacion de atencion de Altmetric por DOI, leida una vez por "
+    "semana por scripts/update_data.py desde api.altmetric.com (sin "
+    "clave) y pintada por la propia web. No se usa la insignia de "
+    "Altmetric a proposito: es un script suyo que cargaria el "
+    "navegador del visitante. 'score' es la puntuacion redondeada, "
+    "'url' la pagina de detalle y 'as_of' el dia en que se consulto. "
+    "Un DOI sin entrada es un DOI del que Altmetric no sabe nada, que "
+    "es lo normal en la mayoria: su API contesta 404 y aqui no se "
+    "guarda nada."
+)
+
+
+def altmetric_de(doi: str, key: str) -> dict | None:
+    """Puntuacion de un DOI, o None si Altmetric no sabe de el."""
+    try:
+        datos = fetch_json(f"{ALTMETRIC_API}{quote(doi, safe='/')}"
+                           f"?key={quote(key, safe='')}")
+    except urllib.error.HTTPError as exc:
+        if exc.code in (404, 403):       # no lo conoce: no es un fallo
+            return None
+        raise
+    score = datos.get("score")
+    if score is None:
+        return None
+    ficha = {"score": round(float(score), 1)}
+    if datos.get("details_url"):
+        ficha["url"] = datos["details_url"]
+    for clave in ("cited_by_posts_count", "readers_count"):
+        if datos.get(clave):
+            ficha[clave.replace("_count", "")] = int(datos[clave])
+    return ficha
+
+
+def altmetric_cache(publications: list[dict]) -> None:
+    """Refresca data/altmetric.json. Nunca hace fallar la vuelta.
+
+    Si la API no contesta para un DOI, se conserva lo que hubiera: una
+    puntuacion de la semana pasada envejece bien, y borrarla por un
+    corte dejaria la web peor de lo que estaba."""
+    key = os.environ.get("ALTMETRIC_API_KEY", "").strip()
+    if not key:
+        print("  sin ALTMETRIC_API_KEY: se salta (ver el comentario de "
+              "arriba para pedirla).", flush=True)
+        return
+
+    try:
+        previo = json.loads(ALTMETRIC_OUT.read_text(encoding="utf-8"))
+        items = dict(previo.get("items") or {})
+    except (json.JSONDecodeError, OSError):
+        previo, items = {}, {}
+
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    dois = []
+    for pub in publications:
+        doi = doi_limpio(pub.get("doi"))
+        if doi and doi not in dois:
+            dois.append(doi)
+
+    con, sin, fallos = 0, 0, 0
+    for doi in dois:
+        try:
+            ficha = altmetric_de(doi, key)
+        except Exception as exc:                    # noqa: BLE001
+            fallos += 1
+            if fallos <= 3:
+                print(f"    Altmetric no contesta para {doi}: {exc}", flush=True)
+            time.sleep(1)
+            continue
+        if ficha:
+            ficha["as_of"] = hoy
+            items[doi] = ficha
+            con += 1
+        else:
+            # Conocido antes y ahora no: Altmetric ha retirado la ficha.
+            items.pop(doi, None)
+            sin += 1
+        time.sleep(0.3)
+
+    datos = {
+        "_readme": ALTMETRIC_README,
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "items": dict(sorted(items.items())),
+    }
+    mejor = max((v["score"] for v in items.values()), default=0)
+    print(f"  {con} de {len(dois)} DOI con puntuacion (la mayor, {mejor}); "
+          f"{sin} sin ella"
+          + (f"; {fallos} sin respuesta" if fallos else ""), flush=True)
+
+    if previo and (previo.get("items") or {}) == datos["items"]:
+        return
+    ALTMETRIC_OUT.parent.mkdir(parents=True, exist_ok=True)
+    ALTMETRIC_OUT.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n",
+                             encoding="utf-8")
+    print(f"Wrote {ALTMETRIC_OUT.relative_to(ROOT)}", flush=True)
+
+
+# --- La cita lista para copiar ----------------------------------------------
+#
+# La web no tenia forma de citarlo: habia DOI, pero quien quisiera la
+# referencia tenia que ir a la revista y volver. Aqui se guarda, DOI a
+# DOI, la entrada BibTeX que declara el propio editor, que es la unica
+# que lleva el ISSN, el mes y las paginas tal y como las publico la
+# revista. No se inventa ninguna: lo que no tiene DOI —las actas de
+# congreso, casi siempre— lo compone la web con lo que ya sabe.
+#
+# El fichero es una cache y solo crece: una referencia publicada no
+# cambia. Las unicas que se vuelven a pedir son las que llegaron en
+# acceso anticipado, sin volumen ni paginas, porque esas se completan
+# cuando la revista cierra el numero.
+
+BIBTEX_OUT = ROOT / "data" / "bibtex.json"
+BIBTEX_POR_VUELTA = 40       # DOI nuevos por ejecucion, para no abusar
+BIBTEX_RELEER = 12           # incompletas que se reintentan por vuelta
+
+BIBTEX_README = (
+    "Entrada BibTeX de cada DOI, tal y como la declara el editor a "
+    "traves de doi.org (negociacion de contenido, Accept: "
+    "application/x-bibtex). La escribe scripts/update_data.py y la lee "
+    "la web para el boton «Citar». Es una cache: una referencia "
+    "publicada no cambia, asi que solo se piden los DOI que faltan, "
+    "mas unas pocas incompletas —las de acceso anticipado, sin volumen "
+    "ni paginas— que se vuelven a pedir por si la revista ya cerro el "
+    "numero. Lo que no tiene DOI no esta aqui: esas citas las compone "
+    "la propia web con los datos de profile.json."
+)
+
+
+def bibtex_de_doi(doi: str) -> str:
+    """La entrada que declara el editor, pedida a doi.org."""
+    texto = fetch(f"https://doi.org/{quote(doi, safe='/')}",
+                  accept="application/x-bibtex; charset=utf-8").strip()
+    if not texto.startswith("@"):
+        raise ValueError("la respuesta no empieza por @")
+    if len(texto) > 8000:
+        raise ValueError("la respuesta es demasiado larga para ser una cita")
+    return texto
+
+
+def bibtex_incompleta(entrada: str) -> bool:
+    """Cita de acceso anticipado: sin paginas ni volumen todavia."""
+    return not re.search(r"\bpages\s*=", entrada, re.I) \
+        and not re.search(r"\bvolume\s*=", entrada, re.I)
+
+
+def bibtex_cache(publications: list[dict]) -> None:
+    """Completa data/bibtex.json con las citas que falten.
+
+    Nunca hace fallar la vuelta: si doi.org no contesta, la web compone
+    esa cita sola con los campos que ya tiene. Tampoco borra nada, que
+    una cita guardada sigue siendo valida aunque la publicacion cambie
+    de sitio en la lista."""
+    try:
+        previo = json.loads(BIBTEX_OUT.read_text(encoding="utf-8"))
+        items = dict(previo.get("items") or {})
+    except (json.JSONDecodeError, OSError):
+        previo, items = {}, {}
+
+    dois = []
+    for pub in publications:
+        doi = doi_limpio(pub.get("doi"))
+        if doi and doi not in dois:
+            dois.append(doi)
+
+    faltan = [d for d in dois if d not in items][:BIBTEX_POR_VUELTA]
+    releer = [d for d in dois
+              if d in items and bibtex_incompleta(items[d])][:BIBTEX_RELEER]
+
+    nuevas = fallos = 0
+    for doi in faltan + releer:
+        try:
+            entrada = bibtex_de_doi(doi)
+        except Exception as exc:                    # noqa: BLE001
+            fallos += 1
+            print(f"    sin cita para {doi}: {exc}", flush=True)
+            continue
+        if items.get(doi) != entrada:
+            items[doi] = entrada
+            nuevas += 1
+        time.sleep(0.3)
+
+    datos = {
+        "_readme": BIBTEX_README,
+        "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "items": dict(sorted(items.items())),
+    }
+    print(f"  {len(items)} citas guardadas de {len(dois)} DOI "
+          f"({nuevas} nuevas o corregidas"
+          + (f", {fallos} sin respuesta" if fallos else "") + ")", flush=True)
+
+    # Igual que con profile.json: si solo se moveria la fecha, se deja
+    # el fichero como estaba y el cron no tiene nada que publicar.
+    if previo and (previo.get("items") or {}) == datos["items"]:
+        return
+    BIBTEX_OUT.parent.mkdir(parents=True, exist_ok=True)
+    BIBTEX_OUT.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n",
+                          encoding="utf-8")
+    print(f"Wrote {BIBTEX_OUT.relative_to(ROOT)}", flush=True)
+
+
 def flatten_title(text: str) -> str:
     text = unicodedata.normalize("NFKD", (text or "").lower())
     text = "".join(c for c in text if not unicodedata.combining(c))
@@ -1034,7 +1417,8 @@ def openalex_calidad(author_ids: list[str]) -> dict[str, dict]:
     return fuera
 
 
-def openalex_countries(author_ids: list[str]) -> list[dict]:
+def openalex_countries(author_ids: list[str],
+                       orcids: dict[str, str] | None = None) -> list[dict]:
     """Paises coautores, cada uno con las instituciones que hay detras.
 
     Dos fuentes, cada una para lo que hace bien:
@@ -1048,6 +1432,10 @@ def openalex_countries(author_ids: list[str]) -> list[dict]:
     Espana entra en la lista: es su pais y en el mapa tiene que salir.
     La pestana de ranking la descarta aparte, porque aparece en casi
     todo y aplastaria la escala de los demas.
+
+    De paso, y sin una sola peticion de mas, se apunta el ORCID de cada
+    firmante en `orcids`: la respuesta ya trae las autorias enteras y
+    ahi viene. Lo usa el grafo de coautoria para enlazar los nombres.
     """
     ids = "%7C".join(author_ids)       # el OR de OpenAlex es la barra vertical
 
@@ -1086,6 +1474,14 @@ def openalex_countries(author_ids: list[str]) -> list[dict]:
             # trabajo de esa institucion.
             vistos: set[tuple[str, str, str]] = set()
             for authorship in work.get("authorships") or []:
+                if orcids is not None:
+                    autor = authorship.get("author") or {}
+                    nombre_autor = (autor.get("display_name") or "").strip()
+                    orcid = (autor.get("orcid") or "").rsplit("/", 1)[-1]
+                    clave = normalise_name(nombre_autor)
+                    # El suyo no: el grafo lo deja fuera a proposito.
+                    if clave and orcid and not is_self(nombre_autor):
+                        orcids.setdefault(clave, orcid)
                 for inst in authorship.get("institutions") or []:
                     code = (inst.get("country_code") or "").upper()
                     nombre = (inst.get("display_name") or "").strip()
@@ -1580,15 +1976,20 @@ def main() -> int:
           else "  no key configured; content.json keeps the WoS figures", flush=True)
 
     print("Grouping co-authoring institutions by country ...", flush=True)
-    countries = openalex_countries(OPENALEX_AUTHOR_IDS)
+    # Se llena durante la misma lectura de OpenAlex y se usa justo
+    # debajo, al construir el grafo de coautoria.
+    orcids: dict[str, str] = {}
+    countries = openalex_countries(OPENALEX_AUTHOR_IDS, orcids)
     print(f"  {len(countries)} countries with co-authoring institutions"
           + (f", top {countries[0]['name']} ({countries[0]['works']})"
              if countries else ""), flush=True)
 
     print("Building the co-authorship network ...", flush=True)
-    network = collaboration(publications)
+    network = collaboration(publications, orcids=orcids)
+    con_orcid = sum(1 for n in network["nodes"] if n.get("orcid"))
     print(f"  {len(network['nodes'])} nodes of {network['total_coauthors']} "
-          f"co-authors, {len(network['links'])} links", flush=True)
+          f"co-authors, {len(network['links'])} links, "
+          f"{con_orcid} with ORCID", flush=True)
 
     print("Fetching awards ...", flush=True)
     awards = parse_awards(fetch(GIB_AWARDS_URL))
@@ -1739,6 +2140,18 @@ def main() -> int:
     if malas:
         print("AVISO: se escribe con JGP_SIN_RED pese a: " + "; ".join(malas),
               flush=True)
+
+    # Las citas viven en su propio fichero, no en profile.json: son una
+    # cache que solo crece y que no tiene por que mover la fecha de los
+    # datos ni entrar en la comparacion de abajo.
+    print("Asking doi.org for the BibTeX of each new DOI ...", flush=True)
+    bibtex_cache(publications)
+
+    print("Asking Altmetric how much attention each paper got ...", flush=True)
+    altmetric_cache(publications)
+
+    print("Looking for anything worth announcing ...", flush=True)
+    novedades(anterior, publications, proyectos)
 
     # Leave the file alone when only the timestamp would move. Otherwise
     # every weekly run would produce a commit with no change in substance,

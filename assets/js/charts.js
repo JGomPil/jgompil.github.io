@@ -271,13 +271,15 @@
 
     const angosto = anchoDe(host) < ESTRECHO;
 
-    mount(host, () => ({
+    const grafo = mount(host, () => ({
       ...b,
       tooltip: {
         ...b.tooltip,
         formatter: (p) => p.dataType === "node"
           ? `<b>${p.data.name}</b><br>${p.data.works} ${t("g.net.works")}`
             + `<br>${p.data.degree} ${t("g.net.degree")}`
+            + (p.data.orcid ? `<br><span class="tip-orcid">${p.data.orcid}`
+                              + ` · ${t("g.net.orcid")}</span>` : "")
           : "",
       },
       series: [{
@@ -291,6 +293,10 @@
           name: n.name,
           works: n.works,
           degree: degree[i],
+          // El ORCID lo trae el cron desde OpenAlex. Un nodo con
+          // ORCID deja de ser una etiqueta: se puede pulsar y lleva a
+          // la ficha de esa persona.
+          orcid: n.orcid || "",
           value: degree[i],
           // El tamano codifica trabajos conjuntos; el color, el grado.
           symbolSize: 9 + Math.sqrt(n.works / max) * 27,
@@ -353,6 +359,14 @@
       }],
       animationDuration: 900,
     }));
+
+    // Pulsar un coautor que tiene ORCID abre su ficha. Se abre en otra
+    // pestaña a proposito: quien esta mirando el grafo no quiere
+    // perderlo de vista para ver quien es alguien.
+    grafo.on("click", (ev) => {
+      if (ev.dataType !== "node" || !ev.data?.orcid) return;
+      window.open(`https://orcid.org/${ev.data.orcid}`, "_blank", "noopener");
+    });
     return true;
   }
 

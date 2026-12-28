@@ -2701,3 +2701,129 @@ html[lang="en"] #logo-gib { --src: url("../img/logos/gib-en.png"); }
 .pw-box button { padding: .55rem 1rem; border: 0; border-radius: 8px;
                  background: var(--accent); color: #fff; font: inherit;
                  font-weight: 600; cursor: pointer; }
+
+/* ── citar un trabajo ─────────────────────────────────────── */
+
+/* El desplegable de citar va junto al del resumen y se comporta
+   igual; lo que cambia es que dentro hay texto para copiar, asi que
+   la cita se sirve en monoespaciada y con su propio fondo, como un
+   bloque de codigo: se ve de un golpe donde empieza y donde acaba. */
+.cite-fmt { display: flex; gap: .4rem; margin: 0 0 .5rem; }
+.cite-fmt button {
+  font: 500 .64rem/1 var(--data);
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .32rem .55rem; cursor: pointer;
+  color: var(--muted); background: transparent;
+  border: 1px solid var(--rule); border-radius: 0;
+  transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+.cite-fmt button:hover { color: var(--accent); border-color: var(--accent); }
+.cite-fmt button[aria-pressed="true"] {
+  color: var(--accent-ink); border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.cite-fmt button:focus-visible,
+.cite-act:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cite-text {
+  font: 400 .72rem/1.6 var(--data);
+  color: var(--ink-soft);
+  background: var(--paper-alt);
+  border: 1px solid var(--rule-soft);
+  border-left: 2px solid var(--rule);
+  padding: .7rem .8rem;
+  margin: 0;
+  overflow-x: auto;
+  /* Una cita larga no debe estirar la columna: se parte donde se
+     pueda, que en BibTeX no cambia nada. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.cite-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+  margin: .55rem 0 0;
+}
+.cite-src {
+  flex: 1 1 12rem;
+  font: 400 .7rem/1.5 var(--ui);
+  color: var(--muted);
+}
+.cite-act {
+  font: 500 .64rem/1 var(--data);
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .38rem .7rem; cursor: pointer;
+  color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 0;
+  transition: color .2s var(--ease), border-color .2s var(--ease);
+}
+.cite-act:hover { color: var(--accent); border-color: var(--accent); }
+.cite-act.hecho { color: var(--accent-ink); border-color: var(--accent); }
+
+/* El boton de bajarse las referencias de lo que se esta viendo, encima
+   de la lista y alineado con el contador. */
+#list-acts:not(:empty) { margin: -0.9rem 0 1.2rem; }
+.bib-all { padding: .45rem .8rem; }
+
+/* Al llegar por un enlace a un trabajo concreto, se le da un realce
+   breve: sin el, el navegador salta a mitad de una lista de doce
+   entradas iguales y no se sabe cual era. */
+.pub-senalada {
+  background: var(--accent-bg);
+  box-shadow: 0 0 0 .55rem var(--accent-bg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pub-senalada { transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+}
+
+/* La atencion de Altmetric, en la misma columna que el cuartil: es un
+   indicador mas del trabajo, no un adorno aparte. Naranja, el color
+   que esta web reserva para lo que no es bibliometria clasica. */
+.q.alt {
+  color: var(--warm-ink);
+  border-color: color-mix(in srgb, var(--warm) 35%, transparent);
+  background: var(--warm-bg);
+  font-variant-numeric: tabular-nums;
+}
+a.q.alt { text-decoration: none; }
+a.q.alt:hover { border-color: var(--warm); color: var(--warm-mark); }
+
+/* ── novedades ────────────────────────────────────────────── */
+
+/* Una lista de entradas fechadas, con el mismo pulso que la de
+   publicaciones: la fecha en monoespaciada arriba, el titulo en la
+   tipografia de lectura y el cuerpo debajo. Sin tarjetas ni cajas:
+   aqui lo que ordena es la fecha, no el marco. */
+.news { display: flex; flex-direction: column; }
+.new {
+  padding: 1.05rem 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.new:first-child { border-top: 0; padding-top: .2rem; }
+.new-meta {
+  font: 400 .68rem/1.5 var(--data);
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 .3rem;
+}
+.new-kind { color: var(--accent-ink); }
+.new-title {
+  font: 500 1.02rem/1.35 var(--reading);
+  letter-spacing: -.01em;
+  margin: 0;
+  /* Los h3 de las bandas van en versalitas; este no: es el titular de
+     la entrada y se lee como una frase, no como un rotulo. */
+  text-transform: none;
+}
+/* El titular enlaza como el de una publicacion: la linea no esta y se
+   dibuja al pasar por encima, no al reves. */
+.new-title a { color: var(--ink); background-size: 0 1px; background-position: 0 100%; }
+.new-title a:hover { color: var(--accent); background-size: 100% 1px; }
+.new-text {
+  margin: .35rem 0 0;
+  font-size: .92rem;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}

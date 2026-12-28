@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T14:06:28Z",
+ "generated": "2026-12-28T15:20:46Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
@@ -2756,54 +2756,65 @@
    "top_decile": false
   }
  ],
- "portal_checked": "2026-12-19",
+ "portal_checked": "2026-12-28",
  "collaboration": {
   "threshold": 5,
   "total_coauthors": 226,
   "nodes": [
    {
     "name": "Roberto Hornero",
-    "works": 110
+    "works": 110,
+    "orcid": "0000-0001-9915-2570"
    },
    {
     "name": "Jesús Poza",
-    "works": 52
+    "works": 52,
+    "orcid": "0000-0001-8577-9559"
    },
    {
     "name": "Daniel Álvarez",
-    "works": 39
+    "works": 39,
+    "orcid": "0000-0003-1027-2395"
    },
    {
     "name": "Gonzalo C. Gutiérrez-Tobal",
-    "works": 35
+    "works": 35,
+    "orcid": "0000-0002-1237-3424"
    },
    {
     "name": "Carlos Gómez",
-    "works": 34
+    "works": 34,
+    "orcid": "0000-0002-9488-0605"
    },
    {
     "name": "Vicente Molina",
-    "works": 32
+    "works": 32,
+    "orcid": "0000-0003-2457-2487"
    },
    {
     "name": "Pablo Núñez",
-    "works": 24
+    "works": 24,
+    "orcid": "0000-0002-5898-6664"
    },
    {
     "name": "Georg Northoff",
-    "works": 22
+    "works": 22,
+    "orcid": "0000-0002-5236-0951"
    },
    {
     "name": "Alba Lubeiro",
-    "works": 20
+    "works": 20,
+    "orcid": "0000-0003-4990-5014"
    },
    {
     "name": "Félix del Campo",
-    "works": 20
+    "works": 20,
+    "orcid": "0000-0002-4554-2167"
    },
    {
     "name": "Alejandro Bachiller",
-    "works": 15
+    "works": 15,
+    "orcid": "0000-0001-6507-1027"
    },
    {
     "name": "Ángel Luis Guerrero",
@@ -2811,11 +2822,13 @@
    },
    {
     "name": "Fernando Vaquerizo-Villar",
-    "works": 14
+    "works": 14,
+    "orcid": "0000-0002-5898-2006"
    },
    {
     "name": "David Gozal",
-    "works": 13
+    "works": 13,
+    "orcid": "0000-0003-3332-1057"
    },
    {
     "name": "David García Azorín",
@@ -2823,15 +2836,18 @@
    },
    {
     "name": "Víctor Martínez-Cagigal",
-    "works": 12
+    "works": 12,
+    "orcid": "0000-0002-3822-1787"
    },
    {
     "name": "Adrián Martín-Montero",
-    "works": 10
+    "works": 10,
+    "orcid": "0000-0002-8628-4563"
    },
    {
     "name": "María García",
-    "works": 10
+    "works": 10,
+    "orcid": "0000-0002-4037-0351"
    },
    {
     "name": "Rebeca Corralejo",
@@ -2839,11 +2855,13 @@
    },
    {
     "name": "Annemarie Wolff",
-    "works": 9
+    "works": 9,
+    "orcid": "0000-0001-6173-1884"
    },
    {
     "name": "Daniela Ferreira-Santos",
-    "works": 8
+    "works": 8,
+    "orcid": "0000-0002-0390-9944"
    },
    {
     "name": "Pedro Pereira-Rodrigues",
@@ -2851,7 +2869,8 @@
    },
    {
     "name": "Rodrigo de Luis-García",
-    "works": 8
+    "works": 8,
+    "orcid": "0000-0001-5023-6490"
    },
    {
     "name": "Claudia Gómez",
@@ -2859,7 +2878,8 @@
    },
    {
     "name": "Eduardo Santamaría-Vázquez",
-    "works": 6
+    "works": 6,
+    "orcid": "0000-0002-7688-4258"
    },
    {
     "name": "Luis F. Nicolás-Alonso",
@@ -2871,19 +2891,23 @@
    },
    {
     "name": "Mónica Cano",
-    "works": 6
+    "works": 6,
+    "orcid": "0000-0003-3146-5057"
    },
    {
     "name": "Oscar Martin-Santiago",
-    "works": 6
+    "works": 6,
+    "orcid": "0000-0003-1475-0518"
    },
    {
     "name": "Víctor Gutiérrez-de Pablo",
-    "works": 6
+    "works": 6,
+    "orcid": "0000-0002-4831-6392"
    },
    {
     "name": "Álvaro Sierra",
-    "works": 6
+    "works": 6,
+    "orcid": "0000-0002-0022-6064"
    },
    {
     "name": "Benjamín Cea-Cañas",
@@ -2891,11 +2915,13 @@
    },
    {
     "name": "Clara García-Vicente",
-    "works": 5
+    "works": 5,
+    "orcid": "0000-0001-9805-0011"
    },
    {
     "name": "Federico Zilio",
-    "works": 5
+    "works": 5,
+    "orcid": "0000-0001-9220-7372"
    },
    {
     "name": "Leila Kheirandish-Gozal",
@@ -2903,11 +2929,13 @@
    },
    {
     "name": "Marcos Revilla-Vallejo",
-    "works": 5
+    "works": 5,
+    "orcid": "0000-0002-9873-4891"
    },
    {
     "name": "Mehrshad Golesorkhi",
-    "works": 5
+    "works": 5,
+    "orcid": "0000-0003-0555-5534"
    },
    {
     "name": "Álvaro Díez-Revuelta",

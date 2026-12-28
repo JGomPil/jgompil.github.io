@@ -1,0 +1,50 @@
+{
+ "_readme": "Novedades de la web, de la mas reciente a la mas antigua. Las escribe una persona; scripts/update_data.py solo propone borradores cuando detecta un alta (articulo indexado nuevo, proyecto nuevo en el Portal). Una entrada con \"draft\": true no sale ni en la web ni en el canal feed.xml: para publicarla, se revisa el texto y se pone \"draft\": false. 'date' es el dia que se enseña, en ISO. 'kind' es paper, project, award, talk u other, y solo decide el rotulo. 'url' es opcional. Los textos van en los dos idiomas; si falta el ingles, se enseña el castellano.",
+ "items": [
+  {
+   "date": "2026-10-01",
+   "kind": "paper",
+   "draft": true,
+   "ref": "10.1016/j.smrv.2026.102308",
+   "url": "https://doi.org/10.1016/j.smrv.2026.102308",
+   "es": {
+    "title": "Nuevo artículo en Sleep Medicine Reviews",
+    "text": "The Potential of Clustering Methods for Pre-Test Triage in Sleep Medicine: A Systematic Review"
+   },
+   "en": {
+    "title": "New paper in Sleep Medicine Reviews",
+    "text": "The Potential of Clustering Methods for Pre-Test Triage in Sleep Medicine: A Systematic Review"
+   }
+  },
+  {
+   "date": "2026-07-01",
+   "kind": "paper",
+   "draft": true,
+   "ref": "10.1093/pm/pnag060",
+   "url": "https://doi.org/10.1093/pm/pnag060",
+   "es": {
+    "title": "Nuevo artículo en Pain Medicine",
+    "text": "Algometric assessment of sensitization and habituation as predictive markers for onabotulinumtoxina response in chronic migraine"
+   },
+   "en": {
+    "title": "New paper in Pain Medicine",
+    "text": "Algometric assessment of sensitization and habituation as predictive markers for onabotulinumtoxina response in chronic migraine"
+   }
+  },
+  {
+   "date": "2026-07-01",
+   "kind": "paper",
+   "draft": true,
+   "ref": "10.1016/j.rec.2025.12.013",
+   "url": "https://doi.org/10.1016/j.rec.2025.12.013",
+   "es": {
+    "title": "Nuevo artículo en Revista Espanola de Cardiologia",
+    "text": "Influence of sex in medium-term survival and adverse cardiovascular events after surgery of acute type A aortic dissection"
+   },
+   "en": {
+    "title": "New paper in Revista Espanola de Cardiologia",
+    "text": "Influence of sex in medium-term survival and adverse cardiovascular events after surgery of acute type A aortic dissection"
+   }
+  }
+ ]
+}
