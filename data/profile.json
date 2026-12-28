@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T12:52:52Z",
+ "generated": "2026-12-28T14:06:28Z",
  "metrics": {
   "jcr_articles": 68,
   "by_kind": {
@@ -19,7 +19,7 @@
   },
   "openalex": {
    "works": 124,
-   "citations": 3173,
+   "citations": 3177,
    "h_index": 34,
    "i10_index": 59,
    "citations_by_publication_year": [
@@ -41,7 +41,7 @@
     },
     {
      "year": 2017,
-     "citations": 239
+     "citations": 240
     },
     {
      "year": 2018,
@@ -57,15 +57,15 @@
     },
     {
      "year": 2021,
-     "citations": 590
+     "citations": 591
     },
     {
      "year": 2022,
-     "citations": 535
+     "citations": 536
     },
     {
      "year": 2023,
-     "citations": 89
+     "citations": 90
     },
     {
      "year": 2024,
@@ -144,7 +144,7 @@
    },
    {
     "year": 2026,
-    "citations": 522
+    "citations": 526
    }
   ],
   "orcid": {
@@ -323,10 +323,10 @@
    ]
   },
   "wos": {
-   "citations": 2061,
+   "citations": 2065,
    "h_index": 28,
    "records": 89,
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-28",
    "source": "Web of Science Starter API"
   }
  },
@@ -389,7 +389,7 @@
    "oa": true,
    "citations": 6,
    "oa_status": "hybrid",
-   "pct": 92.1,
+   "pct": 91.8,
    "top10": true
   },
   {
@@ -422,7 +422,7 @@
    "oa": false,
    "citations": 1,
    "oa_status": "closed",
-   "pct": 79.2
+   "pct": 78.9
   },
   {
    "kind": "journal",
@@ -454,7 +454,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "hybrid",
-   "pct": 80.8
+   "pct": 80.6
   },
   {
    "kind": "conf_nat",
@@ -503,7 +503,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "green",
-   "pct": 77.1
+   "pct": 76.8
   },
   {
    "kind": "conf_int",
@@ -655,7 +655,7 @@
    "oa": true,
    "citations": 9,
    "oa_status": "green",
-   "pct": 65.0
+   "pct": 64.9
   },
   {
    "kind": "journal",
@@ -707,7 +707,7 @@
    "oa": true,
    "citations": 5,
    "oa_status": "green",
-   "pct": 62.3
+   "pct": 62.1
   },
   {
    "kind": "conf_int",
@@ -752,9 +752,9 @@
    "quartile": "Q2",
    "top_decile": false,
    "oa": true,
-   "citations": 15,
+   "citations": 16,
    "oa_status": "hybrid",
-   "pct": 78.4
+   "pct": 79.7
   },
   {
    "kind": "journal",
@@ -772,7 +772,7 @@
    "oa": true,
    "citations": 47,
    "oa_status": "gold",
-   "pct": 96.2,
+   "pct": 96.1,
    "top10": true
   },
   {
@@ -791,7 +791,7 @@
    "oa": false,
    "citations": 4,
    "oa_status": "closed",
-   "pct": 46.5
+   "pct": 46.3
   },
   {
    "kind": "journal",
@@ -809,7 +809,7 @@
    "oa": true,
    "citations": 29,
    "oa_status": "gold",
-   "pct": 85.1
+   "pct": 85.0
   },
   {
    "kind": "conf_int",
@@ -915,7 +915,7 @@
    "oa": true,
    "citations": 46,
    "oa_status": "gold",
-   "pct": 94.3,
+   "pct": 94.2,
    "top10": true
   },
   {
@@ -967,7 +967,7 @@
    "oa": true,
    "citations": 30,
    "oa_status": "hybrid",
-   "pct": 90.7,
+   "pct": 90.6,
    "top10": true
   },
   {
@@ -1003,7 +1003,7 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
-   "citations": 287,
+   "citations": 288,
    "oa_status": "closed",
    "pct": 98.6,
    "top10": true
@@ -1024,7 +1024,7 @@
    "oa": true,
    "citations": 21,
    "oa_status": "green",
-   "pct": 81.6
+   "pct": 81.5
   },
   {
    "kind": "journal",
@@ -1042,7 +1042,7 @@
    "oa": true,
    "citations": 27,
    "oa_status": "green",
-   "pct": 88.8
+   "pct": 88.6
   },
   {
    "kind": "book",
@@ -1079,7 +1079,7 @@
    "oa": false,
    "citations": 1,
    "oa_status": "closed",
-   "pct": 65.4
+   "pct": 64.7
   },
   {
    "kind": "conf_nat",
@@ -1130,7 +1130,7 @@
    "oa": true,
    "citations": 11,
    "oa_status": "gold",
-   "pct": 41.4
+   "pct": 41.3
   },
   {
    "kind": "conf_nat",
@@ -1229,7 +1229,7 @@
    "oa": true,
    "citations": 53,
    "oa_status": "gold",
-   "pct": 93.7,
+   "pct": 93.6,
    "top10": true
   },
   {
@@ -1286,7 +1286,7 @@
    "oa": true,
    "citations": 10,
    "oa_status": "gold",
-   "pct": 55.4
+   "pct": 55.2
   },
   {
    "kind": "journal",
@@ -1304,7 +1304,7 @@
    "oa": true,
    "citations": 30,
    "oa_status": "green",
-   "pct": 85.1
+   "pct": 85.0
   },
   {
    "kind": "journal",
@@ -1338,7 +1338,7 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 163,
+   "citations": 164,
    "oa_status": "gold",
    "pct": 99.2,
    "top10": true,
@@ -1461,7 +1461,7 @@
    "oa": false,
    "citations": 20,
    "oa_status": "closed",
-   "pct": 98.2,
+   "pct": 98.1,
    "top10": true
   },
   {
@@ -1480,7 +1480,7 @@
    "oa": false,
    "citations": 3,
    "oa_status": "closed",
-   "pct": 54.8
+   "pct": 54.4
   },
   {
    "kind": "conf_int",
@@ -1572,7 +1572,7 @@
    "oa": true,
    "citations": 56,
    "oa_status": "green",
-   "pct": 92.5,
+   "pct": 92.4,
    "top10": true
   },
   {
@@ -1610,7 +1610,7 @@
    "oa": true,
    "citations": 32,
    "oa_status": "green",
-   "pct": 89.4
+   "pct": 89.3
   },
   {
    "kind": "journal",
@@ -1735,7 +1735,7 @@
    "oa": true,
    "citations": 31,
    "oa_status": "green",
-   "pct": 86.2
+   "pct": 86.1
   },
   {
    "kind": "conf_nat",
@@ -1783,9 +1783,9 @@
    "quartile": "Q1",
    "top_decile": false,
    "oa": true,
-   "citations": 21,
+   "citations": 20,
    "oa_status": "green",
-   "pct": 84.2
+   "pct": 82.6
   },
   {
    "kind": "journal",
@@ -1801,9 +1801,9 @@
    "quartile": "Q1",
    "top_decile": true,
    "oa": false,
-   "citations": 73,
+   "citations": 74,
    "oa_status": "closed",
-   "pct": 86.2
+   "pct": 86.1
   },
   {
    "kind": "journal",
@@ -1821,7 +1821,7 @@
    "oa": true,
    "citations": 43,
    "oa_status": "green",
-   "pct": 90.2,
+   "pct": 90.1,
    "top10": true
   },
   {
@@ -1858,7 +1858,7 @@
    "oa": true,
    "citations": 34,
    "oa_status": "gold",
-   "pct": 81.6
+   "pct": 81.5
   },
   {
    "kind": "journal",
@@ -1941,7 +1941,7 @@
    "oa": true,
    "citations": 19,
    "oa_status": "green",
-   "pct": 75.9
+   "pct": 75.8
   },
   {
    "kind": "conf_int",
@@ -2107,7 +2107,7 @@
    "oa": true,
    "citations": 82,
    "oa_status": "green",
-   "pct": 89.9
+   "pct": 89.8
   },
   {
    "kind": "conf_nat",
@@ -2139,7 +2139,7 @@
    "oa": true,
    "citations": 42,
    "oa_status": "green",
-   "pct": 90.5,
+   "pct": 90.6,
    "top10": true
   },
   {
@@ -2219,7 +2219,7 @@
    "oa": false,
    "citations": 6,
    "oa_status": "closed",
-   "pct": 53.1
+   "pct": 52.3
   },
   {
    "kind": "conf_nat",
@@ -2293,7 +2293,7 @@
    "oa": true,
    "citations": 99,
    "oa_status": "green",
-   "pct": 82.9
+   "pct": 82.7
   },
   {
    "kind": "conf_int",
@@ -2385,7 +2385,7 @@
    "oa": false,
    "citations": 10,
    "oa_status": "closed",
-   "pct": 64.3
+   "pct": 63.7
   },
   {
    "kind": "conf_nat",
@@ -2445,7 +2445,7 @@
    "oa": false,
    "citations": 79,
    "oa_status": "closed",
-   "pct": 87.7
+   "pct": 87.5
   },
   {
    "kind": "journal",
@@ -2463,7 +2463,7 @@
    "oa": false,
    "citations": 91,
    "oa_status": "closed",
-   "pct": 94.8,
+   "pct": 94.7,
    "top10": true
   },
   {
@@ -2482,7 +2482,7 @@
    "oa": true,
    "citations": 43,
    "oa_status": "gold",
-   "pct": 86.9
+   "pct": 86.6
   },
   {
    "kind": "conf_int",
