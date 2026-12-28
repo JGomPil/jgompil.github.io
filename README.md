@@ -1104,6 +1104,18 @@ Cada publicación tiene su ancla, construida con el DOI:
 https://jgompil.github.io/#pub-10-1016-j-tics-2021-11-007
 ```
 
+**Cómo se consigue ese enlace sin tener que construirlo a mano.** Hay dos
+maneras y las dos están en la propia fila del trabajo:
+
+- Al pasar el ratón por la fila aparece una **almohadilla pequeña al final
+  del título**. Pulsarla deja el enlace en la barra de direcciones, listo
+  para copiar; o botón derecho sobre ella y «Copiar dirección del enlace»,
+  que no mueve la página. En pantalla táctil, donde no hay ratón que
+  pasar, la almohadilla está siempre puesta, a media tinta. Con el teclado
+  se llega a ella tabulando, y entonces se ve.
+- Dentro del desplegable **Citar** hay un botón **Enlace**, que copia lo
+  mismo al portapapeles de un golpe y dice «Enlace copiado».
+
 Abrir esa dirección suelta los filtros que pudieran esconder ese
 trabajo, despliega la lista, baja hasta él, lo resalta un momento y le
 abre el desplegable de citar. La misma ancla existe en la versión sin
@@ -1244,3 +1256,65 @@ Arreglarlo es cambiar un valor en `assets/css/style.css`: `--muted:
 #505f71` —el mismo tono y la misma saturación, un punto más oscuro— da
 4,95, 4,56 y 5,55. **No está cambiado**: es una decisión de diseño y la
 toma quien diseña, no el script que mide.
+
+---
+
+## Los tres documentos del repositorio
+
+El `README.md` que estás leyendo es el manual largo: explica de dónde sale
+cada dato, cómo se edita el contenido y cómo se publica. A su lado hay dos
+ficheros cortos que no repiten nada de esto.
+
+**`DESIGN.md`** es el sistema visual escrito: los colores de los dos temas
+con su papel, los cuatro papeles tipográficos, la rejilla de dos pistas,
+las reglas de movimiento y una lista de «esto sí, esto no». Está para que
+dentro de un año, al añadir un apartado, el sistema esté escrito y no haya
+que deducirlo del CSS. La idea —y el formato, con los tokens arriba y las
+reglas en prosa debajo— está tomada de una plantilla de 8B.
+
+**`AGENTS.md`** son las reglas de trabajo en noventa líneas: las cinco que
+no se rompen (ninguna cifra a mano, nada de terceros, el correo fuera del
+HTML, todo funciona sin JavaScript, el material privado no se descifra),
+qué hay que correr antes de cada commit, qué se regenera solo y qué hay
+que preguntar en vez de decidir. Es lo primero que debería leer quien
+edite la web, persona o máquina. `CLAUDE.md` solo apunta a él.
+
+---
+
+## La animación de entrada, por CSS
+
+Los bloques aparecen al entrar en pantalla. Eso ahora lo hace **el propio
+navegador**, con animaciones ligadas al scroll, y no un
+`IntersectionObserver`:
+
+```css
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .band-body > * { animation: entra .7s var(--ease) both;
+                     animation-timeline: view();
+                     animation-range: entry 0 entry 180px; }
+  }
+}
+```
+
+Dos detalles que no son adorno:
+
+- **El tramo se mide en píxeles, no en porcentaje del bloque.** Con
+  `entry 0% entry 42%`, un bloque más alto que la pantalla —la lista de
+  publicaciones desplegada mide dieciséis mil píxeles— no termina nunca de
+  entrar y se queda a medio pintar. Es exactamente el fallo que tenía la
+  versión con observador, que pedía ver el 8% de un bloque que no enseña
+  el 8% de sí mismo jamás.
+- **`@media (scripting: enabled)` en la propia regla.** Si no hay
+  JavaScript, esas reglas no se aplican y no hay nada que ocultar: la
+  página se ve entera y quieta. Y si el navegador no conoce
+  `animation-timeline`, `site.js` detecta que no lo soporta y pone el
+  observador de siempre, que sigue ahí intacto.
+
+Soporte: Chrome y Edge desde la 115 (julio de 2023), Safari desde la 26
+(septiembre de 2025) y Firefox desde la 159 (octubre de 2026). Fuera de
+ahí funciona el respaldo.
+
+El selector del `@supports` en `assets/css/style.css` y el de
+`initReveal()` en `assets/js/site.js` tienen que ser el mismo. Si se toca
+uno, hay que tocar el otro.

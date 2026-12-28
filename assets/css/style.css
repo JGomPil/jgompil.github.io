@@ -1293,8 +1293,21 @@ h1 {
 
 
 /* ── efectos ──────────────────────────────────────────────── */
-/* Aparicion al entrar en pantalla. El estado final se aplica tambien
-   cuando no hay JavaScript, para que nada quede invisible. */
+/* Aparicion al entrar en pantalla. Hay dos caminos para lo mismo y
+   solo corre uno:
+
+   1. El navegador sabe de animaciones ligadas al scroll. Entonces lo
+      hace el CSS solo, sin observador, sin clases y sin JavaScript:
+      las reglas de abajo, dentro del @supports. Es el camino normal
+      desde Chrome 115 (2023), Safari 26 (2025) y Firefox 159 (2026).
+   2. No las sabe. Entonces site.js anade .reveal y un
+      IntersectionObserver pone .seen, que es lo de siempre.
+
+   El estado final se aplica tambien cuando no hay JavaScript —en el
+   camino 1, porque @media (scripting: enabled) no se cumple y las
+   reglas ni se leen; en el 2, porque la clase .reveal la pone
+   JavaScript y sin el no hay nada que ocultar—, para que nada quede
+   invisible. */
 
 .reveal {
   opacity: 0;
@@ -1306,6 +1319,39 @@ h1 {
 /* Escalonado dentro de una misma banda. */
 .reveal:nth-child(2) { transition-delay: .07s; }
 .reveal:nth-child(3) { transition-delay: .14s; }
+
+@keyframes entra {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .band-body > *,
+    .hero-text > *,
+    .hero-photo {
+      animation: entra .7s var(--ease) both;
+      animation-timeline: view();
+
+      /* El tramo se mide en pixeles, no en porcentaje del bloque.
+         Con "entry 0% entry 42%" un bloque mas alto que la pantalla
+         —la lista de publicaciones desplegada mide 16 000 px— no
+         termina nunca de entrar, la animacion se queda a medias y el
+         bloque permanece medio transparente. Contado en pixeles, los
+         180 primeros son los mismos para un parrafo que para la
+         lista entera. */
+      animation-range: entry 0 entry 180px;
+    }
+
+    /* El mismo escalonado del camino 2, pero aqui no vale
+       animation-delay, que no significa nada en una linea de tiempo
+       de scroll: se retrasa el tramo. */
+    .band-body > :nth-child(2),
+    .hero-text > :nth-child(2) { animation-range: entry 24px entry 204px; }
+    .band-body > :nth-child(3),
+    .hero-text > :nth-child(3) { animation-range: entry 48px entry 228px; }
+  }
+}
 
 /* Las filas de publicacion responden al cursor. */
 .pub,
@@ -2827,3 +2873,40 @@ a.q.alt:hover { border-color: var(--warm); color: var(--warm-mark); }
   color: var(--ink-soft);
   max-width: var(--measure);
 }
+
+/* ── el enlace a un trabajo ───────────────────────────────── */
+/* Una almohadilla al final del titulo, en el gris de los datos
+   pequenos. Va con .pub-title delante porque .pub-title a ya fija el
+   color y gana por especificidad. Esta siempre en el arbol —quien usa lector de pantalla la
+   oye, quien tabula llega a ella— pero solo se ve cuando sirve de
+   algo: al pasar el raton por la fila, o al recibir el foco. */
+
+.pub-title .pub-anchor {
+  margin-left: .4rem;
+  font: 500 .78em/1 var(--data);
+  /* --ink-soft y no --muted: es texto, y --muted no llega al 4,5:1 que
+     pide la WCAG AA sobre estos fondos. */
+  color: var(--ink-soft);
+  background: none;                 /* sin el filete que crece de los enlaces */
+  opacity: 0;
+  vertical-align: baseline;
+}
+.pub:hover .pub-anchor,
+.pub:focus-within .pub-anchor,
+.pub-title .pub-anchor:focus-visible { opacity: 1; }
+.pub-title .pub-anchor:hover { color: var(--accent); }
+
+/* En una pantalla tactil no hay raton que pasar, asi que se queda
+   puesta, a media tinta para que no compita con el titulo. */
+@media (hover: none) {
+  .pub-title .pub-anchor { opacity: .5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pub-title .pub-anchor { transition: opacity .2s var(--ease), color .2s var(--ease); }
+}
+
+/* La fila resaltada al llegar por su enlace ya se marca con
+   .pub-senalada; dentro de ella la almohadilla se ve, para que quede
+   claro cual es el trabajo del que se hablaba. */
+.pub-senalada .pub-title .pub-anchor { opacity: 1; color: var(--accent); }

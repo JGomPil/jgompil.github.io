@@ -295,7 +295,8 @@
    "cite.link.copied": "Enlace copiado",
    "rec.patent.granted": "Concedida",
    "rec.patent.wo": "Vía internacional",
-   "rec.patent.inventors": "Inventores"
+   "rec.patent.inventors": "Inventores",
+   "pub.anchor": "Enlace a este trabajo"
   },
   "en": {
    "skip": "Skip to content",
@@ -585,7 +586,8 @@
    "cite.link.copied": "Link copied",
    "rec.patent.granted": "Granted",
    "rec.patent.wo": "International route",
-   "rec.patent.inventors": "Inventors"
+   "rec.patent.inventors": "Inventors",
+   "pub.anchor": "Link to this work"
   }
  },
  "epigraph": {

@@ -947,11 +947,19 @@
       const slug = slugPub(pub);
       state.porSlug[slug] = pub;
 
+      /* La almohadilla del final del titulo es el enlace a este trabajo y
+         nada mas: se ve al pasar el raton por la fila o al llegar a ella
+         con el tabulador, y en pantalla tactil, donde no hay raton, se
+         queda puesta a media tinta. Pulsarla deja el enlace en la barra
+         de direcciones, que es de donde se copia. */
+      const ancla = `<a class="pub-anchor" href="#${esc(slug)}"`
+        + ` title="${esc(t("pub.anchor"))}" aria-label="${esc(t("pub.anchor"))}">#</a>`;
+
       html += `
         <article class="pub" id="${esc(slug)}" data-kind="${kind}">
           <div class="pub-badges">${badges.join("")}</div>
           <div class="pub-body">
-            <h3 class="pub-title">${title}</h3>
+            <h3 class="pub-title">${title}${ancla}</h3>
             <p class="pub-meta">${where}</p>
             <p class="pub-authors">${highlightName(pub.authors)}</p>
             ${doi ? `<p class="pub-doi"><a href="https://doi.org/${encodeURI(doi)}" rel="noopener">${esc(doi)}</a></p>` : ""}
@@ -1914,9 +1922,18 @@
 
   /* ── efectos ──────────────────────────────────────────────── */
 
-  /* Aparicion al entrar en pantalla. Si no hay IntersectionObserver, todo
-     queda visible: el efecto es un anadido, nunca un requisito. */
+  /* Aparicion al entrar en pantalla, solo para navegadores que no saben
+     de animaciones ligadas al scroll. Los que saben lo hacen en CSS, sin
+     observador y sin clases, y aqui no se toca nada: el selector de
+     abajo es el mismo que el del @supports de style.css, y si se cambia
+     uno hay que cambiar el otro.
+
+     Si tampoco hay IntersectionObserver, todo queda visible: el efecto
+     es un anadido, nunca un requisito. */
   function initReveal() {
+    const porCSS = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
+    if (porCSS) return;
+
     const targets = $$(".band-body > *, .hero-text > *, .hero-photo");
     if (!targets.length) return;
 
