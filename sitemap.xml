@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Una sola pagina en dos idiomas. Cada version declara a la otra
-     como alternativa, igual que las etiquetas hreflang de index.html.
+<!-- Una sola direccion, la raiz. La version inglesa es la misma
+     pagina con ?lang=en: mismo HTML, y el idioma lo pinta el JS, asi
+     que su canonical apunta aqui. Google la rastreo desde el sitemap,
+     vio que no era canonica de si misma y la archivo como "pagina
+     alternativa con etiqueta canonica adecuada" (28-12-2026). Un
+     sitemap solo debe listar canonicas, de modo que ?lang=en se queda
+     fuera; en index.html sigue declarada como hreflang, que es donde
+     tiene sentido anunciarla.
 
      El lastmod lo reescribe scripts/update_data.py cada vez que
      cambian los datos, que es lo unico que cambia en la pagina. Una
@@ -27,12 +33,5 @@
       <image:loc>https://jgompil.github.io/assets/img/og-tarjeta-2.png</image:loc>
       <image:title>Javier Gómez Pilar, Profesor Contratado Doctor</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://jgompil.github.io/?lang=en</loc>
-    <lastmod>2026-12-19</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="https://jgompil.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jgompil.github.io/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jgompil.github.io/"/>
   </url>
 </urlset>

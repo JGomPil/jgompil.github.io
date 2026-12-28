@@ -1,15 +1,18 @@
 # Todo abierto: esta pagina existe para que la encuentren.
 #
-# Ojo: un sitio de proyecto de GitHub Pages cuelga de
-# jgompil.github.io/, y los buscadores leen el
-# robots.txt de la raiz del dominio, que es de GitHub. Este fichero
-# solo tendra efecto el dia que la pagina viva en su propio dominio o
-# como pagina de usuario. Mientras tanto no estorba, y el sitemap se
-# declara igualmente en Search Console.
+# Este fichero si manda: desde que el repositorio se llama
+# jgompil.github.io, la web es una pagina de usuario y cuelga de la
+# raiz del dominio, que es donde los buscadores leen el robots.txt.
+# Cuando era un sitio de proyecto (/Javier-Gomez-Pilar/) no tenia
+# ningun efecto.
 User-agent: *
 Allow: /
-# Menos la pagina de evidencias, que es privada: su contenido va
-# cifrado, pero no hay razon para que figure en un buscador.
-Disallow: /evidencias.html
+# evidencias.html no lleva Disallow a proposito, aunque sea privada.
+# Un Disallow impide rastrearla, y entonces el buscador no llega a
+# leer su <meta name="robots" content="noindex">: la direccion puede
+# acabar listada sin descripcion si alguien la enlaza. Dejandola
+# rastrear, el noindex se lee y la pagina queda fuera del indice de
+# verdad. Su contenido va cifrado, asi que rastrearla no descubre
+# nada.
 
 Sitemap: https://jgompil.github.io/sitemap.xml
