@@ -1354,3 +1354,36 @@ Tres comprobaciones, por si hay que repetirlas:
   `@supports` y de un
   `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)`,
   y el estado de reposo —el filete entero— está declarado fuera.
+
+## El icono: la pestaña y la pantalla de inicio
+
+Lo dibuja `scripts/iconos.py`, que necesita `fontTools` y `Pillow`:
+
+```sh
+python3 -m pip install fonttools brotli pillow   # una vez
+python3 scripts/iconos.py
+```
+
+Escribe siete ficheros y no hay que tocar ninguno a mano:
+
+| Fichero | Dónde se ve |
+|---|---|
+| `assets/img/favicon.svg` | la pestaña del navegador: el disco con la **J** |
+| `assets/img/icon.svg` | el icono vectorial del manifiesto: el disco con **JGP** |
+| `assets/img/apple-touch-icon.png` | 180px, la pantalla de inicio del iPhone |
+| `assets/img/icon-192.png` · `icon-512.png` · `icon-1024.png` | Android y los escritorios |
+| `assets/img/icon-512-maskable.png` | el que recorta el lanzador de Android |
+
+Las letras salen de `assets/fonts/manrope-latin.woff2`, instanciada al
+peso 800: son la misma tipografía del nombre de la portada, no un dibujo
+que se le parece. Si algún día cambias la tipografía, vuelve a correr el
+script y el icono cambia con ella.
+
+**La pestaña lleva solo la inicial.** Una pestaña mide 16px: ahí tres
+letras dejan cuatro píxeles de altura de mayúscula y se ven como una
+mancha. La J sola se lee entera. El porqué de los colores y del campo
+claro alrededor del disco está en `DESIGN.md`, sección «El monograma».
+
+Si cambias algo del icono, acuérdate de `site.webmanifest`: es el que
+dice qué fichero es el `maskable` y de qué color es la pantalla de
+arranque cuando alguien abre la web como aplicación.

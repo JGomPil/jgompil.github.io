@@ -196,6 +196,37 @@ botón de PDF, el conmutador de tema—; 50% en el retrato y los puntos de
 las gráficas. El retrato es un busto recortado con canal alfa, no una
 foto rectangular.
 
+### El monograma
+
+El favicon y el icono de aplicación son un disco azul `--accent-ink` con
+las iniciales en Manrope de verdad, instanciada al peso 800 —el mismo del
+nombre de la portada— y con el interletrado negativo de los títulos. Los
+dibuja `scripts/iconos.py` a partir del `.woff2` del repositorio, así que
+si algún día cambia la tipografía de la web, el icono cambia con ella.
+
+Tres decisiones que no son de gusto:
+
+- **La pestaña no lleva lo mismo que la aplicación.** A 16px, que es el
+  tamaño real de una pestaña, tres letras dejan cuatro píxeles de altura
+  de mayúscula: una mancha. La pestaña lleva la **J** sola y la
+  aplicación el **JGP** entero.
+- **La G va en `#f0902f` y no en el `--warm-mark` del tema claro.** Sobre
+  el azul del disco, el naranja claro da 4,74 de contraste y el oscuro
+  3,04; al lado de dos letras blancas, que dan 11,39, la G se apagaba.
+- **El disco solo es un disco donde puede serlo.** En el SVG el fondo es
+  transparente y el icono es un círculo. En los PNG de aplicación no:
+  iOS no admite transparencia en el icono de inicio —la rellena de negro—
+  e impone su propia máscara de cuadrado redondeado. Así que el disco va
+  sobre un campo `--surface`, y lo que se ve en la pantalla de inicio es
+  un distintivo redondo dentro del redondeado de iOS. El PNG marcado
+  `maskable`, que es cosa de Android, sí va a sangre: ahí la máscara del
+  lanzador suele ser un círculo y el recorte devuelve el disco limpio.
+
+El icono anterior se dibujaba a mano, con trazos de ancho constante y
+puntas redondeadas, y llevaba un degradado azul —lo único que esta página
+prohíbe expresamente, dos secciones más abajo—. Un monograma son letras,
+no un dibujo de letras.
+
 ## Movimiento
 
 Discreto y siempre prescindible. Hay dos caminos para la aparición al
