@@ -1357,10 +1357,10 @@ Tres comprobaciones, por si hay que repetirlas:
 
 ## El icono: la pestaña y la pantalla de inicio
 
-Lo dibuja `scripts/iconos.py`, que solo necesita `Pillow`:
+Lo dibuja `scripts/iconos.py`, que necesita `fontTools` y `Pillow`:
 
 ```sh
-python3 -m pip install pillow      # una vez
+python3 -m pip install fonttools brotli pillow   # una vez
 python3 scripts/iconos.py
 ```
 
@@ -1368,26 +1368,41 @@ Escribe siete ficheros y no hay que tocar ninguno a mano:
 
 | Fichero | Dónde se ve |
 |---|---|
-| `assets/img/favicon.svg` | la pestaña del navegador: la onda ampliada |
-| `assets/img/icon.svg` | el icono vectorial del manifiesto |
+| `assets/img/favicon.svg` | la pestaña del navegador: el disco con la **J** |
+| `assets/img/icon.svg` | el icono vectorial del manifiesto: el disco con **JGP** |
 | `assets/img/apple-touch-icon.png` | 180px, la pantalla de inicio del iPhone |
 | `assets/img/icon-192.png` · `icon-512.png` · `icon-1024.png` | Android y los escritorios |
 | `assets/img/icon-512-maskable.png` | el que recorta el lanzador de Android |
 
-La marca es un disco azul con una traza oscilante blanca y un pico en
-naranja. La curva está incrustada en el script como una lista de puntos,
-así que no depende de ninguna imagen de fuera: si quieres otra onda,
-cambia `IZQ`, `NAR` y `DER` y vuelve a correrlo. Las constantes `PESTANA`
-y `APP` son el par (ampliación, grosor del trazo) de cada sitio.
+Las letras salen de `assets/fonts/manrope-latin.woff2`, instanciada al
+peso 800: son la misma tipografía del nombre de la portada, no un dibujo
+que se le parece. Si algún día cambias la tipografía, vuelve a correr el
+script y el icono cambia con ella.
 
-**La pestaña no lleva lo mismo que la aplicación.** Es la misma onda,
-ampliada 2,1 veces: una pestaña mide 16px y ahí la traza entera se ve
-como una mancha. Ampliada caben menos ciclos y se distinguen los picos.
-El porqué del resto está en `DESIGN.md`, sección «La marca: una traza».
+**La pestaña lleva solo la inicial.** Una pestaña mide 16px: ahí tres
+letras dejan cuatro píxeles de altura de mayúscula y se ven como una
+mancha. La J sola se lee entera. El porqué de los colores y del campo
+claro alrededor del disco está en `DESIGN.md`, sección «El monograma».
 
 Si cambias algo del icono, acuérdate de `site.webmanifest`: es el que
-dice cuál es el fichero `maskable` y de qué color es la pantalla de
-arranque cuando alguien abre la web como aplicación. Y ten paciencia con
-el navegador: el favicon es de lo que más se queda pegado en la caché.
-Para forzarlo, abre `https://jgompil.github.io/assets/img/favicon.svg`
-directamente y recarga esa pestaña con mayúsculas pulsadas.
+dice qué fichero es el `maskable` y de qué color es la pantalla de
+arranque cuando alguien abre la web como aplicación.
+
+### El `?v=` de las URL, que no es decoración
+
+El favicon es de lo que más se queda pegado en la caché del navegador:
+Chrome y Safari lo guardan en un almacén aparte, y una recarga normal
+—incluso con mayúsculas pulsadas— no vuelve a pedirlo. Un icono nuevo
+puede tardar días en salir.
+
+Por eso las URL de los iconos llevan `?v=<número>`. Para el navegador es
+un fichero distinto, así que no le queda más remedio que bajarlo.
+**Cuando cambies el icono, sube ese número en cinco sitios:**
+`index.html`, `cv.html`, `evidencias.html`, `404.html` y
+`site.webmanifest`.
+
+Para forzarlo en tu propio navegador sin esperar: abre
+`https://jgompil.github.io/assets/img/favicon.svg?v=<el número nuevo>`
+en una pestaña, y luego recarga la web. Si se resiste, cierra **todas**
+las pestañas del dominio: el favicon solo se vuelve a pedir cuando no
+queda ninguna viva.

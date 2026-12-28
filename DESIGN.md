@@ -196,49 +196,36 @@ botón de PDF, el conmutador de tema—; 50% en el retrato y los puntos de
 las gráficas. El retrato es un busto recortado con canal alfa, no una
 foto rectangular.
 
-### La marca: una traza
+### El monograma
 
 El favicon y el icono de aplicación son un disco azul `--accent-ink` con
-una traza oscilante blanca, de las que salen de un registro de EEG, y un
-pico en `#f0902f`. No lleva letras: dice de qué va el trabajo sin
-escribir una palabra y se lee a cualquier tamaño, que es más de lo que
-conseguía el monograma de iniciales que hubo antes.
-
-La curva nace de un boceto generado con Gemini y está vectorizada: se
-midió la línea central del trazo píxel a píxel, se simplificó con
-Douglas-Peucker y se pasó a cúbicas de Bézier por Catmull-Rom. Los
-puntos viven dentro de `scripts/iconos.py`, en el mismo lienzo de 64×64
-de los SVG, así que el script es autónomo y el boceto no está en el
-repositorio.
+las iniciales en Manrope de verdad, instanciada al peso 800 —el mismo del
+nombre de la portada— y con el interletrado negativo de los títulos. Los
+dibuja `scripts/iconos.py` a partir del `.woff2` del repositorio, así que
+si algún día cambia la tipografía de la web, el icono cambia con ella.
 
 Tres decisiones que no son de gusto:
 
-- **La onda es continua.** En el boceto el trazo blanco estaba partido y
-  el pico naranja flotaba suelto en el hueco, 38px por encima de los dos
-  extremos. A tamaño grande pasa por un detalle; a 16px parece que el
-  icono no ha terminado de cargar. Aquí el naranja es un tramo de la
-  misma curva: un suceso marcado dentro de un registro, que además es lo
-  que la marca quiere decir.
-- **La pestaña lleva la onda ampliada 2,1 veces.** Es la misma curva, no
-  otro dibujo: al acercarla caben menos ciclos en el disco, cada uno es
-  más grande y a 16px —el tamaño real de una pestaña— se distinguen los
-  picos. Sin ampliar, a ese tamaño la traza entera es una mancha. La
-  curva se recorta contra el disco por geometría y no con un `clip-path`,
-  porque un SVG cargado como imagen no siempre lo aplica.
-- **El disco solo es un disco donde puede serlo.** En los SVG el fondo es
+- **La pestaña no lleva lo mismo que la aplicación.** A 16px, que es el
+  tamaño real de una pestaña, tres letras dejan cuatro píxeles de altura
+  de mayúscula: una mancha. La pestaña lleva la **J** sola y la
+  aplicación el **JGP** entero.
+- **La G va en `#f0902f` y no en el `--warm-mark` del tema claro.** Sobre
+  el azul del disco, el naranja claro da 4,74 de contraste y el oscuro
+  3,04; al lado de dos letras blancas, que dan 11,39, la G se apagaba.
+- **El disco solo es un disco donde puede serlo.** En el SVG el fondo es
   transparente y el icono es un círculo. En los PNG de aplicación no:
-  iOS no admite transparencia en el icono de inicio —la rellena de
-  negro— e impone su propia máscara de cuadrado redondeado. Así que el
-  disco va sobre un campo `--surface`, y en la pantalla de inicio se lee
-  como un distintivo redondo dentro del redondeado de iOS. El PNG
-  marcado `maskable`, que es cosa de Android, sí va a sangre: allí la
-  máscara del lanzador suele ser un círculo y el recorte devuelve el
-  disco limpio.
+  iOS no admite transparencia en el icono de inicio —la rellena de negro—
+  e impone su propia máscara de cuadrado redondeado. Así que el disco va
+  sobre un campo `--surface`, y lo que se ve en la pantalla de inicio es
+  un distintivo redondo dentro del redondeado de iOS. El PNG marcado
+  `maskable`, que es cosa de Android, sí va a sangre: ahí la máscara del
+  lanzador suele ser un círculo y el recorte devuelve el disco limpio.
 
-El naranja es `#f0902f` y no el `--warm-mark` del tema claro: sobre el
-azul del disco, el claro da 4,74 de contraste y el oscuro 3,04. Y el
-disco sube a `--accent` cuando el sistema está en oscuro, porque en una
-barra de pestañas negra el azul del tema claro se hunde en el fondo.
+El icono anterior se dibujaba a mano, con trazos de ancho constante y
+puntas redondeadas, y llevaba un degradado azul —lo único que esta página
+prohíbe expresamente, dos secciones más abajo—. Un monograma son letras,
+no un dibujo de letras.
 
 ## Movimiento
 
