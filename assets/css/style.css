@@ -2910,3 +2910,119 @@ a.q.alt:hover { border-color: var(--warm); color: var(--warm-mark); }
    .pub-senalada; dentro de ella la almohadilla se ve, para que quede
    claro cual es el trabajo del que se hablaba. */
 .pub-senalada .pub-title .pub-anchor { opacity: 1; color: var(--accent); }
+
+/* ── los filetes se dibujan ───────────────────────────────────
+   El movimiento de esta pagina no es un repertorio de efectos: es
+   una sola idea, la misma cuatro veces. La pagina esta construida
+   con filetes —el del margen, el de la barra, los que separan las
+   cifras— y lo que se mueve es ese filete dibujandose. Nada de lo
+   que hay aqui desplaza texto, y nada tapa un dato mientras se lee.
+
+   Todo va dentro de los mismos dos candados que la aparicion de los
+   bloques: @supports, porque son animaciones ligadas al scroll, y
+   @media, porque quien pide menos movimiento recibe la pagina
+   entera y quieta. Sin JavaScript tampoco corre: lo que se ve
+   entonces es la version sin animar, que esta completa.
+   ──────────────────────────────────────────────────────────── */
+
+/* 1. El hilo de lectura. La pagina es larga —la lista de
+      publicaciones desplegada mide dieciseis mil pixeles— y esto
+      dice cuanto queda. Ocupa el borde inferior de la barra, que ya
+      era un filete. */
+.progreso {
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@keyframes avance { to { transform: scaleX(1); } }
+@keyframes filete-h { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes filete-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+
+    .progreso {
+      animation: avance linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* 2. El filete del rotulo del margen se dibuja cuando entra su
+          apartado. Es el que ya separaba el rotulo del aire de
+          arriba; ahora ademas dice "este es el apartado que estas
+          leyendo". La linea de tiempo la declara la banda, porque
+          el rotulo va pegado y el suyo propio no serviria. */
+    .band { view-timeline-name: --banda; }
+
+    .idx span { border-top-color: transparent; position: relative; }
+    .idx span::before {
+      content: ""; position: absolute;
+      inset: -1px 0 auto 0; height: 1px;
+      background: var(--ink);
+      transform: scaleX(0); transform-origin: left center;
+      animation: filete-h .6s var(--ease) both;
+      animation-timeline: --banda;
+      /* En pixeles y no en porcentaje, por dos razones. La banda de
+         publicaciones es mas alta que doce pantallas y nunca termina
+         de entrar, asi que un porcentaje no llegaria al final. Y el
+         tramo no empieza en cero: con "entry 0" el filete acaba de
+         dibujarse cuando la cabecera todavia esta por debajo del
+         borde de la pantalla, de modo que no lo ve nadie. Empieza
+         cuando la banda lleva 380 px dentro, que es cuando su
+         cabecera cruza el centro. */
+      animation-range: entry 380px entry 640px;
+    }
+
+    /* 3. Los filetes que separan las seis cifras de portada crecen de
+          arriba abajo mientras las cifras suben desde cero, una
+          despues de otra. Aqui no hay scroll que seguir —la portada
+          se ve nada mas cargar—, asi que van por tiempo, como las
+          cifras. */
+    .metric { position: relative; border-right-color: transparent; }
+    .metric::after {
+      content: ""; position: absolute;
+      inset: 0 0 0 auto; width: 1px;
+      background: var(--rule-soft);
+      transform: scaleY(0); transform-origin: top center;
+      animation: filete-v .55s var(--ease) both;
+      animation-delay: calc(.25s + .07s * (sibling-index() - 1));
+    }
+    .metric:last-child::after { content: none; }
+  }
+}
+
+/* sibling-index() es reciente; donde no se entienda, el retraso del
+   escalonado se declara a mano y el filete sigue creciendo igual. */
+@supports (animation-timeline: view()) and (not (order: sibling-index())) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .metric:nth-child(1)::after { animation-delay: .25s; }
+    .metric:nth-child(2)::after { animation-delay: .32s; }
+    .metric:nth-child(3)::after { animation-delay: .39s; }
+    .metric:nth-child(4)::after { animation-delay: .46s; }
+    .metric:nth-child(5)::after { animation-delay: .53s; }
+    .metric:nth-child(6)::after { animation-delay: .60s; }
+  }
+}
+
+/* 4. El filete que separa una publicacion de la anterior se dibuja
+      cuando la fila entra. Es el mismo gesto que el del margen, y en
+      una lista de sesenta y ocho da el pulso de ir pasando paginas.
+      No se mueve ni una palabra: lo que se dibuja es la raya, de modo
+      que no hay texto bailando mientras se lee. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .pub { position: relative; border-top-color: transparent; }
+    .pub::before {
+      content: ""; position: absolute;
+      inset: -1px 0 auto 0; height: 1px;
+      background: var(--rule-soft);
+      transform: scaleX(0); transform-origin: left center;
+      animation: filete-h .5s var(--ease) both;
+      animation-timeline: view();
+      /* Medido sobre la propia fila, que es lo que entra. */
+      animation-range: entry 0 entry 110px;
+    }
+  }
+}

@@ -1318,3 +1318,36 @@ ahí funciona el respaldo.
 El selector del `@supports` en `assets/css/style.css` y el de
 `initReveal()` en `assets/js/site.js` tienen que ser el mismo. Si se toca
 uno, hay que tocar el otro.
+
+---
+
+## El movimiento, y por qué es el que es
+
+La plantilla de la que salió parte de esto movía fotos de componentes:
+un anillo que gira y se tumba, barajas de tarjetas que se apilan,
+secciones fijadas durante tres pantallas. Nada de eso cabe aquí, y no
+por buen gusto: esa web vende ordenadores y la suya la lee alguien con
+tiempo, mientras que a esta entra una comisión a comprobar una cifra.
+
+Lo que sí cabía era el **método**: animación por CSS ligada al scroll,
+sin librerías, apagada en cuanto alguien pide menos movimiento. Y con
+ese método se podía hacer algo que no desentona, porque usa el
+vocabulario que la web ya tenía: **los filetes se dibujan**. Una sola
+idea, cuatro sitios —el borde de la barra como hilo de lectura, el
+filete del rótulo del margen, los que separan las seis cifras de
+portada, el de cada publicación—. Está contado en `DESIGN.md`.
+
+Tres comprobaciones, por si hay que repetirlas:
+
+- **Coste:** ninguno medible. Con la lista de 68 desplegada y sus 68
+  filetes animándose, bajando la página entera: 50 fps y peor fotograma
+  de 21 ms, **idénticos** con las animaciones puestas y quitadas. Son
+  transformaciones, que no repintan nada.
+- **Accesibilidad:** axe sigue dando las mismas 18 de siempre en la
+  portada, todas de contraste y ninguna de esto.
+- **Degradación:** con `prefers-reduced-motion`, sin JavaScript o en un
+  navegador que no conozca `animation-timeline`, los filetes aparecen
+  puestos, no se dibujan, y no falta nada. Cada regla vive dentro de un
+  `@supports` y de un
+  `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)`,
+  y el estado de reposo —el filete entero— está declarado fuera.

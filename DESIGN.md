@@ -206,6 +206,40 @@ ligadas al scroll lo hace el CSS solo (`animation-timeline: view()`, en
 si no, `site.js` añade `.reveal` y un `IntersectionObserver` pone `.seen`.
 Sin JavaScript no se oculta nada.
 
+### Una sola idea: los filetes se dibujan
+
+El movimiento de esta página no es un repertorio de efectos sino **una
+sola idea aplicada cuatro veces**. La página está construida con filetes
+—el del margen, el de la barra, los que separan las cifras, el que separa
+una publicación de la siguiente— y lo que se mueve es ese filete
+dibujándose. Nada de lo que se mueve desplaza una palabra de sitio, y
+nada tapa un dato mientras se lee.
+
+1. **El hilo de lectura.** El borde inferior de la barra se dibuja según
+   se baja (`animation-timeline: scroll(root)`). La portada mide
+   veinticinco mil píxeles con la lista desplegada: esto dice cuánto
+   queda. Es el único que no es decoración, es información.
+2. **El filete del rótulo del margen** se dibuja cuando su apartado
+   entra, y así marca cuál se está leyendo.
+3. **Los filetes que separan las seis cifras de portada** crecen de
+   arriba abajo, uno tras otro, mientras las cifras suben desde cero.
+   Aquí no hay scroll que seguir —la portada se ve al cargar—, así que
+   van por tiempo.
+4. **El filete de cada publicación** se dibuja cuando la fila entra. En
+   una lista de sesenta y ocho da el pulso de ir pasando páginas.
+
+Todas se miden en píxeles y ninguna empieza en `entry 0`: con el tramo
+pegado al borde inferior, la animación termina antes de que la cabecera
+sea legible y no la ve nadie. El tramo de las bandas empieza cuando la
+banda lleva 380 px dentro, que es cuando su cabecera cruza el centro de
+la pantalla.
+
+**Lo que se probó y se descartó:** que el icono de cada cabecera se
+dibujara solo, corriendo el guion del trazo. A 22 píxeles y con seis
+círculos y un camino animándose a la vez, lo que se ve a medio camino no
+es un dibujo haciéndose sino un icono roto. La prueba de si algo entra o
+no es esa: a mitad de la animación, ¿parece deliberado o parece averiado?
+
 Reglas que no se saltan:
 
 - **Todo lo que se mueve va dentro de
