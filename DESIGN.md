@@ -294,6 +294,16 @@ Reglas que no se saltan:
   cursiva, con la atribución en mono.
 - **Enlace:** sin subrayado por defecto; el filete se dibuja al pasar. En
   los títulos de publicación va al revés: aparece al pasar.
+- **Logotipos de afiliación (`.affil`):** los tres llevan al sitio de su
+  institución. En reposo son la silueta del fichero teñida de `--muted`,
+  usada como máscara, para que no compitan con el nombre. Al pasar el
+  ratón o al recibir el foco se enciende **solo el señalado**, y lo hace
+  con los colores originales de la marca: el mismo PNG, descubierto
+  debajo. En el tema oscuro aparece además una chapa clara detrás,
+  porque el logotipo de la UVa es negro y sin ella encenderlo lo
+  apagaría; es lo que piden los manuales de identidad de las tres para
+  fondo oscuro, y es preferible a retocarle el color a la marca de
+  otro.
 
 ## Lo que sí y lo que no
 

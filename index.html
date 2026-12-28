@@ -360,13 +360,20 @@
             <li><a href="https://www.webofscience.com/wos/author/record/B-9123-2018" rel="me noopener">Web of Science</a></li>
             <li><a href="https://gib.uva.es/member/16/javier-gomez-pilar/" rel="me noopener">GIB-UVa</a></li>
           </ul>
+          <!-- Cada logotipo lleva al sitio de su institucion. El nombre
+               accesible del enlace sale del aria-label del span, que ya
+               estaba: el role="img" se lo da al lector de pantalla y el
+               enlace lo hereda, asi que no hay texto duplicado. -->
           <ul class="affil" aria-label="Afiliación">
-            <li><span id="logo-uva" class="logo"
-                      role="img" aria-label="Universidad de Valladolid"></span></li>
-            <li><span id="logo-gib" class="logo"
-                      role="img" aria-label="Grupo de Ingeniería Biomédica"></span></li>
-            <li><span id="logo-ciber" class="logo"
-                      role="img" aria-label="CIBER-BBN"></span></li>
+            <li><a href="https://www.uva.es/" rel="noopener"
+                   ><span id="logo-uva" class="logo"
+                      role="img" aria-label="Universidad de Valladolid"></span></a></li>
+            <li><a href="https://gib.uva.es/" rel="noopener"
+                   ><span id="logo-gib" class="logo"
+                      role="img" aria-label="Grupo de Ingeniería Biomédica"></span></a></li>
+            <li><a href="https://www.ciber-bbn.es/" rel="noopener"
+                   ><span id="logo-ciber" class="logo"
+                      role="img" aria-label="CIBER-BBN"></span></a></li>
           </ul>
         </div>
         <figure class="hero-photo">

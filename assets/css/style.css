@@ -2032,27 +2032,112 @@ h2[data-icon] {
   list-style: none;
 }
 
+/* El color y la intensidad del logotipo no se escriben en el propio
+   logotipo sino en dos variables, y eso no es un capricho: el tema
+   oscuro las fija en el <ul> y el raton las fija en el <a>, que esta
+   por dentro. Entre reglas que caen en elementos distintos no decide
+   la especificidad sino la herencia, asi que el enlace siempre gana
+   sobre su lista. Escrito directamente sobre .logo, la regla del tema
+   oscuro —que es mas especifica— se comia el encendido al pasar el
+   raton, y en oscuro no se encendia nada. */
+.affil {
+  --logo-tinta: var(--muted);
+  --logo-luz: .78;
+  /* La chapa que va detras del logotipo cuando se enciende. En claro
+     no existe; en oscuro, si. Ver el comentario de mas abajo. */
+  --logo-plato: transparent;
+}
+
 .affil .logo {
+  position: relative;
   display: block;
   height: 1.45rem;
-  background: var(--muted);
+  background: var(--logo-tinta);
   -webkit-mask: var(--src) no-repeat left center / contain;
           mask: var(--src) no-repeat left center / contain;
-  opacity: .78;
+  opacity: var(--logo-luz);
 }
+
+/* El logotipo de verdad, con los colores de su institucion —el oro y
+   el carmin del sello de la UVa, el aro naranja del GIB, el azul del
+   CIBER—, esperando debajo. En reposo no se ve: lo que se ve es la
+   silueta tenida de gris, que es como se usaba el fichero hasta ahora,
+   de mascara. Al pasar el raton se funde el gris con el color.
+
+   Es el mismo fichero en los dos sitios: var(--src) de mascara y
+   var(--src) de imagen, asi que el cambio de idioma del logotipo del
+   GIB lo arrastra solo y no hay una segunda lista que mantener. */
+.affil .logo::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--src) no-repeat left center / contain;
+  opacity: 0;
+}
+
+/* El enlace no lleva el filete que se dibuja bajo los demas: aqui el
+   que responde es el logotipo entero. */
+.affil a {
+  display: block;
+  background-image: none;
+  line-height: 0;
+}
+
+/* Se enciende el que se senala, no los tres. La tinta gris se va a
+   transparente mientras entra el color: si se quedara debajo, se
+   veria asomar por los bordes suavizados del dibujo. */
+.affil a:hover,
+.affil a:focus-visible {
+  --logo-tinta: transparent;
+  --logo-luz: 1;
+}
+.affil a:hover .logo::after,
+.affil a:focus-visible .logo::after { opacity: 1; }
+
+/* En el tema oscuro, encender un logotipo con sus colores lo apagaba:
+   el de la UVa es negro sobre blanco y al aparecer sus colores de
+   verdad se hundia en el fondo, de modo que al pasar el raton se veia
+   menos que antes. Esto no se arregla retocandoles el color, que seria
+   usar la marca de otro mal: los manuales de identidad de las tres
+   piden exactamente lo contrario, que sobre fondo oscuro el logotipo
+   vaya sobre un plano claro. Eso es esta chapa, que solo aparece al
+   encenderlo y solo en oscuro, donde --logo-plato deja de ser
+   transparente. */
+.affil a { position: relative; }
+.affil a::before {
+  content: "";
+  position: absolute; inset: -.3rem -.5rem;
+  z-index: -1;
+  border-radius: 3px;
+  background: var(--logo-plato);
+  opacity: 0;
+}
+.affil a:hover::before,
+.affil a:focus-visible::before { opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .affil .logo { transition: opacity .25s var(--ease); }
+  .affil .logo {
+    transition: opacity .25s var(--ease), background-color .25s var(--ease);
+  }
+  .affil .logo::after,
+  .affil a::before { transition: opacity .25s var(--ease); }
 }
-
-.affil:hover .logo { opacity: 1; }
 
 /* En oscuro, --muted con opacidad se hundia en el fondo: los sellos
    de la UVa y del GIB tienen trazo fino y casi no se leian. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .affil .logo { background: var(--ink-soft); opacity: .9; }
+  :root:not([data-theme="light"]) .affil {
+    --logo-tinta: var(--ink-soft);
+    --logo-luz: .9;
+    /* El gris claro del tema contrario: es el plano para el que estan
+       dibujados los tres logotipos. */
+    --logo-plato: #e9edf0;
+  }
 }
-:root[data-theme="dark"] .affil .logo { background: var(--ink-soft); opacity: .9; }
+:root[data-theme="dark"] .affil {
+  --logo-tinta: var(--ink-soft);
+  --logo-luz: .9;
+  --logo-plato: #e9edf0;
+}
 
 /* El ancho lo fija la proporción de cada imagen, que la máscara no
    conoce: sin esto todos saldrían del mismo ancho y deformados. */
